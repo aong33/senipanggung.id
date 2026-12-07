@@ -12,7 +12,7 @@ Mobile-first social discovery and stage-talent marketplace for **talent**, **eve
 - Admin overview for users, verification, content moderation, bookings, disputes, and operational controls.
 
 ## Design baseline
-Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b`, Syne typography, mobile-first responsive layout.
+Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b`, Inter typography, mobile-first responsive layout.
 
 ## Run locally
 `npm install && npm run dev`
@@ -20,6 +20,6 @@ Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b
 ## Preview behavior and boundaries
 This is an interactive frontend prototype using illustrative data and local in-memory state. It is not yet connected to authentication, persistent storage, or backend APIs. Demo actions do not contact real users, publish content, create legal documents, or move funds.
 
-The canonical roles are `talent`, `event_coordinator`, and `admin`. The working deposit default for new quotations is 50%; historical quotation values remain unchanged. The 5% service fee is not activated.
+The canonical roles are `talent`, `event_coordinator`, and `admin`. The working deposit default for new quotations is 50%; accepted quotations are immutable and versioned, and checkout must use the accepted version's stored terms. Historical quotation values remain unchanged. The 5% service fee is not activated.
 
-Payment, escrow, payout, refund, digital signature, webhook, messaging-provider, and AI-provider integrations remain disabled / not connected pending separate legal, provider, and implementation approvals. No database migrations or production database changes are included in this frontend rebuild.
+Payment, escrow, payout, refund, digital signature, webhook, messaging-provider, and AI-provider integrations remain disabled / not connected pending separate legal, provider, and implementation approvals. The intended booking lifecycle includes quotation acceptance, SPK signature by both parties, deposit, safeguarded funds, event completion, BAP approval by both parties, and authorized settlement. Disputes block escrow release. These are product workflow requirements, not active financial operations in this preview. No database migrations or production database changes are included in this frontend rebuild.
