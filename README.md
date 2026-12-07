@@ -1,15 +1,25 @@
-# SeniPanggung.id — Release 1
+# SeniPanggung.id — Release 1 Frontend Preview
 
-Next.js foundation for an Indonesian talent discovery and event-booking marketplace.
+Mobile-first social discovery and stage-talent marketplace for **talent**, **event_coordinator**, and **admin** workspaces.
+
+## Product experience in this frontend
+- Social home feed with story-style talent discovery, performance posts, likes, saves, and Golden Spotlight curation.
+- Explore directory with genre, city, and advanced filter controls.
+- Talent profile preview with portfolio identity, ratings, show history, indicative package price, and inquiry action.
+- Event Coordinator flow for creating an event, initiating a talent inquiry, viewing booking stages, and reviewing a quotation draft.
+- Messaging workspace with event context, conversation preview, and quotation card.
+- Talent Studio overview, content portfolio preview, upload/post composer, availability calendar, and booking management.
+- Admin overview for users, verification, content moderation, bookings, disputes, and operational controls.
+
+## Design baseline
+Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b`, Syne typography, mobile-first responsive layout.
 
 ## Run locally
 `npm install && npm run dev`
 
-## Included
-- Responsive landing page
-- Talent discovery with category and city filters
-- Talent profile preview
-- Organizer journey explainer
+## Preview behavior and boundaries
+This is an interactive frontend prototype using illustrative data and local in-memory state. It is not yet connected to authentication, persistent storage, or backend APIs. Demo actions do not contact real users, publish content, create legal documents, or move funds.
 
-## Boundaries
-Demo data only. Authentication and persistent bookings are not yet wired. No database migrations. Payment, escrow, payout, refund, and e-signature providers remain disabled. Working deposit policy for new quotations: 50%. Roles: talent, event_coordinator, admin.
+The canonical roles are `talent`, `event_coordinator`, and `admin`. The working deposit default for new quotations is 50%; historical quotation values remain unchanged. The 5% service fee is not activated.
+
+Payment, escrow, payout, refund, digital signature, webhook, messaging-provider, and AI-provider integrations remain disabled / not connected pending separate legal, provider, and implementation approvals. No database migrations or production database changes are included in this frontend rebuild.
