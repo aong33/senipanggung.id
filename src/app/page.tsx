@@ -144,7 +144,7 @@ function Calendar({records,entries,onAdd}:{records:DemoBooking[];entries:DemoAva
  const monthLabel=firstDay.toLocaleDateString("id-ID",{month:"long",year:"numeric"});
  const confirmedStatuses=["deposit_paid","confirmed","in_progress","bap_pending","completed"];
  const pendingStatuses=["inquiry_sent","under_review","negotiating","quotation_sent","quotation_revision","quotation_accepted","spk_pending","spk_partially_signed","spk_signed","awaiting_deposit"];
- const bookingKind=(status:string)=>confirmedStatuses.includes(status)?"confirmed":status==="disputed"?"disputed":pendingStatuses.includes(status)?"tentative":"other";
+ const bookingKind=(status:string):"confirmed"|"disputed"|"tentative"|"other"=>confirmedStatuses.includes(status)?"confirmed":status==="disputed"?"disputed":pendingStatuses.includes(status)?"tentative":"other";
  const dateKey=(day:number)=>year+"-"+String(monthNumber).padStart(2,"0")+"-"+String(day).padStart(2,"0");
  const monthBookings=records.filter(b=>b.date.startsWith(month));
  const monthEntries=entries.filter(e=>e.date.startsWith(month));
