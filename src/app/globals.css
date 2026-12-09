@@ -105,3 +105,23 @@
  .workflow small{white-space:normal;text-align:center;line-height:1.35;min-height:22px}
  .workflow-panel>p{font-size:8px;line-height:1.65}
 }
+
+/* Mobile booking cards: keep desktop table intact */
+.booking-mobile-list{display:none}
+@media(max-width:600px){
+ .booking-table-scroll{display:none}
+ .booking-mobile-list{display:grid;gap:10px;padding:12px}
+ .booking-mobile-card{background:#1b1a20;border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}
+ .booking-mobile-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+ .booking-mobile-card-head>div{min-width:0}
+ .booking-mobile-card-head b,.booking-mobile-card-head small{display:block}
+ .booking-mobile-card-head b{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+ .booking-mobile-card-head small{font-size:8px;color:var(--muted);margin-top:4px}
+ .booking-mobile-card .status-pill{flex:0 0 auto;max-width:125px;white-space:normal;line-height:1.35;text-align:center}
+ .booking-mobile-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+ .booking-mobile-meta span{font-size:9px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+ .booking-mobile-meta small{display:block;font-size:7px;letter-spacing:.8px;color:var(--dim);margin-bottom:4px}
+ .booking-mobile-card>button{width:100%;margin-top:12px;padding:10px;border:1px solid #61481f;border-radius:7px;background:#302719;color:var(--gold2);font-size:9px;font-weight:700}
+ .booking-mobile-list .booking-empty{min-height:190px;margin:0}
+ .table-panel{overflow:hidden}
+}
