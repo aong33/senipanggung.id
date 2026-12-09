@@ -21,6 +21,7 @@
 }
 @media(max-width:600px){
  .calendar-layout{gap:12px}
+ .page-content{padding-bottom:112px}
  .calendar-panel,.calendar-layout>.panel{padding:13px}
  .calendar-head{gap:8px;margin-bottom:13px}
  .calendar-head h2{font-size:13px;text-align:center;flex:1}
@@ -30,7 +31,7 @@
  .calendar-grid{gap:3px}
  .calendar-grid>*{height:clamp(32px,9vw,39px);font-size:9px}
  .calendar-grid>b{font-size:7px}
- .calendar-legend{gap:8px 11px;margin-top:15px}
+ .calendar-legend{gap:11px 12px;margin-top:14px;line-height:1.45}
  .calendar-legend span{font-size:7px}
  .calendar-legend .dot{width:6px;height:6px}
  .calendar-panel>.helper{font-size:8px;line-height:1.5}
@@ -56,7 +57,7 @@
 .calendar-grid .tentative-day{background:#51401f;color:#ffdc91}
 .calendar-grid .disputed-day{background:#5a2928;color:#ffd0c9}
 .calendar-grid .unavailable-day{background:#3b3a40;color:#c4c0c9}
-.calendar-grid .selected-day{outline:2px solid var(--gold2);outline-offset:2px}
+.calendar-grid .selected-day{outline:2px solid var(--gold2);outline-offset:2px;background:radial-gradient(circle,#4a371d 0%,#252128 78%);color:#fff1d1;font-weight:700}
 .calendar-legend .tentative-dot{background:#b78b3f}
 .calendar-legend .dispute-dot{background:#c66c62}
 .status-pill.booked-day{background:#614719;color:#ffdc91}
@@ -70,6 +71,7 @@
 /* Selected-day agenda rows: keep actions readable on narrow screens. */
 @media(max-width:600px){
  .calendar-selected-item{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0}
+ .calendar-selected-item{padding-top:11px;padding-bottom:11px}
  .calendar-selected-item>.booking-icon{grid-column:1;grid-row:1;width:25px;height:25px}
  .calendar-selected-item>div{grid-column:2;grid-row:1;min-width:0}
  .calendar-selected-item>div b,.calendar-selected-item>div small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
