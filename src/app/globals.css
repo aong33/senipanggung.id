@@ -78,3 +78,30 @@
  .calendar-selected-item>.status-pill{grid-column:3;grid-row:1;max-width:88px;overflow:hidden;text-overflow:ellipsis}
  .calendar-selected-item>.calendar-open-booking,.calendar-selected-item>.availability-remove{grid-column:2/-1;justify-self:end;margin:0;min-height:30px;padding:6px 9px;font-size:8px}
 }
+
+/* Booking management responsive refinements */
+.booking-empty{min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px;gap:8px}
+.booking-empty-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#302719;color:var(--gold2);font-size:20px;margin-bottom:3px}
+.booking-empty b{font-size:13px;color:var(--text)}
+.booking-empty p{max-width:420px;margin:0;color:var(--muted);font-size:10px;line-height:1.65}
+.booking-table-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.booking-table-scroll .data-table{min-width:700px}
+.booking-filters{max-width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;overscroll-behavior-x:contain}
+.booking-filters button{flex:0 0 auto}
+.workflow-panel{min-width:0;overflow:hidden}
+.workflow{overflow-x:auto;justify-content:flex-start;padding:3px 2px 10px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.workflow>div{flex:0 0 82px}
+.workflow>div:before{left:-50%;right:50%}
+.workflow-panel>p{line-height:1.7;max-width:100%}
+@media(max-width:600px){
+ .table-toolbar{padding:12px}
+ .booking-filters{gap:3px}
+ .booking-filters button{padding:8px 9px;font-size:8px}
+ .booking-table-scroll .data-table{min-width:680px}
+ .booking-empty{min-height:160px;padding:22px 15px}
+ .workflow-panel{padding:14px}
+ .workflow{margin:16px 0 12px}
+ .workflow>div{flex-basis:76px}
+ .workflow small{white-space:normal;text-align:center;line-height:1.35;min-height:22px}
+ .workflow-panel>p{font-size:8px;line-height:1.65}
+}
