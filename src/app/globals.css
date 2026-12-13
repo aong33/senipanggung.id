@@ -275,3 +275,26 @@
   }
 }
 
+/* Inclusive performer discovery and emerging-artist presentation. */
+.discovery-callout{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ padding:18px 20px;margin:18px 0 14px;border:1px solid #5a4524;
+ border-radius:12px;background:linear-gradient(110deg,#302719,#211f25);
+}
+.discovery-callout>div{min-width:0}
+.discovery-callout b{display:block;font-size:13px;margin:7px 0 5px}
+.discovery-callout p{font-size:9px;line-height:1.65;color:var(--muted);margin:0;max-width:600px}
+.discovery-callout button{flex:none;border:1px solid #80652e;background:transparent;color:var(--gold2);border-radius:8px;padding:10px 13px;font-size:9px;font-weight:800}
+.discovery-callout button.selected{background:#49371c}
+.custom-category-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:-5px 0 18px}
+.custom-category-row input{flex:1 1 260px;min-width:0;background:#17161b;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:10px 12px;font-size:9px}
+.custom-category-row small{flex-basis:100%;font-size:8px;color:var(--dim)}
+.emerging-tag{display:inline-flex;margin:3px 0 7px;padding:5px 8px;border:1px solid #5b4827;border-radius:20px;background:#302719;color:#f1cf8b;font-size:7px;line-height:1.4}
+.emerging-note{margin:14px 0;padding:12px 14px;border:1px solid #5a4524;border-radius:8px;background:#292319;color:#e7d5b2;font-size:9px;line-height:1.7}
+@media(max-width:600px){
+ .discovery-callout{align-items:flex-start;flex-direction:column;padding:15px}
+ .discovery-callout button{width:100%;min-height:40px}
+ .custom-category-row{align-items:stretch}
+ .custom-category-row input,.custom-category-row button{width:100%;min-height:40px}
+}
+
