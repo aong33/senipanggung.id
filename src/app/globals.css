@@ -209,3 +209,69 @@
 .studio-preview-meta b{font-size:11px}
 .portfolio-open-hint{font-style:normal;font-size:8px;color:#ffe0a1;opacity:.85}
 @media(max-width:600px){.studio-preview-modal{max-height:84vh}.studio-preview-modal .studio-work-art{min-height:190px}.studio-preview-modal .talent-modal-body{padding:18px}.studio-preview-modal .talent-modal-body h2{font-size:18px}}
+
+/* Consolidated frontend polish: keyboard focus, compact mobile navigation and swipe-only lifecycle rails. */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--gold2);
+  outline-offset:3px;
+}
+.workflow{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  touch-action:pan-x;
+}
+.workflow::-webkit-scrollbar,
+.studio-tabs::-webkit-scrollbar{
+  display:none;
+}
+.studio-tabs{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  touch-action:pan-x;
+}
+.workflow>div{
+  min-width:0;
+}
+.workflow small{
+  max-width:100%;
+  line-height:1.35;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.profile-links{
+  flex-wrap:wrap;
+}
+.profile-links button{
+  min-height:40px;
+}
+@media(max-width:850px){
+  .mobile-nav button{
+    min-height:44px;
+    flex:1 1 0;
+  }
+}
+@media(max-width:600px){
+  .workflow{
+    padding-bottom:5px;
+    margin-bottom:13px;
+  }
+  .workflow>div{
+    flex-basis:76px;
+  }
+  .workflow>div:before{
+    top:13px;
+  }
+  .calendar-head>button,
+  .calendar-head-actions>button{
+    min-height:36px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
