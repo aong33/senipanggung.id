@@ -125,3 +125,5 @@
  .booking-mobile-list .booking-empty{min-height:190px;margin:0}
  .table-panel{overflow:hidden}
 }
+
+.date-field{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:43px;padding:11px;border:1px solid var(--line);border-radius:7px;background:#151419;color:white;font-size:10px}.date-field>span:nth-child(2){color:var(--gold2);font-size:16px}.date-picker-overlay{position:absolute!important;inset:0;width:100%!important;height:100%;opacity:0;cursor:pointer;margin:0;padding:0!important}
