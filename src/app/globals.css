@@ -127,3 +127,15 @@
 }
 
 .date-field{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:43px;padding:11px;border:1px solid var(--line);border-radius:7px;background:#151419;color:white;font-size:10px}.date-field>span:nth-child(2){color:var(--gold2);font-size:16px}.date-picker-overlay{position:absolute!important;inset:0;width:100%!important;height:100%;opacity:0;cursor:pointer;margin:0;padding:0!important}
+
+/* Continuous visual treatment for multi-day availability ranges */
+.calendar-grid{column-gap:0;row-gap:8px}
+.calendar-grid button.range-day{position:relative;z-index:0;border-radius:0;border-color:transparent;box-shadow:none}
+.calendar-grid button.range-day::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:0;background:currentColor;opacity:.16}
+.calendar-grid button.range-day.range-start::before,.calendar-grid button.range-day.range-week-start::before{border-top-left-radius:999px;border-bottom-left-radius:999px}
+.calendar-grid button.range-day.range-end::before,.calendar-grid button.range-day.range-week-end::before{border-top-right-radius:999px;border-bottom-right-radius:999px}
+.calendar-grid button.range-day.external-day::before{background:#5a9bd1;opacity:.3}
+.calendar-grid button.range-day.hold-day::before{background:#f4b942;opacity:.2}
+.calendar-grid button.range-day.unavailable-day::before{background:#88838f;opacity:.32}
+.calendar-grid button.range-day.selected-day{z-index:1;outline:2px solid var(--gold2);outline-offset:-2px;border-radius:999px}
+@media(max-width:600px){.calendar-grid{column-gap:0;row-gap:4px}}
