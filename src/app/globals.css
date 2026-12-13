@@ -139,3 +139,14 @@
 .calendar-grid button.range-day.unavailable-day::before{background:#88838f;opacity:.32}
 .calendar-grid button.range-day.selected-day{z-index:1;outline:2px solid var(--gold2);outline-offset:-2px;border-radius:999px}
 @media(max-width:600px){.calendar-grid{column-gap:0;row-gap:4px}}
+
+/* Range cells use the button surface itself so status backgrounds cannot cover the band. */
+.calendar-grid button.range-day{background:#3b3a40!important;border-radius:0!important;box-shadow:none}
+.calendar-grid button.range-day.unavailable-day{background:#514d57!important;color:#e0dce5!important}
+.calendar-grid button.range-day.external-day{background:#284a67!important;color:#c4e5ff!important}
+.calendar-grid button.range-day.hold-day{background:#49371c!important;color:#ffcf73!important}
+.calendar-grid button.range-day.tentative-day{background:#51401f!important;color:#ffdc91!important}
+.calendar-grid button.range-day.disputed-day{background:#5a2928!important;color:#ffd0c9!important}
+.calendar-grid button.range-day.range-start,.calendar-grid button.range-day.range-week-start{border-top-left-radius:999px!important;border-bottom-left-radius:999px!important}
+.calendar-grid button.range-day.range-end,.calendar-grid button.range-day.range-week-end{border-top-right-radius:999px!important;border-bottom-right-radius:999px!important}
+.calendar-grid button.range-day.selected-day{border-radius:999px!important;outline:2px solid var(--gold2);outline-offset:-2px;z-index:1}
