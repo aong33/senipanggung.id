@@ -475,3 +475,32 @@
 .artist-public-contact button{width:max-content}
 @media(max-width:750px){.artist-public-hero,.artist-public-showreel,.artist-public-bottom-grid{grid-template-columns:1fr}.artist-public-cover{min-height:190px}.artist-public-intro{padding:19px}.artist-showreel-art{min-height:175px}}
 @media(max-width:520px){.artist-public-work-grid{grid-template-columns:1fr}.artist-public-section{padding:15px}.artist-public-actions button{flex:1;min-height:40px}.artist-public-contact button{width:100%;min-height:42px}}
+
+
+/* Public-facing profile preview launched from Explore talent cards. */
+.public-profile-preview-backdrop{z-index:120;overflow-y:auto;align-items:flex-start;padding:28px 14px}
+.public-profile-preview{position:relative;width:min(900px,100%);margin:auto;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#19181e;color:var(--text);box-shadow:0 25px 90px #0009}
+.public-profile-preview-cover{min-height:205px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#f5dfb4}
+.public-profile-preview-cover>span{display:grid;place-items:center;width:104px;height:104px;border:1px solid #f5dfb4a0;border-radius:50%;font-family:Georgia,serif;font-size:40px}
+.public-profile-preview-cover>small{font-size:8px;letter-spacing:1.5px;color:#ffffffc2}
+.public-profile-preview-body{padding:25px}
+.public-profile-preview-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.public-profile-preview-heading h2{font-size:clamp(22px,3vw,31px);margin:8px 0 4px}
+.public-profile-preview-heading p,.public-profile-preview-bio{color:var(--muted);font-size:10px;line-height:1.8}
+.public-profile-preview-price{display:grid;gap:4px;justify-items:end;color:var(--muted);font-size:8px}
+.public-profile-preview-price b{color:var(--gold2);font-size:14px}
+.public-profile-preview-showreel{display:flex;align-items:center;gap:13px;margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(110deg,#302719,#211f25)}
+.public-profile-preview-showreel>span{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #e8c987;border-radius:50%;color:var(--gold2)}
+.public-profile-preview-showreel b,.public-profile-preview-showreel small{display:block}
+.public-profile-preview-showreel b{font-size:11px}.public-profile-preview-showreel small{margin-top:4px;color:var(--muted);font-size:8px}
+.public-profile-preview-columns{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.public-profile-preview-columns section{padding:17px;border:1px solid var(--line);border-radius:10px;background:#1d1c22}
+.public-profile-preview-columns h3{font-size:14px;margin:8px 0}
+.public-profile-preview-columns p{color:var(--muted);font-size:9px;line-height:1.8}
+.public-profile-chips{display:flex;flex-wrap:wrap;gap:7px}
+.public-profile-chips span{padding:6px 8px;border:1px solid var(--line);border-radius:20px;color:#e7d5b2;font-size:8px}
+.public-profile-preview-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:17px;padding:16px;border:1px solid #5a4524;border-radius:10px;background:#292319}
+.public-profile-preview-footer b,.public-profile-preview-footer small{display:block}
+.public-profile-preview-footer b{font-size:10px}.public-profile-preview-footer small{margin-top:5px;color:var(--muted);font-size:8px}
+.public-profile-preview-footer button{flex:none}
+@media(max-width:600px){.public-profile-preview-body{padding:16px}.public-profile-preview-heading{flex-direction:column}.public-profile-preview-price{justify-items:start}.public-profile-preview-columns{grid-template-columns:1fr}.public-profile-preview-footer{align-items:stretch;flex-direction:column}.public-profile-preview-footer button{width:100%;min-height:42px}.public-profile-preview-backdrop{padding:12px 8px}}
