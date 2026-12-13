@@ -298,3 +298,33 @@
  .custom-category-row input,.custom-category-row button{width:100%;min-height:40px}
 }
 
+
+
+/* Open Call / Panggung Terbuka — local frontend prototype */
+.open-calls-page{display:grid;gap:18px}
+.open-call-banner{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid #5a4524;border-radius:11px;background:#292319}
+.open-call-banner>span{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:#49371c;color:var(--gold2);font-size:19px}
+.open-call-banner b{font-size:12px}.open-call-banner p{margin:5px 0 0;color:var(--muted);font-size:9px;line-height:1.6}
+.open-call-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.4fr);gap:17px;align-items:start}
+.open-call-list{display:grid;gap:10px;min-width:0}
+.open-call-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;padding:15px;text-align:left;border:1px solid var(--line);border-radius:10px;background:#1b1a20;color:var(--text);cursor:pointer}
+.open-call-card.active{border-color:#9a7438;background:#27221a}
+.open-call-card>b{font-size:12px;line-height:1.5}.open-call-card>small,.open-call-card-meta{font-size:8px;color:var(--muted)}
+.open-call-card em{font-style:normal;color:#e9c77f;font-size:8px;line-height:1.5}
+.open-call-category{display:inline-flex;width:max-content;padding:5px 8px;border-radius:20px;background:#302719;color:var(--gold2);font-size:8px}
+.open-call-detail{padding:22px;min-width:0}
+.open-call-detail h2{font-size:21px;margin:10px 0 5px}.open-call-detail>p{font-size:10px;line-height:1.75;color:var(--muted)}
+.open-call-organizer{margin-top:0}
+.open-call-facts{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:9px;background:#17161b}
+.open-call-facts small,.open-call-facts b{display:block}.open-call-facts small{font-size:7px;color:var(--dim);letter-spacing:.8px;margin-bottom:5px}.open-call-facts b{font-size:10px;line-height:1.5}
+.open-call-detail h3{font-size:11px;margin:16px 0 5px}
+.open-call-apply{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.open-call-apply textarea,.open-call-create textarea{width:100%;min-height:82px;resize:vertical}
+.open-call-create{display:grid;gap:13px;padding:18px}
+.open-call-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.open-call-create label,.open-call-apply label{display:grid;gap:6px;font-size:9px;color:var(--muted)}
+.open-call-create input,.open-call-create select,.open-call-create textarea,.open-call-apply textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:#17161b;color:var(--text);font:inherit;font-size:10px}
+.open-call-create .panel-heading{margin-bottom:0}
+.open-call-footnote{display:block}
+@media(max-width:850px){.open-call-layout{grid-template-columns:1fr}.open-call-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.open-call-form-grid,.open-call-facts{grid-template-columns:1fr}.open-call-list{grid-template-columns:1fr}.open-call-detail{padding:16px}.open-call-detail h2{font-size:18px}.open-call-banner{align-items:flex-start;padding:14px}}
