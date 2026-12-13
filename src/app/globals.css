@@ -328,3 +328,24 @@
 .open-call-footnote{display:block}
 @media(max-width:850px){.open-call-layout{grid-template-columns:1fr}.open-call-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.open-call-form-grid,.open-call-facts{grid-template-columns:1fr}.open-call-list{grid-template-columns:1fr}.open-call-detail{padding:16px}.open-call-detail h2{font-size:18px}.open-call-banner{align-items:flex-start;padding:14px}}
+
+
+/* Open Call application inbox and artist application tracking */
+.open-call-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.open-call-tabs button{display:flex;align-items:center;gap:8px;flex:none;padding:11px 14px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-size:9px;font-weight:700}
+.open-call-tabs button.selected{border-bottom-color:var(--gold2);color:var(--gold2)}
+.open-call-tabs button span{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#302719;color:var(--gold2);font-size:8px}
+.open-applications-panel{padding:18px}
+.open-application-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:start;padding:15px 0;border-top:1px solid var(--line)}
+.open-application-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#302719;color:var(--gold2);font-size:10px;font-weight:800}
+.open-application-copy{min-width:0}
+.open-application-copy>b,.open-application-copy>small{display:block}
+.open-application-copy>b{font-size:11px}
+.open-application-copy>small{margin-top:4px;color:var(--muted);font-size:8px;line-height:1.5}
+.open-application-copy p{margin:9px 0 5px;color:var(--text);font-size:9px;line-height:1.7}
+.open-application-actions{display:grid;justify-items:end;gap:8px}
+.application-status{display:inline-flex;padding:5px 8px;border:1px solid #594729;border-radius:20px;background:#302719;color:#e7c47e;font-size:8px;white-space:nowrap}
+.application-status.status-shortlisted{border-color:#426b55;background:#20372a;color:#a8dfb8}
+.application-status.status-tidak-terpilih{border-color:#604044;background:#352326;color:#e6a9aa}
+.open-application-actions select{max-width:130px;padding:7px;border:1px solid var(--line);border-radius:6px;background:#17161b;color:var(--text);font-size:8px}
+@media(max-width:600px){.open-applications-panel{padding:13px}.open-application-row{grid-template-columns:32px minmax(0,1fr);gap:9px}.open-application-avatar{width:32px;height:32px}.open-application-actions{grid-column:2;display:flex;align-items:center;justify-items:start;flex-wrap:wrap}.open-application-actions select{max-width:100%}}
