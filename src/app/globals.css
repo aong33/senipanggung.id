@@ -349,3 +349,50 @@
 .application-status.status-tidak-terpilih{border-color:#604044;background:#352326;color:#e6a9aa}
 .open-application-actions select{max-width:130px;padding:7px;border:1px solid var(--line);border-radius:6px;background:#17161b;color:var(--text);font-size:8px}
 @media(max-width:600px){.open-applications-panel{padding:13px}.open-application-row{grid-template-columns:32px minmax(0,1fr);gap:9px}.open-application-avatar{width:32px;height:32px}.open-application-actions{grid-column:2;display:flex;align-items:center;justify-items:start;flex-wrap:wrap}.open-application-actions select{max-width:100%}}
+
+
+/* Talent public profile enhancement — frontend-only editable preview */
+.talent-profile-page{display:grid;gap:16px}
+.talent-profile-actions{display:flex;gap:9px;align-items:center}
+.profile-demo-note,.profile-save-note{padding:10px 13px;border:1px solid #5a4524;border-radius:8px;background:#292319;color:#e7d5b2;font-size:9px;line-height:1.6}
+.talent-editor{padding:19px}
+.talent-editor .panel-heading h2{font-size:16px;margin:5px 0}
+.talent-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}
+.talent-editor-grid label{display:grid;gap:6px;color:var(--muted);font-size:9px}
+.talent-editor-grid label.wide{grid-column:1/-1}
+.talent-editor-grid input,.talent-editor-grid textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:7px;background:#17161b;color:var(--text);font:inherit;font-size:10px}
+.talent-editor-grid textarea{min-height:76px;resize:vertical;line-height:1.6}
+.talent-editor-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+.talent-editor-footer small{max-width:620px;color:var(--muted);font-size:8px;line-height:1.7}
+.talent-public-hero{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.5fr);overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#1b1a20}
+.talent-public-cover{min-height:260px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:radial-gradient(circle at 50% 42%,#73552d,#29211b 58%,#17161b);color:#f5dca7}
+.talent-cover-kicker,.talent-cover-caption{font-size:8px;letter-spacing:1.5px;text-align:center}
+.talent-cover-monogram{display:grid;place-items:center;width:112px;height:112px;border:1px solid #f5dca780;border-radius:50%;font-family:Georgia,serif;font-size:42px}
+.talent-public-identity{padding:24px;min-width:0}
+.talent-public-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.talent-public-heading h2{font-size:23px;margin:8px 0 4px}
+.talent-public-heading p,.talent-public-identity>p{font-size:10px;color:var(--muted);line-height:1.7}
+.talent-public-meta{display:flex;flex-wrap:wrap;gap:8px 15px;margin:16px 0;color:#d9c49c;font-size:8px}
+.talent-public-identity>p{max-width:700px;margin:0 0 15px}
+.talent-profile-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:15px;align-items:start}
+.talent-profile-main,.talent-profile-side{display:grid;gap:15px;min-width:0}
+.talent-profile-section{padding:18px}
+.talent-profile-section h2{font-size:14px;margin:7px 0 10px}
+.talent-profile-section>p{font-size:10px;color:var(--muted);line-height:1.8;white-space:pre-line}
+.talent-media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.talent-media-tile{min-height:145px;padding:13px;border:1px dashed #66543a;border-radius:9px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;background:linear-gradient(145deg,#302719,#1a191e)}
+.talent-media-tile>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#49371c;color:var(--gold2);font-size:14px}
+.talent-media-tile b{font-size:9px}.talent-media-tile small{font-size:8px;color:var(--muted);line-height:1.5}
+.media-photo{background:linear-gradient(145deg,#34252b,#1a191e)}.media-audio{background:linear-gradient(145deg,#26323b,#1a191e)}
+.talent-muted-note{margin-top:12px!important;font-size:8px!important;color:var(--dim)!important}
+.talent-timeline{display:grid;gap:0;margin:13px 0}
+.talent-timeline>div{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.talent-timeline i{flex:none;width:8px;height:8px;margin-top:4px;border-radius:50%;background:var(--gold2)}
+.talent-timeline p{margin:0;color:var(--text);font-size:9px;line-height:1.6}
+.talent-chip-list{display:flex;flex-wrap:wrap;gap:7px}
+.talent-chip-list span{padding:6px 8px;border:1px solid var(--line);border-radius:20px;background:#242229;color:#e7d5b2;font-size:8px}
+.profile-completion-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.profile-completion-head h2{margin:0}.profile-completion-head b{color:var(--gold2);font-size:14px}
+.talent-profile-side .profile-completion small{display:block;margin-top:9px;color:var(--muted);font-size:8px;line-height:1.7}
+@media(max-width:850px){.talent-public-hero{grid-template-columns:1fr}.talent-public-cover{min-height:190px}.talent-profile-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.talent-profile-actions{width:100%}.talent-profile-actions button{flex:1;min-height:40px}.talent-editor-grid{grid-template-columns:1fr}.talent-editor-grid label.wide{grid-column:auto}.talent-editor-footer{align-items:stretch;flex-direction:column}.talent-editor-footer button{width:100%;min-height:42px}.talent-public-identity{padding:17px}.talent-public-heading{flex-direction:column}.talent-public-heading h2{font-size:19px}.talent-media-grid{grid-template-columns:1fr}.talent-media-tile{min-height:105px}.talent-profile-section{padding:15px}}
