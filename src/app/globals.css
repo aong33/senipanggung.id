@@ -396,3 +396,39 @@
 .talent-profile-side .profile-completion small{display:block;margin-top:9px;color:var(--muted);font-size:8px;line-height:1.7}
 @media(max-width:850px){.talent-public-hero{grid-template-columns:1fr}.talent-public-cover{min-height:190px}.talent-profile-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.talent-profile-actions{width:100%}.talent-profile-actions button{flex:1;min-height:40px}.talent-editor-grid{grid-template-columns:1fr}.talent-editor-grid label.wide{grid-column:auto}.talent-editor-footer{align-items:stretch;flex-direction:column}.talent-editor-footer button{width:100%;min-height:42px}.talent-public-identity{padding:17px}.talent-public-heading{flex-direction:column}.talent-public-heading h2{font-size:19px}.talent-media-grid{grid-template-columns:1fr}.talent-media-tile{min-height:105px}.talent-profile-section{padding:15px}}
+
+
+/* Portfolio manager controls — local-only editing and ordering */
+.portfolio-manager-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.portfolio-manager-summary>div{display:flex;flex-direction:column;gap:4px;padding:13px;border:1px solid var(--line);border-radius:9px;background:#1b1a20}
+.portfolio-manager-summary b{font-size:19px;color:var(--gold2)}
+.portfolio-manager-summary span{font-size:8px;color:var(--muted)}
+.portfolio-manager-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0}
+.portfolio-manager-toolbar h2{font-size:15px;margin:0 0 4px}
+.portfolio-manager-toolbar p{font-size:9px;color:var(--muted);margin:0}
+.portfolio-manager-toolbar select{padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:#17161b;color:var(--text);font-size:9px}
+.portfolio-editor{padding:18px}
+.portfolio-editor .panel-heading h2{font-size:15px;margin:5px 0}
+.portfolio-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.portfolio-editor-grid label{display:grid;gap:6px;color:var(--muted);font-size:9px}
+.portfolio-editor-grid label.wide{grid-column:1/-1}
+.portfolio-editor-grid input:not([type=checkbox]),.portfolio-editor-grid select,.portfolio-editor-grid textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:#17161b;color:var(--text);font:inherit;font-size:10px}
+.portfolio-editor-grid textarea{min-height:75px;resize:vertical}
+.portfolio-editor-grid .featured-toggle{display:flex;align-items:center;gap:8px;color:var(--gold2)}
+.portfolio-editor-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.portfolio-editor-footer small{max-width:600px;color:var(--muted);font-size:8px;line-height:1.6}
+.portfolio-manager-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.portfolio-manager-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#1b1a20}
+.portfolio-manager-art{width:100%;min-height:145px;padding:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:0;color:white;cursor:pointer}
+.portfolio-manager-art>span{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff8a;border-radius:50%;font-size:16px}
+.portfolio-manager-art small{font-size:7px;letter-spacing:1.2px;color:#ffffffb8}
+.portfolio-manager-copy{display:grid;gap:6px;padding:13px}
+.portfolio-manager-copy>b{font-size:11px;line-height:1.5}
+.portfolio-manager-copy>p{margin:0;color:var(--muted);font-size:8px;line-height:1.6}
+.portfolio-manager-copy>small{color:var(--dim);font-size:7px}
+.featured-work-tag{width:max-content;padding:4px 7px;border-radius:20px;background:#302719;color:var(--gold2);font-size:7px;letter-spacing:.5px}
+.portfolio-manager-actions{display:flex;align-items:center;gap:6px;padding:0 13px 13px}
+.portfolio-manager-actions button{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#242229;color:var(--text);font-size:8px}
+.portfolio-manager-actions button:disabled{opacity:.35;cursor:not-allowed}
+.portfolio-manager-actions button:last-child{margin-left:auto;color:#e5a6a6}
+@media(max-width:600px){.portfolio-manager-summary{grid-template-columns:1fr 1fr}.portfolio-manager-toolbar{align-items:flex-start;flex-direction:column}.portfolio-manager-toolbar select{width:100%;min-height:40px}.portfolio-editor-grid{grid-template-columns:1fr}.portfolio-editor-grid label.wide{grid-column:auto}.portfolio-editor-footer{align-items:stretch;flex-direction:column}.portfolio-editor-footer button{min-height:42px}.portfolio-manager-grid{grid-template-columns:1fr}.portfolio-manager-art{min-height:120px}.portfolio-manager-actions button{min-height:36px}}
