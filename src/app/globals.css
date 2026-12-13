@@ -150,3 +150,21 @@
 .calendar-grid button.range-day.range-start,.calendar-grid button.range-day.range-week-start{border-top-left-radius:999px!important;border-bottom-left-radius:999px!important}
 .calendar-grid button.range-day.range-end,.calendar-grid button.range-day.range-week-end{border-top-right-radius:999px!important;border-bottom-right-radius:999px!important}
 .calendar-grid button.range-day.selected-day{border-radius:999px!important;outline:2px solid var(--gold2);outline-offset:-2px;z-index:1}
+
+/* Explicit day markers keep availability visible even when theme/status backgrounds overlap. */
+.calendar-grid button{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.calendar-day-number{position:relative;z-index:2;line-height:1.15}
+.calendar-day-marker{display:block;width:5px;height:5px;border-radius:50%;position:relative;z-index:2;background:#9b98a1}
+.calendar-day-marker.marker-unavailable{background:#c1bdc8}
+.calendar-day-marker.marker-external{background:#65a9df}
+.calendar-day-marker.marker-hold{background:#f3bf55}
+.calendar-day-marker.marker-tentative{background:#c39a45}
+.calendar-day-marker.marker-disputed{background:#d77c79}
+.calendar-day-marker.marker-confirmed{background:#f5a400}
+.calendar-grid button.availability-range-day.unavailable-day{background:#514d57!important;color:#f2eff5!important;border-radius:0!important}
+.calendar-grid button.availability-range-day.external-day{background:#284a67!important;color:#e1f2ff!important;border-radius:0!important}
+.calendar-grid button.availability-range-day.hold-day{background:#49371c!important;color:#ffcf73!important;border-radius:0!important}
+.calendar-grid button.availability-range-day.range-start{border-radius:999px 0 0 999px!important}
+.calendar-grid button.availability-range-day.range-end{border-radius:0 999px 999px 0!important}
+.calendar-grid button.availability-range-day.range-week-start{border-top-left-radius:999px!important;border-bottom-left-radius:999px!important}
+.calendar-grid button.availability-range-day.range-week-end{border-top-right-radius:999px!important;border-bottom-right-radius:999px!important}
