@@ -432,3 +432,46 @@
 .portfolio-manager-actions button:disabled{opacity:.35;cursor:not-allowed}
 .portfolio-manager-actions button:last-child{margin-left:auto;color:#e5a6a6}
 @media(max-width:600px){.portfolio-manager-summary{grid-template-columns:1fr 1fr}.portfolio-manager-toolbar{align-items:flex-start;flex-direction:column}.portfolio-manager-toolbar select{width:100%;min-height:40px}.portfolio-editor-grid{grid-template-columns:1fr}.portfolio-editor-grid label.wide{grid-column:auto}.portfolio-editor-footer{align-items:stretch;flex-direction:column}.portfolio-editor-footer button{min-height:42px}.portfolio-manager-grid{grid-template-columns:1fr}.portfolio-manager-art{min-height:120px}.portfolio-manager-actions button{min-height:36px}}
+
+
+/* Artist public portfolio preview — local-only presentation. */
+.artist-public-page{display:grid;gap:17px}
+.artist-public-hero{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.4fr);overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#1b1a20}
+.artist-public-cover{min-height:270px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:radial-gradient(circle at 50% 45%,#87643a,#30231e 58%,#17161b);color:#f4dfb5}
+.artist-public-kicker,.artist-public-cover-foot{font-size:8px;letter-spacing:1.6px;text-align:center}
+.artist-public-monogram{display:grid;place-items:center;width:118px;height:118px;border:1px solid #f4dfb5a0;border-radius:50%;font-family:Georgia,serif;font-size:48px}
+.artist-public-intro{padding:27px;align-self:center}
+.artist-public-intro h2{font-size:clamp(23px,3vw,34px);margin:9px 0 4px}
+.artist-public-subtitle{color:#e6c987!important;font-size:10px!important}
+.artist-public-intro>p{max-width:650px;color:var(--muted);font-size:10px;line-height:1.8}
+.artist-public-tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.artist-public-tags span{padding:6px 9px;border:1px solid var(--line);border-radius:20px;color:#e7d5b2;font-size:8px}
+.artist-public-actions{display:flex;flex-wrap:wrap;gap:8px}
+.artist-public-showreel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);overflow:hidden;border:1px solid var(--line);border-radius:11px;background:#1b1a20}
+.artist-showreel-art{min-height:210px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 35%,#72522c,#211d20 70%);color:#f4dfb5;text-align:center}
+.artist-showreel-art>span{display:grid;place-items:center;width:48px;height:48px;border:1px solid #f4dfb5a0;border-radius:50%;font-size:17px}
+.artist-showreel-art small{font-size:7px;letter-spacing:1.5px;color:#ffffffb8}
+.artist-showreel-art b{font-family:Georgia,serif;font-size:19px}
+.artist-showreel-copy{padding:23px;align-self:center}
+.artist-showreel-copy h3,.artist-public-section h3{font-size:17px;margin:8px 0}
+.artist-showreel-copy p,.artist-public-section p{font-size:9px;line-height:1.8;color:var(--muted)}
+.artist-showreel-copy small{font-size:8px;color:var(--dim)}
+.artist-public-section{padding:20px;border:1px solid var(--line);border-radius:11px;background:#1b1a20}
+.artist-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.artist-section-heading h3{font-size:17px;margin:7px 0 0}
+.artist-section-heading>span{font-size:8px;color:var(--muted)}
+.artist-public-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.artist-public-work{overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#17161b}
+.artist-public-work-art{min-height:125px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:white}
+.artist-public-work-art>span{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff8a;border-radius:50%}
+.artist-public-work-art small{font-size:7px;letter-spacing:1.1px;color:#ffffffb8}
+.artist-public-work>div:last-child{padding:12px}
+.artist-public-work b{font-size:10px}
+.artist-public-work p{margin:5px 0 0;font-size:8px;line-height:1.6;color:var(--muted)}
+.artist-public-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.artist-public-section ul{padding-left:17px;color:var(--muted);font-size:9px;line-height:2}
+.artist-public-contact{display:grid;gap:10px;margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+.artist-public-contact b{font-size:10px}
+.artist-public-contact button{width:max-content}
+@media(max-width:750px){.artist-public-hero,.artist-public-showreel,.artist-public-bottom-grid{grid-template-columns:1fr}.artist-public-cover{min-height:190px}.artist-public-intro{padding:19px}.artist-showreel-art{min-height:175px}}
+@media(max-width:520px){.artist-public-work-grid{grid-template-columns:1fr}.artist-public-section{padding:15px}.artist-public-actions button{flex:1;min-height:40px}.artist-public-contact button{width:100%;min-height:42px}}
