@@ -67,7 +67,7 @@ export default function Home(){
  const [availabilityKind,setAvailabilityKind]=useState<DemoAvailability["kind"]>("external");
  const [availabilityNote,setAvailabilityNote]=useState("");
  const [roleMenu,setRoleMenu]=useState(false);
- const categories=useMemo(()=>Array.from(new Set([...talents.map(t=>t.genre),...customCategories])).sort((a,b)=>a.localeCompare(b,"id")),[customCategories]);
+ const categories=useMemo(()=>Array.from(new Set(["Singing / Vocalist","Band / Ensemble","Jazz Band","Pop · Soul","Pop Rock","DJ / Electronic Music","Orchestra","Choir / Vocal Group","Instrumentalist","MC & Host","Dance","Contemporary Dance","Traditional Dance","Magic & Mentalist","Circus & Acrobatics","Theatre / Acting","Musical Theatre","Puppetry / Wayang","Comedy / Stand-up","Storytelling / Spoken Word","Poetry / Slam","Traditional & Cultural Performance","Performance Art","Street Performance","Drag / Cabaret","Circus & Physical Theatre",...talents.map(t=>t.genre),...customCategories])).sort((a,b)=>a.localeCompare(b,"id")),[customCategories]);
  const filtered=useMemo(()=>talents.filter(t=>(t.name+" "+t.genre+" "+t.city).toLowerCase().includes(query.toLowerCase())&&(genre==="Semua"||t.genre===genre)&&(city==="Semua kota"||t.city===city)&&(!emergingOnly||t.experienceLevel==="emerging"||t.independent)),[query,genre,city,emergingOnly]);
  const notify=(s:string)=>{setToast(s);window.setTimeout(()=>setToast(""),2600)};
  const switchRole=(r:Role)=>{setRole(r);setPage(r==="admin"?"admin":"home");setRoleMenu(false);};
