@@ -1,0 +1,46 @@
+name: Playwright Booking E2E
+
+on:
+  pull_request:
+  push:
+    branches: [main, "test/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  booking-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run booking workflow acceptance tests
+        run: npm run test:e2e
+        env:
+          CI: true
+
+      - name: Upload Playwright report and failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-booking-e2e-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
