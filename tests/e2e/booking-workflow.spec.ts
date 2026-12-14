@@ -20,7 +20,12 @@ async function createBooking(page: Page, eventName = "Playwright QA Gala") {
 }
 
 async function openBooking(page: Page) {
-  await page.locator(".side-nav button").filter({ hasText: "Booking" }).first().click();
+  const mobileBooking = page.locator(".mobile-nav button").filter({ hasText: "Booking" }).first();
+  if (await mobileBooking.isVisible()) {
+    await mobileBooking.click();
+  } else {
+    await page.locator(".side-nav button").filter({ hasText: "Booking" }).first().click();
+  }
   const detailButton = page.getByRole("button", { name: /Detail/ }).first();
   await expect(detailButton).toBeVisible();
   await detailButton.click();
@@ -28,8 +33,12 @@ async function openBooking(page: Page) {
 }
 
 async function closeBooking(page: Page) {
-  const close = page.locator(".close-modal");
-  if (await close.isVisible()) await close.click();
+  const backdrop = page.locator(".modal-backdrop").last();
+  if (await backdrop.isVisible()) {
+    // The modal's close icon is positioned outside the viewport in the booking panel.
+    // Clicking the backdrop is the UI's supported close interaction.
+    await backdrop.click({ position: { x: 8, y: 8 } });
+  }
 }
 
 async function switchRoleAndOpenBooking(page: Page, role: "Talent" | "Event Coordinator") {
@@ -57,9 +66,9 @@ async function moveTalentBookingToQuotation(page: Page) {
 test.describe("SeniPanggung booking workflow – frontend local preview", () => {
   test("TC-01: Event Coordinator creates an inquiry and opens the booking", async ({ page }) => {
     await createBooking(page, "TC01 Inquiry Creation");
-    await expect(page.getByText("TC01 Inquiry Creation")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "TC01 Inquiry Creation" })).toBeVisible();
     await expect(page.getByText("Nadhira Jazz Collective")).toBeVisible();
-    await expect(page.getByText("INQUIRY_SENT")).toBeVisible();
+    await expect(page.getByText("INQUIRY SENT")).toBeVisible();
   });
 
   test("TC-02/03/05/06/07/08: approved changes require every impact review before quotation and SPK progression", async ({ page }) => {
@@ -156,7 +165,7 @@ test.describe("SeniPanggung booking workflow – frontend local preview", () => 
   test("TC-12: demo booking state is session-only and is not persisted after refresh", async ({ page }) => {
     await createBooking(page, "TC12 Session Only");
     await page.reload();
-    await page.getByRole("button", { name: "Booking", exact: true }).click();
+    await openBooking(page);
     await expect(page.getByText("Belum ada booking")).toBeVisible();
   });
 });
