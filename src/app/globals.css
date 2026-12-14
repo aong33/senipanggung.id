@@ -809,3 +809,7 @@
 
 /* Booking lifecycle terminal-action reason — local preview safeguard */
 .booking-terminal-reason{display:grid;gap:7px;margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:9px;background:#19191f}.booking-terminal-reason label{font-size:9px;font-weight:700;color:var(--text)}.booking-terminal-reason label span{font-weight:400;color:var(--muted)}.booking-terminal-reason textarea{width:100%;min-height:58px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:7px;background:#111116;color:var(--text);font:inherit;font-size:10px;line-height:1.6;outline:none}.booking-terminal-reason textarea:focus{border-color:var(--gold)}
+
+.dispute-resolution-panel{margin-top:16px;padding:20px;border:1px solid rgba(245,158,11,.28);border-radius:16px;background:rgba(245,158,11,.045)}
+.dispute-resolution-panel h3{margin:8px 0;font-size:18px}.dispute-resolution-panel p{margin:8px 0;color:var(--muted,#a1a1aa);line-height:1.55}.dispute-resolution-panel small{display:block;color:var(--muted,#a1a1aa);margin-top:8px}.dispute-resolution-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media(max-width:640px){.dispute-resolution-actions{display:grid}.dispute-resolution-actions button{width:100%}}
