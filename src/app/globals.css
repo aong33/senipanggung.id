@@ -705,3 +705,20 @@
 .inquiry-guidance small{color:var(--muted);font-size:8px}
 .action-modal button:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.45)}
 @media(max-width:600px){.inquiry-guidance{padding:10px}.action-modal .form-two{grid-template-columns:1fr}}
+
+
+/* Booking lifecycle progress visibility in coordinator and talent workspaces. */
+.booking-row-progress{grid-column:1/-1;min-width:0;padding:0 0 7px 4px}
+.booking-progress{display:grid;gap:7px;min-width:0;margin:9px 0 11px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#17161b}
+.booking-progress-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.booking-progress-steps>div{display:grid;justify-items:center;gap:5px;min-width:0;color:var(--dim);text-align:center}
+.booking-progress-steps>div>span{display:grid;place-items:center;width:21px;height:21px;border:1px solid var(--line);border-radius:50%;font-size:8px}
+.booking-progress-steps>div>small{font-size:7px;line-height:1.25;overflow-wrap:anywhere}
+.booking-progress-steps>div.done>span{border-color:#64866c;background:#24372a;color:#b8d9bd}
+.booking-progress-steps>div.current>span{border-color:#c59b59;background:#3a2e1e;color:#f0d39a}
+.booking-progress-steps>div.done,.booking-progress-steps>div.current{color:var(--text)}
+.booking-next-step{margin:0;color:var(--gold2);font-size:8px;line-height:1.5}
+.booking-next-step:before{content:"NEXT · ";font-weight:700;letter-spacing:.5px}
+.booking-next-step.terminal{color:var(--muted)}
+.booking-mobile-card .booking-progress{margin:11px 0}
+@media(max-width:700px){.booking-row-progress{padding:0 10px}.booking-progress{padding:9px 7px}.booking-progress-steps>div>small{font-size:6.5px}.booking-progress-steps>div>span{width:19px;height:19px}}
