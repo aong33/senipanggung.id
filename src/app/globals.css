@@ -805,3 +805,7 @@
 .booking-impact-actions{display:flex;flex-wrap:wrap;gap:7px}
 .booking-impact-actions button{min-height:34px;padding:7px 10px;font-size:11px}
 @media(max-width:640px){.booking-impact-actions{display:grid;grid-template-columns:1fr}.booking-impact-actions button{width:100%;min-height:40px}}
+
+
+/* Booking lifecycle terminal-action reason — local preview safeguard */
+.booking-terminal-reason{display:grid;gap:7px;margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:9px;background:#19191f}.booking-terminal-reason label{font-size:9px;font-weight:700;color:var(--text)}.booking-terminal-reason label span{font-weight:400;color:var(--muted)}.booking-terminal-reason textarea{width:100%;min-height:58px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:7px;background:#111116;color:var(--text);font:inherit;font-size:10px;line-height:1.6;outline:none}.booking-terminal-reason textarea:focus{border-color:var(--gold)}
