@@ -697,3 +697,11 @@
   .profile-preview-top{gap:8px}
   .profile-preview-top h2{font-size:16px}
 }
+
+
+/* Inquiry form clarity and local-only validation. */
+.inquiry-guidance{display:grid;gap:6px;margin:2px 0 4px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#17161b}
+.inquiry-guidance b{margin-bottom:2px;color:var(--gold2);font-size:9px}
+.inquiry-guidance small{color:var(--muted);font-size:8px}
+.action-modal button:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.45)}
+@media(max-width:600px){.inquiry-guidance{padding:10px}.action-modal .form-two{grid-template-columns:1fr}}
