@@ -20,7 +20,7 @@ async function createBooking(page: Page, eventName = "Playwright QA Gala") {
 }
 
 async function openBooking(page: Page) {
-  await page.getByRole("button", { name: "Booking", exact: true }).click();
+  await page.locator(".side-nav button").filter({ hasText: "Booking" }).first().click();
   const detailButton = page.getByRole("button", { name: /Detail/ }).first();
   await expect(detailButton).toBeVisible();
   await detailButton.click();
