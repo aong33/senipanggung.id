@@ -768,3 +768,26 @@
 .booking-checklist-list label span{font-size:13px;line-height:1.5}
 .booking-checklist-list label span.is-done{color:var(--muted, #817b73);text-decoration:line-through}
 @media(max-width:640px){.booking-checklist-panel{padding:16px}}
+
+
+/* Booking change and cancellation requests — frontend-only workflow. */
+.booking-change-panel{margin:18px 0;padding:22px;border:1px solid var(--line, #e8e3dc);border-radius:18px;background:var(--surface, #fff)}
+.booking-change-panel .panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.booking-change-panel .panel-heading h3{margin:5px 0;font-size:16px}
+.booking-change-panel .panel-heading p{margin:4px 0;color:var(--muted, #817b73);font-size:12px;line-height:1.5}
+.booking-change-form{display:grid;gap:12px;padding:15px;border:1px solid var(--line, #e8e3dc);border-radius:12px;background:var(--surface-soft, #faf8f5)}
+.booking-change-form label{display:grid;gap:6px;font-size:12px;font-weight:600}
+.booking-change-form select,.booking-change-form textarea{width:100%;min-width:0;border:1px solid var(--line, #e8e3dc);border-radius:9px;padding:11px 12px;background:var(--surface, #fff);color:inherit;font:inherit}
+.booking-change-form textarea{resize:vertical;line-height:1.5}
+.booking-change-form .gold-btn{justify-self:start;min-height:42px}
+.booking-change-list{display:grid;gap:10px;margin:15px 0 5px;padding:0;list-style:none}
+.booking-change-list li{display:grid;gap:7px;padding:14px;border:1px solid var(--line, #e8e3dc);border-radius:12px}
+.booking-change-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.booking-change-heading>b{font-size:13px}
+.change-status{padding:4px 8px;border-radius:99px;font-size:10px;font-weight:700;background:#eee9df;color:#74634a}
+.change-status.approved{background:#e4eee5;color:#386342}.change-status.rejected{background:#f4e6e4;color:#8a4941}
+.booking-change-list p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+.booking-change-list small{color:var(--muted, #817b73);font-size:10px}
+.booking-change-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
+.booking-change-actions button{min-height:36px;padding:7px 13px}
+@media(max-width:640px){.booking-change-panel{padding:16px}.booking-change-panel .panel-heading{flex-direction:column}.booking-change-form .gold-btn{width:100%}.booking-change-actions{display:grid;grid-template-columns:1fr 1fr}.booking-change-actions button{width:100%}}
