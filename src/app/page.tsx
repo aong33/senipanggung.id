@@ -11,7 +11,9 @@ type BookingNote = { id:string; content:string; author:string; createdAt:string;
 type BookingChecklistItem = { id:string; label:string; done:boolean; };
 type BookingChangeImpact = { status:"Quotation perlu ditinjau"|"Koordinasi produksi diperlukan"|"Tidak ada dampak teridentifikasi"; note:string; reviewer:string; reviewedAt:string; };
 type BookingChangeRequest = { id:string; kind:"Perubahan tanggal"|"Perubahan lokasi"|"Perubahan kebutuhan"|"Pembatalan"; detail:string; requester:string; requestedAt:string; status:"Menunggu"|"Disetujui"|"Ditolak"; responder?:string; respondedAt?:string; impactReview?:BookingChangeImpact; };
-type DisputeResolution = { outcome:"continue_review"|"close_booking"; decision:string; decidedBy:string; decidedAt:string; };\ntype BookingCancellation = { reason:string; recordedBy:string; recordedAt:string; };\ntype DemoBooking = { id:string; eventId:string; eventName:string; date:string; city:string; budget:number; talent:Talent; message:string; status:string; quoteTotal:number; quoteVersion:number; spkCoordinatorSigned:boolean; spkTalentSigned:boolean; bapCoordinatorApproved:boolean; bapTalentApproved:boolean; activity?:BookingActivity[]; notes?:BookingNote[]; checklist?:BookingChecklistItem[]; changeRequests?:BookingChangeRequest[]; disputeResolution?:DisputeResolution; cancellationRecord?:BookingCancellation; };
+type DisputeResolution = { outcome:"continue_review"|"close_booking"; decision:string; decidedBy:string; decidedAt:string; };
+type BookingCancellation = { reason:string; recordedBy:string; recordedAt:string; };
+type DemoBooking = { id:string; eventId:string; eventName:string; date:string; city:string; budget:number; talent:Talent; message:string; status:string; quoteTotal:number; quoteVersion:number; spkCoordinatorSigned:boolean; spkTalentSigned:boolean; bapCoordinatorApproved:boolean; bapTalentApproved:boolean; activity?:BookingActivity[]; notes?:BookingNote[]; checklist?:BookingChecklistItem[]; changeRequests?:BookingChangeRequest[]; disputeResolution?:DisputeResolution; cancellationRecord?:BookingCancellation; };
 type OpenCallApplication={id:number;callId:number;artist:string;category:string;intro:string;submittedAt:string;status:"Baru"|"Ditinjau"|"Shortlisted"|"Tidak terpilih";};
 type DemoAvailability = { id:string; date:string; endDate?:string; kind:"external"|"hold"|"unavailable"; note:string; };
 const talents:Talent[] = [
@@ -213,7 +215,9 @@ function Profile({role,onEdit,onStudio,onCalendar}:{role:Role;onEdit:()=>void;on
  const [disciplines,setDisciplines]=useState("Jazz, Pop, Soul, Live Band");
  const [skills,setSkills]=useState("Vocal harmony, improvisasi, ensemble performance");
  const [story,setStory]=useState("Kami percaya setiap panggung adalah ruang untuk bercerita. Kami mengeksplorasi jazz dan musik Nusantara dalam format yang hangat, terbuka untuk kolaborasi, dan dekat dengan audiens.");
- const [experience,setExperience]=useState("Community jazz session · Jakarta\nAcoustic showcase · Bandung\nIndependent music collaboration · 2025");
+ const [experience,setExperience]=useState("Community jazz session · Jakarta
+Acoustic showcase · Bandung
+Independent music collaboration · 2025");
  const [formats,setFormats]=useState("Solo vocalist, duo, full band");
  const [technical,setTechnical]=useState("2 vocal microphones, stereo DI, 4 monitor mixes, keyboard stand");
  const [availability,setAvailability]=useState("Jakarta · Jabodetabek · Perjalanan luar kota berdasarkan kesepakatan");
@@ -250,7 +254,8 @@ function Profile({role,onEdit,onStudio,onCalendar}:{role:Role;onEdit:()=>void;on
   <div className="talent-profile-grid"><div className="talent-profile-main">
    <section className="panel talent-profile-section"><span className="eyebrow">ARTIST STORY</span><h2>Cerita di balik karya</h2><p>{story}</p></section>
    <section className="panel talent-profile-section"><div className="panel-heading"><div><span className="eyebrow">SHOWREEL & MEDIA GALLERY</span><h2>Potongan karya</h2></div><span className="application-status">Media belum diunggah</span></div><div className="talent-media-grid"><div className="talent-media-tile media-video"><span>▶</span><b>Showreel / demo clip</b><small>Video latihan atau penampilan</small></div><div className="talent-media-tile media-photo"><span>▧</span><b>Performance photo</b><small>Foto panggung / rehearsal</small></div><div className="talent-media-tile media-audio"><span>♫</span><b>Audio sample</b><small>Rekaman karya atau demo</small></div></div><p className="talent-muted-note">Placeholder media. Fitur upload dan pemutaran belum terhubung.</p></section>
-   <section className="panel talent-profile-section"><span className="eyebrow">EXPERIENCE & COMMUNITY</span><h2>Perjalanan berkarya</h2><div className="talent-timeline">{experience.split("\n").filter(Boolean).map((item,i)=><div key={i}><i/><p>{item}</p></div>)}</div><p className="talent-muted-note">Pengalaman komunitas, latihan terbuka, dan kolaborasi dapat ditampilkan—tidak harus berupa acara komersial.</p></section>
+   <section className="panel talent-profile-section"><span className="eyebrow">EXPERIENCE & COMMUNITY</span><h2>Perjalanan berkarya</h2><div className="talent-timeline">{experience.split("
+").filter(Boolean).map((item,i)=><div key={i}><i/><p>{item}</p></div>)}</div><p className="talent-muted-note">Pengalaman komunitas, latihan terbuka, dan kolaborasi dapat ditampilkan—tidak harus berupa acara komersial.</p></section>
   </div><aside className="talent-profile-side">
    <section className="panel talent-profile-section"><span className="eyebrow">DISCIPLINES & SKILLS</span><h2>Keahlian</h2><div className="talent-chip-list">{(disciplines+", "+skills).split(",").map((x,i)=><span key={i}>{x.trim()}</span>)}</div></section>
    <section className="panel talent-profile-section"><span className="eyebrow">PERFORMANCE FORMAT</span><h2>Format tampil</h2><p>{formats}</p></section>
