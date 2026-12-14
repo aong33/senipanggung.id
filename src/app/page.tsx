@@ -6,7 +6,8 @@ type Role = "event_coordinator" | "talent" | "admin";
 type Page = "home" | "explore" | "open_calls" | "bookings" | "messages" | "profile" | "calendar" | "studio" | "admin";
 type Talent = { id:number; name:string; genre:string; city:string; price:number; rating:string; gigs:number; initials:string; tone:string; verified:boolean; bio:string; experienceLevel?:"emerging"|"established"; independent?:boolean; };
 type DemoEvent = { id:string; name:string; date:string; city:string; budget:number; };
-type BookingActivity = { id:string; fromStatus:string|null; toStatus:string; note:string; actor:string; occurredAt:string; };\ntype DemoBooking = { id:string; eventId:string; eventName:string; date:string; city:string; budget:number; talent:Talent; message:string; status:string; quoteTotal:number; quoteVersion:number; spkCoordinatorSigned:boolean; spkTalentSigned:boolean; bapCoordinatorApproved:boolean; bapTalentApproved:boolean; activity?:BookingActivity[]; };
+type BookingActivity = { id:string; fromStatus:string|null; toStatus:string; note:string; actor:string; occurredAt:string; };
+type DemoBooking = { id:string; eventId:string; eventName:string; date:string; city:string; budget:number; talent:Talent; message:string; status:string; quoteTotal:number; quoteVersion:number; spkCoordinatorSigned:boolean; spkTalentSigned:boolean; bapCoordinatorApproved:boolean; bapTalentApproved:boolean; activity?:BookingActivity[]; };
 type OpenCallApplication={id:number;callId:number;artist:string;category:string;intro:string;submittedAt:string;status:"Baru"|"Ditinjau"|"Shortlisted"|"Tidak terpilih";};
 type DemoAvailability = { id:string; date:string; endDate?:string; kind:"external"|"hold"|"unavailable"; note:string; };
 const talents:Talent[] = [
