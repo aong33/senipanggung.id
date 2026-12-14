@@ -504,3 +504,13 @@
 .public-profile-preview-footer b{font-size:10px}.public-profile-preview-footer small{margin-top:5px;color:var(--muted);font-size:8px}
 .public-profile-preview-footer button{flex:none}
 @media(max-width:600px){.public-profile-preview-body{padding:16px}.public-profile-preview-heading{flex-direction:column}.public-profile-preview-price{justify-items:start}.public-profile-preview-columns{grid-template-columns:1fr}.public-profile-preview-footer{align-items:stretch;flex-direction:column}.public-profile-preview-footer button{width:100%;min-height:42px}.public-profile-preview-backdrop{padding:12px 8px}}
+
+/* Profile quality checklist — required basics separated from optional portfolio enrichment. */
+.profile-checklist{display:grid;gap:7px;margin-top:12px}
+.profile-checklist>div{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:7px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#17161b;color:var(--muted);font-size:8px}
+.profile-checklist>div>span{color:#c69d58;font-size:11px}
+.profile-checklist>div>b{font-size:7px;font-weight:600;color:#d7ad68}
+.profile-checklist>div.is-done{border-color:#385a45;background:#1c2921;color:#d5e6d8}
+.profile-checklist>div.is-done>span,.profile-checklist>div.is-done>b{color:#9fd2aa}
+.profile-enrichment-head{margin-top:19px;padding-top:14px;border-top:1px solid var(--line)}
+.profile-completion-edit{width:100%;margin-top:13px}
