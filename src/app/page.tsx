@@ -221,9 +221,7 @@ function Profile({role,onEdit,onStudio,onCalendar}:{role:Role;onEdit:()=>void;on
  const [disciplines,setDisciplines]=useState("Jazz, Pop, Soul, Live Band");
  const [skills,setSkills]=useState("Vocal harmony, improvisasi, ensemble performance");
  const [story,setStory]=useState("Kami percaya setiap panggung adalah ruang untuk bercerita. Kami mengeksplorasi jazz dan musik Nusantara dalam format yang hangat, terbuka untuk kolaborasi, dan dekat dengan audiens.");
- const [experience,setExperience]=useState("Community jazz session · Jakarta
-Acoustic showcase · Bandung
-Independent music collaboration · 2025");
+ const [experience,setExperience]=useState("Community jazz session · Jakarta\nAcoustic showcase · Bandung\nIndependent music collaboration · 2025");
  const [formats,setFormats]=useState("Solo vocalist, duo, full band");
  const [technical,setTechnical]=useState("2 vocal microphones, stereo DI, 4 monitor mixes, keyboard stand");
  const [availability,setAvailability]=useState("Jakarta · Jabodetabek · Perjalanan luar kota berdasarkan kesepakatan");
