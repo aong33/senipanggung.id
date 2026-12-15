@@ -835,6 +835,18 @@
 .booking-overview-money{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .booking-overview-money b{font-size:9px;text-align:right}
 .booking-financial-warning{margin-top:10px;padding:9px;border-radius:7px;background:#2a241b;border:1px solid #4a3b25;color:#d8c6a3;font-size:8px;line-height:1.6}
+.booking-financial-fees{display:grid;gap:7px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#201f25}
+.booking-financial-fees>b{font-size:9px;color:var(--gold2)}
+.booking-financial-fees>div{display:flex;justify-content:space-between;gap:10px;font-size:9px}
+.booking-financial-fees>div span,.booking-financial-fees>small{color:var(--muted)}
+.booking-financial-fees>div strong{font-size:9px;color:var(--text);text-align:right}
+.booking-financial-fees .booking-financial-fee-total{padding-top:7px;border-top:1px solid var(--line);font-weight:700}
+.booking-financial-fees .booking-financial-fee-total strong{color:var(--gold2)}
+.booking-financial-fees>small{font-size:8px;line-height:1.5}
+.booking-financial-stage{display:grid;gap:5px;margin-top:10px;padding:9px;border:1px solid var(--line);border-radius:7px;background:#201f25}
+.booking-financial-stage span{font-size:8px;color:var(--muted)}
+.booking-financial-stage b{font-size:9px;color:var(--gold2);line-height:1.5}
+
 @media(max-width:900px){.booking-overview-grid{grid-template-columns:1fr 1fr}.booking-overview-card:last-child{grid-column:1/-1}}
 @media(max-width:560px){.booking-overview-panel{padding:13px}.booking-overview-grid{grid-template-columns:1fr}.booking-overview-card:last-child{grid-column:auto}.booking-overview-panel>.panel-heading{flex-direction:column}}
 
