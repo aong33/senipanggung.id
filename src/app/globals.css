@@ -837,3 +837,16 @@
 .booking-financial-warning{margin-top:10px;padding:9px;border-radius:7px;background:#2a241b;border:1px solid #4a3b25;color:#d8c6a3;font-size:8px;line-height:1.6}
 @media(max-width:900px){.booking-overview-grid{grid-template-columns:1fr 1fr}.booking-overview-card:last-child{grid-column:1/-1}}
 @media(max-width:560px){.booking-overview-panel{padding:13px}.booking-overview-grid{grid-template-columns:1fr}.booking-overview-card:last-child{grid-column:auto}.booking-overview-panel>.panel-heading{flex-direction:column}}
+
+
+/* Booking change request summaries and auditable decision history */
+.booking-change-reference{display:block;margin-top:4px;color:var(--muted,#a1a1aa);font-size:11px;font-weight:500}
+.booking-change-summary{margin:12px 0;padding:12px 14px;border:1px solid rgba(245,158,11,.18);border-radius:12px;background:rgba(245,158,11,.045)}
+.booking-change-summary>span,.booking-decision-history> b{display:block;margin-bottom:6px;color:var(--muted,#a1a1aa);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.booking-change-summary p,.booking-decision-entry p{margin:0;color:var(--foreground,#f4f4f5);font-size:13px;line-height:1.55;white-space:pre-wrap}
+.booking-change-summary small,.booking-decision-entry small{display:block;margin-top:7px;color:var(--muted,#a1a1aa);font-size:11px}
+.booking-decision-history{display:grid;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.booking-decision-entry{padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.025)}
+.booking-change-actions>label{display:grid;gap:6px;grid-column:1/-1;color:var(--muted,#a1a1aa);font-size:12px}
+.booking-change-actions>label textarea{width:100%;resize:vertical;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;background:rgba(0,0,0,.18);color:inherit;font:inherit}
+.booking-change-actions{align-items:end}
