@@ -53,3 +53,25 @@ test("mobile layout does not introduce horizontal page overflow", async ({ page 
   }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+test("event budget fields format amounts using Indonesian thousand separators", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Buat Event/ }).click();
+
+  const budget = page.getByLabel("Budget talent (Rp)");
+  await budget.fill("45000000");
+  await expect(budget).toHaveValue("45.000.000");
+});
+
+test("Booking Inquiry uses the custom calendar and Indonesian budget formatting", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Tanya Jadwal & Booking/ }).first().click();
+
+  const modal = page.locator(".action-modal");
+  await expect(modal.locator(".booking-date-picker")).toHaveCount(1);
+  await expect(modal.locator('input[type="date"]')).toHaveCount(0);
+
+  const budget = page.getByLabel("Budget talent (Rp)");
+  await budget.fill("15000000");
+  await expect(budget).toHaveValue("15.000.000");
+});
