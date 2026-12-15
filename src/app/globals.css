@@ -913,3 +913,9 @@
 .booking-cancellation-request-note{margin:12px 0;padding:12px 14px;border:1px solid rgba(217,119,87,.32);border-radius:10px;background:rgba(217,119,87,.07)}
 .booking-cancellation-request-note b{display:block;margin-bottom:6px;color:#e7a18d;font-size:11px}
 .booking-cancellation-request-note p{margin:0;color:var(--muted,#a1a1aa);font-size:12px;line-height:1.6}
+
+/* Explicit closure confirmation controls. */
+.dispute-resolution-actions label{display:flex;flex-direction:column;gap:7px;width:100%;color:var(--muted,#a1a1aa);font-size:12px}
+.dispute-resolution-actions select,.dispute-resolution-actions textarea{width:100%;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:10px;background:var(--surface,#17171b);color:inherit;padding:11px;font:inherit}
+.dispute-resolution-actions textarea{resize:vertical;min-height:76px}
+.dispute-resolution-actions button:disabled{opacity:.42;cursor:not-allowed}
