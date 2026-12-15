@@ -4,7 +4,8 @@ const appUrl = process.env.BASE_URL ?? "/";
 
 async function openApp(page: import("@playwright/test").Page) {
   await page.goto(appUrl, { waitUntil: "domcontentloaded" });
-  await page.locator(".side-nav button").first().waitFor();
+  const navSelector = await page.evaluate(() => window.innerWidth <= 640 ? ".mobile-nav button" : ".side-nav button");
+  await page.locator(navSelector).first().waitFor({ state: "visible" });
   await page.waitForTimeout(250);
 }
 
