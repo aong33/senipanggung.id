@@ -1,7 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+const appUrl = process.env.BASE_URL ?? "/";
+
+async function openApp(page: import("@playwright/test").Page) {
+  await page.goto(appUrl, { waitUntil: "domcontentloaded" });
+  await page.locator(".side-nav button").first().waitFor();
+  await page.waitForTimeout(250);
+}
+
 test("Event Coordinator can navigate the primary workspace", async ({ page }) => {
-  await page.goto("/");
+  await openApp(page);
   await expect(page).toHaveTitle(/SeniPanggung\.id/);
 
   await page.locator(".side-nav button").filter({ hasText: "Jelajah" }).click();
@@ -21,7 +29,7 @@ test("Event Coordinator can navigate the primary workspace", async ({ page }) =>
 });
 
 test("Talent availability uses the custom date range picker and Admin remains reachable", async ({ page }) => {
-  await page.goto("/");
+  await openApp(page);
 
   await page.locator(".role-switch > button").click();
   await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
@@ -44,7 +52,7 @@ test("Talent availability uses the custom date range picker and Admin remains re
 
 test("mobile layout does not introduce horizontal page overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await openApp(page);
 
   await expect(page.locator(".mobile-nav")).toBeVisible();
   const dimensions = await page.evaluate(() => ({
@@ -55,7 +63,7 @@ test("mobile layout does not introduce horizontal page overflow", async ({ page 
 });
 
 test("event budget fields format amounts using Indonesian thousand separators", async ({ page }) => {
-  await page.goto("/");
+  await openApp(page);
   await page.getByRole("button", { name: /Buat Event/ }).click();
 
   const budget = page.getByLabel("Budget talent (Rp)");
@@ -64,7 +72,7 @@ test("event budget fields format amounts using Indonesian thousand separators", 
 });
 
 test("Booking Inquiry uses the custom calendar and Indonesian budget formatting", async ({ page }) => {
-  await page.goto("/");
+  await openApp(page);
   await page.getByRole("button", { name: /Tanya Jadwal & Booking/ }).first().click();
 
   const modal = page.locator(".action-modal");
