@@ -908,3 +908,8 @@
     -webkit-overflow-scrolling:touch;
   }
 }
+
+/* Cancellation requests are decisions about a request, not booking status transitions. */
+.booking-cancellation-request-note{margin:12px 0;padding:12px 14px;border:1px solid rgba(217,119,87,.32);border-radius:10px;background:rgba(217,119,87,.07)}
+.booking-cancellation-request-note b{display:block;margin-bottom:6px;color:#e7a18d;font-size:11px}
+.booking-cancellation-request-note p{margin:0;color:var(--muted,#a1a1aa);font-size:12px;line-height:1.6}
