@@ -98,12 +98,19 @@ export default function Home(){
  const switchRole=(r:Role)=>{setRole(r);setPage(r==="admin"?"admin":"home");setRoleMenu(false);};
  const startInquiry=(t:Talent)=>{setActiveTalent(t);setSelected(null);setModal("inquiry");setInquiryText("Halo, kami tertarik mengundang Anda untuk mengisi acara kami. Mohon informasi ketersediaan dan penawaran terbaiknya.");};
  const selectedBooking=demoBookings.find(b=>b.id===selectedBookingId)??demoBookings[0]??null;
- const selectedBookingTimeline=selectedBooking?[
-  ...(selectedBooking.activity??[]).filter(item=>!selectedBooking.closureRecord||!["completed","cancelled"].includes(item.toStatus)).map(item=>({id:item.id,kind:item.toStatus==="cancelled"?"cancellation":"status",title:item.toStatus.replaceAll("_"," "),note:item.note,actor:item.actor,occurredAt:item.occurredAt,fromStatus:item.fromStatus,toStatus:item.toStatus})),
-  ...(selectedBooking.closureRecord?[{id:"CLOSURE-"+selectedBooking.id,kind:"closure",title:selectedBooking.closureRecord.outcome==="cancelled"?"Final closure · cancelled":"Final closure · completed",note:selectedBooking.closureRecord.reason,actor:selectedBooking.closureRecord.recordedBy,occurredAt:selectedBooking.closureRecord.recordedAt,fromStatus:"settlement_pending",toStatus:selectedBooking.closureRecord.outcome}]:[]),
-  ...(selectedBooking.disputeResolution?[{id:"DISPUTE-DECISION-"+selectedBooking.id,kind:"dispute",title:selectedBooking.disputeResolution.outcome==="close_booking"?"Dispute · rekomendasi penutupan":"Dispute · lanjut review",note:selectedBooking.disputeResolution.decision,actor:selectedBooking.disputeResolution.decidedBy,occurredAt:selectedBooking.disputeResolution.decidedAt,fromStatus:null,toStatus:null}]:[]),
-  ...(selectedBooking.cancellationRecord&&!(selectedBooking.activity??[]).some(item=>item.toStatus==="cancelled")?[{id:"CANCEL-"+selectedBooking.id,kind:"cancellation",title:"Cancellation recorded",note:selectedBooking.cancellationRecord.reason,actor:selectedBooking.cancellationRecord.recordedBy,occurredAt:selectedBooking.cancellationRecord.recordedAt,fromStatus:null,toStatus:"cancelled"}]:[])
-].sort((a,b)=>new Date(b.occurredAt).getTime()-new Date(a.occurredAt).getTime()):[];
+ const selectedBookingTimeline=selectedBooking?(()=>{
+  const closure=selectedBooking.closureRecord;
+  const closureMatchesStatus=!!closure&&closure.outcome===selectedBooking.status;
+  const activity=selectedBooking.activity??[];
+  const cancellationActivity=activity.some(item=>item.toStatus==="cancelled");
+  const closureMatchesCancellation=closureMatchesStatus&&closure?.outcome==="cancelled";
+  return [
+   ...activity.filter(item=>!(closureMatchesStatus&&item.toStatus===closure?.outcome)).map(item=>({id:item.id,kind:item.toStatus==="cancelled"?"cancellation":"status",title:item.toStatus.replaceAll("_"," "),note:item.note,actor:item.actor,occurredAt:item.occurredAt,fromStatus:item.fromStatus,toStatus:item.toStatus})),
+   ...(closureMatchesStatus&&closure?[{id:"CLOSURE-"+selectedBooking.id,kind:"closure",title:closure.outcome==="cancelled"?"Final closure · cancelled":"Final closure · completed",note:closure.reason,actor:closure.recordedBy,occurredAt:closure.recordedAt,fromStatus:"settlement_pending",toStatus:closure.outcome}]:[]),
+   ...(selectedBooking.disputeResolution?[{id:"DISPUTE-DECISION-"+selectedBooking.id,kind:"dispute",title:selectedBooking.disputeResolution.outcome==="close_booking"?"Dispute · rekomendasi penutupan":"Dispute · lanjut review",note:selectedBooking.disputeResolution.decision,actor:selectedBooking.disputeResolution.decidedBy,occurredAt:selectedBooking.disputeResolution.decidedAt,fromStatus:null,toStatus:null}]:[]),
+   ...(selectedBooking.cancellationRecord&&!cancellationActivity&&!closureMatchesCancellation?[{id:"CANCEL-"+selectedBooking.id,kind:"cancellation",title:"Cancellation recorded",note:selectedBooking.cancellationRecord.reason,actor:selectedBooking.cancellationRecord.recordedBy,occurredAt:selectedBooking.cancellationRecord.recordedAt,fromStatus:null,toStatus:"cancelled"}]:[])
+  ].sort((a,b)=>new Date(b.occurredAt).getTime()-new Date(a.occurredAt).getTime());
+ })():[];
 
  const openBooking=(booking:DemoBooking)=>{setSelectedBookingId(booking.id);setActiveTalent(booking.talent);setModal("quote");};
  const updateBooking=(id:string,patch:Partial<DemoBooking>)=>setDemoBookings(items=>items.map(b=>b.id===id?{...b,...patch}:b));
