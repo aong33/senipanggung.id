@@ -858,3 +858,16 @@
 .booking-change-baseline small{display:block;margin-top:5px;color:var(--muted,#a1a1aa);font-size:11px}
 .booking-impact-actions>label{display:grid;gap:6px;grid-column:1/-1;color:var(--muted,#a1a1aa);font-size:12px}
 .booking-impact-actions>label textarea{width:100%;resize:vertical;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;background:rgba(0,0,0,.18);color:inherit;font:inherit}
+
+
+/* Two-party final agreement for reviewed booking changes — local preview only. */
+.booking-final-agreement{display:grid;gap:11px;margin-top:12px;padding:14px;border:1px solid rgba(197,155,89,.32);border-radius:12px;background:rgba(197,155,89,.055)}
+.booking-final-agreement>p{margin:0;color:var(--muted,#a1a1aa);font-size:12px;line-height:1.55}
+.booking-final-parties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.booking-final-parties>div{display:grid;gap:5px;min-width:0;padding:11px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(0,0,0,.12)}
+.booking-final-parties b{font-size:11px}.booking-final-parties span{font-size:12px;color:var(--gold2)}.booking-final-parties small{color:var(--muted,#a1a1aa);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.booking-final-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.booking-final-actions label{display:grid;gap:6px;grid-column:1/-1;color:var(--muted,#a1a1aa);font-size:12px}
+.booking-final-actions textarea{width:100%;resize:vertical;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;background:rgba(0,0,0,.18);color:inherit;font:inherit}
+.booking-final-actions button{min-height:38px}
+@media(max-width:640px){.booking-final-parties{grid-template-columns:1fr}.booking-final-actions{grid-template-columns:1fr}.booking-final-actions button{width:100%;min-height:42px}}
