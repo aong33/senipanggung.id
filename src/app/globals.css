@@ -919,3 +919,15 @@
 .dispute-resolution-actions select,.dispute-resolution-actions textarea{width:100%;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:10px;background:var(--surface,#17171b);color:inherit;padding:11px;font:inherit}
 .dispute-resolution-actions textarea{resize:vertical;min-height:76px}
 .dispute-resolution-actions button:disabled{opacity:.42;cursor:not-allowed}
+
+/* Timeline legend makes event categories understandable without relying on color alone. */
+.booking-timeline-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.018)}
+.booking-timeline-legend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:9px}
+.booking-timeline-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c59b59}
+.booking-timeline-legend .legend-cancellation i{background:#d97757}
+.booking-timeline-legend .legend-dispute i{background:#f59e0b}
+.booking-timeline-legend .legend-closure i{background:#4eaa83}
+.booking-timeline-unified .booking-activity-heading b{font-size:9px;line-height:1.5}
+.booking-timeline-unified .booking-activity-heading time{font-size:9px;white-space:nowrap}
+.booking-timeline-unified .booking-activity-content small{font-size:8px;line-height:1.5}
+@media(max-width:520px){.booking-timeline-legend{gap:8px 11px;padding:9px}.booking-timeline-legend span{font-size:8px}.booking-timeline-unified .booking-activity-heading time{font-size:8px}}
