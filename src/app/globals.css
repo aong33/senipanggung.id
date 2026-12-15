@@ -931,3 +931,7 @@
 .booking-timeline-unified .booking-activity-heading time{font-size:9px;white-space:nowrap}
 .booking-timeline-unified .booking-activity-content small{font-size:8px;line-height:1.5}
 @media(max-width:520px){.booking-timeline-legend{gap:8px 11px;padding:9px}.booking-timeline-legend span{font-size:8px}.booking-timeline-unified .booking-activity-heading time{font-size:8px}}
+
+
+/* Booking conversation preview refinements */
+.bubble-sender{display:block;font-size:9px;font-weight:800;color:var(--gold2);margin-bottom:5px}.chat-preview-note{grid-column:2/-1;color:var(--muted);font-size:9px;line-height:1.4}.chat-search input{width:100%;min-width:0}
