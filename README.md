@@ -12,10 +12,17 @@ Mobile-first social discovery and stage-talent marketplace for **talent**, **eve
 - Admin overview for users, verification, content moderation, bookings, disputes, and operational controls.
 
 ## Design baseline
-Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b`, Inter typography, mobile-first responsive layout.
+Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b`, Syne display typography with Inter for interface/body text, mobile-first responsive layout.
 
 ## Run locally
 `npm install && npm run dev`
+
+## Quality checks
+
+- `npm run build` — production build and TypeScript validation.
+- `npx playwright install chromium` — install the browser used by end-to-end tests.
+- `npm run test:e2e` — run workspace navigation, role switching, availability calendar, budget-formatting, and mobile-layout smoke tests.
+- GitHub Actions runs the build and browser smoke tests for pull requests targeting `main`.
 
 ## Preview behavior and boundaries
 This is an interactive frontend prototype using illustrative data and local in-memory state. It is not yet connected to authentication, persistent storage, or backend APIs. Demo actions do not contact real users, publish content, create legal documents, or move funds.
