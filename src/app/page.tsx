@@ -39,8 +39,8 @@ const lifecycleTransitions:Record<string,string[]>={
 };
 const canTransition=(from:string,to:string)=>lifecycleTransitions[from]?.includes(to)??false;
 const fmt=(n:number)=>new Intl.NumberFormat("id-ID").format(n);
-const parsePositiveAmount=(value:string)=>{const normalized=value.trim().replace(/[.,\\s]/g,"");const amount=Number(normalized);return Number.isFinite(amount)&&amount>0?amount:null;};
-const isFutureDate=(value:string)=>/^\\d{4}-\\d{2}-\\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value+"T00:00:00"))&&value>=new Date().toLocaleDateString("en-CA");
+const parsePositiveAmount=(value:string)=>{const normalized=value.trim().replace(/[.,\s]/g,"");const amount=Number(normalized);return Number.isFinite(amount)&&amount>0?amount:null;};
+const isFutureDate=(value:string)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const parsed=new Date(value+"T00:00:00");if(Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==value)return false;const today=new Date();const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");return value>=todayKey;};
 const navByRole:Record<Role,{key:Page;label:string;icon:string}[]> = {
  event_coordinator:[{key:"home",label:"Untukmu",icon:"⌂"},{key:"explore",label:"Jelajah",icon:"⌕"},{key:"open_calls",label:"Panggung Terbuka",icon:"✦"},{key:"bookings",label:"Booking",icon:"▤"},{key:"messages",label:"Pesan",icon:"▱"},{key:"profile",label:"Profil",icon:"◉"}],
  talent:[{key:"home",label:"Feed",icon:"⌂"},{key:"open_calls",label:"Cari Panggung",icon:"✦"},{key:"studio",label:"Studio",icon:"▦"},{key:"calendar",label:"Kalender",icon:"▦"},{key:"bookings",label:"Booking",icon:"▤"},{key:"profile",label:"Profil",icon:"◉"}],
