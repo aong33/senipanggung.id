@@ -850,3 +850,11 @@
 .booking-change-actions>label{display:grid;gap:6px;grid-column:1/-1;color:var(--muted,#a1a1aa);font-size:12px}
 .booking-change-actions>label textarea{width:100%;resize:vertical;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;background:rgba(0,0,0,.18);color:inherit;font:inherit}
 .booking-change-actions{align-items:end}
+
+
+.booking-change-baseline{margin:10px 0;padding:11px 13px;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(255,255,255,.025)}
+.booking-change-baseline b{display:block;margin-bottom:6px;color:var(--muted,#a1a1aa);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.booking-change-baseline p{margin:0;color:var(--foreground,#f4f4f5);font-size:12px}
+.booking-change-baseline small{display:block;margin-top:5px;color:var(--muted,#a1a1aa);font-size:11px}
+.booking-impact-actions>label{display:grid;gap:6px;grid-column:1/-1;color:var(--muted,#a1a1aa);font-size:12px}
+.booking-impact-actions>label textarea{width:100%;resize:vertical;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;background:rgba(0,0,0,.18);color:inherit;font:inherit}
