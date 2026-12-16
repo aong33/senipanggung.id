@@ -206,7 +206,9 @@ test("Talent can share a public profile preview with a scannable QR link", async
   const sharedUrl = new URL(page.url());
   sharedUrl.searchParams.set("profile", "nadhira-jazz-collective");
   await page.goto(sharedUrl.toString(), { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("tab", { name: "Halaman publik" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".artist-public-page")).toBeVisible();
+  await expect(page.locator(".studio-tabs")).toBeHidden();
+  await expect(page.locator(".topbar")).toBeHidden();
 });
 
 
