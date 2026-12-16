@@ -377,47 +377,30 @@ function Studio({onPost,notify,works,setWorks,publicWorkIds,setPublicWorkIds}:{o
  {tab==="settings"&&<section className="panel studio-info-panel"><span className="eyebrow">STUDIO PREFERENCES</span><h2>Pengaturan studio</h2><p>Pengaturan profil kreator dan distribusi konten akan tersedia setelah alur penyimpanan dan publikasi disetujui.</p><div className="studio-setting-row"><div><b>Publikasi konten</b><small>Belum terhubung · tidak ada konten yang dipublikasikan dari halaman ini.</small></div><span className="status-pill">NONAKTIF</span></div><div className="studio-setting-row"><div><b>AI Caption Assistant</b><small>Direncanakan · integrasi AI belum diaktifkan.</small></div><span className="status-pill">RENCANA</span></div><div className="studio-setting-row"><div><b>Photo enhancement</b><small>Direncanakan · pemrosesan media belum tersedia.</small></div><span className="status-pill">RENCANA</span></div></section>}</>;
 }
 function SocialContentManager({notify}:{notify:(s:string)=>void}){
- const [kind,setKind]=useState<"Story"|"Reel">("Reel");
  const [caption,setCaption]=useState("");
  const [files,setFiles]=useState<File[]>([]);
  const [stories,setStories]=useState<{id:number;caption:string;files:File[];createdAt:number}[]>([]);
- const [reels,setReels]=useState<{id:number;caption:string;files:File[];createdAt:number}[]>([]);
  const [activeStory,setActiveStory]=useState<number|null>(null);
  const [archiveOpen,setArchiveOpen]=useState(false);
- const activeStories=stories.filter(s=>Date.now()-s.createdAt<24*60*60*1000);
- const archivedStories=stories.filter(s=>Date.now()-s.createdAt>=24*60*60*1000);
- const chooseFiles=(list:FileList|null)=>{
-  if(!list)return;
-  const chosen=Array.from(list).filter(f=>f.type.startsWith("image/")||f.type.startsWith("video/"));
-  if(kind==="Reel"&&chosen.length>3){notify("Reel maksimal 3 media. Pilih ulang maksimal 3 file.");return;}
-  setFiles(kind==="Reel"?chosen.slice(0,3):chosen);
- };
- const publish=()=>{
-  if(!files.length){notify("Pilih minimal satu foto atau video.");return;}
-  const item={id:Date.now(),caption:caption.trim(),files:[...files],createdAt:Date.now()};
-  if(kind==="Story"){setStories(v=>[item,...v]);notify("Story ditambahkan ke preview lokal (24 jam).");}
-  else{setReels(v=>[item,...v]);notify("Reel ditambahkan ke feed preview lokal.");}
-  setFiles([]);setCaption("");
- };
- const media=(file:File)=>file.type.startsWith("video/")?<video controls playsInline src={URL.createObjectURL(file)}/>:<img src={URL.createObjectURL(file)} alt="Preview media talent"/>;
+ const activeStories=stories.filter(story=>Date.now()-story.createdAt<24*60*60*1000);
+ const archivedStories=stories.filter(story=>Date.now()-story.createdAt>=24*60*60*1000);
+ const chooseFiles=(list:FileList|null)=>{if(!list)return;const chosen=Array.from(list).filter(file=>file.type.startsWith("image/")||file.type.startsWith("video/"));if(chosen.some(file=>file.size>100*1024*1024)){notify("Ukuran setiap file maksimal 100 MB.");return;}setFiles(chosen);};
+ const publish=()=>{if(!files.length){notify("Pilih minimal satu foto atau video untuk Story.");return;}const item={id:Date.now(),caption:caption.trim(),files:[...files],createdAt:Date.now()};setStories(items=>[item,...items]);setFiles([]);setCaption("");notify("Story disimpan di preview lokal dan tampil selama 24 jam.");};
+ const media=(file:File)=>file.type.startsWith("video/")?<video controls playsInline src={URL.createObjectURL(file)}/>:<img src={URL.createObjectURL(file)} alt="Preview media Story"/>;
  return <section className="social-manager">
   <div className="studio-demo-label">STORY · 24 JAM · FOLLOWERS ONLY · LOCAL SESSION PREVIEW</div>
-  <div className="social-intro"><div><span className="eyebrow">SHARE YOUR STAGE</span><h2>Ceritakan momen <em>panggungmu.</em></h2><p>Story hanya terlihat oleh followers selama 24 jam. Setelah itu masuk arsip pribadi talent.</p></div><div className="social-rules"><span><b>Story</b> · 24 jam</span><span><b>Reel</b> · Maks. 3 media</span></div></div>
-  <div className="social-story-strip"><div className="social-story-add"><span>＋</span><b>Story kamu</b><small>{activeStories.length} rangkaian aktif</small></div>{activeStories.map(s=><button key={s.id} className="social-story-bubble" onClick={()=>setActiveStory(s.id)}><span>{s.files[0]?.type.startsWith("video/")?"▶":"▧"}</span><b>Story</b><small>{s.files.length} media</small></button>)}<button className="social-story-bubble archive-story-button" onClick={()=>setArchiveOpen(v=>!v)}><span>◷</span><b>Arsip</b><small>{archivedStories.length} Story</small></button></div>{archiveOpen&&<section className="panel story-archive-panel"><div className="panel-heading"><div><h3>Arsip Story</h3><p>Hanya dapat dilihat oleh pemilik akun Talent.</p></div><button className="text-action" onClick={()=>setArchiveOpen(false)}>Tutup ×</button></div>{archivedStories.length?archivedStories.map(story=><button key={story.id} className="story-archive-row" onClick={()=>setActiveStory(story.id)}><span>{story.files[0]?.type.startsWith("video/")?"▶":"▧"}</span><b>{story.caption||"Story tanpa caption"}</b><small>{new Date(story.createdAt).toLocaleString("id-ID")}</small></button>):<p className="helper">Story yang melewati 24 jam akan tersimpan di sini.</p>}</section>}
-  <div className="panel social-composer"><div className="panel-heading"><div><span className="eyebrow">CREATE CONTENT</span><h2>Buat Story atau Reel</h2></div><span className="social-local-tag">PREVIEW LOKAL</span></div>
-   <div className="social-kind-switch"><button className={kind==="Story"?"selected":""} onClick={()=>{setKind("Story");setFiles([]);}}>Story <small>24 jam · beberapa media berurutan</small></button><button className={kind==="Reel"?"selected":""} onClick={()=>{setKind("Reel");setFiles(v=>v.slice(0,3));}}>Reel <small>Feed permanen · maksimal 3 media</small></button></div>
-   <label className="social-upload">＋<b>Pilih foto atau video</b><small>{kind==="Story"?"Boleh pilih beberapa file untuk satu rangkaian Story.":"Pilih 1 sampai 3 foto/video untuk satu posting."}</small><input type="file" accept="image/*,video/*" multiple onChange={e=>chooseFiles(e.target.files)}/></label>
-   {files.length>0&&<div className="social-selected-media">{files.map((f,i)=><div key={i}>{media(f)}<small>{i+1}. {f.name}</small><button onClick={()=>setFiles(v=>v.filter((_,j)=>j!==i))}>Hapus</button></div>)}</div>}
-   <label className="social-caption">Caption<textarea value={caption} onChange={e=>setCaption(e.target.value)} placeholder="Ceritakan momen atau karya panggungmu..."/></label>
-   <div className="social-composer-footer"><small>{files.length} media dipilih {kind==="Reel"?"· batas 3 media":"· Story berurutan"}</small><button className="gold-btn" onClick={publish}>Buat {kind} preview</button></div>
+  <div className="social-intro"><div><span className="eyebrow">SHARE YOUR STAGE</span><h2>Story panggungmu.</h2><p>Story hanya dapat dilihat followers selama 24 jam. Setelah kedaluwarsa, Story masuk arsip pribadi Talent dan tidak tampil lagi di feed followers.</p></div><div className="social-rules"><span><b>Durasi</b> · 24 jam</span><span><b>Akses</b> · Followers</span></div></div>
+  <div className="social-story-strip"><div className="social-story-add"><span>＋</span><b>Story kamu</b><small>{activeStories.length} rangkaian aktif</small></div>{activeStories.map(story=><button key={story.id} className="social-story-bubble" onClick={()=>setActiveStory(story.id)}><span>{story.files[0]?.type.startsWith("video/")?"▶":"▧"}</span><b>Story</b><small>{story.files.length} media</small></button>)}<button className="social-story-bubble archive-story-button" onClick={()=>setArchiveOpen(value=>!value)}><span>◷</span><b>Arsip</b><small>{archivedStories.length} Story</small></button></div>
+  {archiveOpen&&<section className="panel story-archive-panel"><div className="panel-heading"><div><h3>Arsip Story</h3><p>Hanya pemilik akun Talent yang dapat melihat arsip.</p></div><button className="text-action" onClick={()=>setArchiveOpen(false)}>Tutup ×</button></div>{archivedStories.length?archivedStories.map(story=><button key={story.id} className="story-archive-row" onClick={()=>setActiveStory(story.id)}><span>▧</span><b>{story.caption||"Story tanpa caption"}</b><small>{new Date(story.createdAt).toLocaleString("id-ID")}</small></button>):<p className="helper">Story yang melewati 24 jam akan tersimpan di sini.</p>}</section>}
+  <div className="panel social-composer"><div className="panel-heading"><div><span className="eyebrow">CREATE STORY</span><h2>Bagikan momen panggung</h2></div><span className="social-local-tag">PREVIEW LOKAL</span></div>
+   <label className="social-upload">＋<b>Pilih foto atau video</b><small>Pilih beberapa media untuk satu rangkaian Story. Format foto dan video didukung.</small><input type="file" accept="image/*,video/*" multiple onChange={event=>chooseFiles(event.target.files)}/></label>
+   {files.length>0&&<div className="social-selected-media">{files.map((file,index)=><div key={index}>{media(file)}<small>{index+1}. {file.name}</small><button onClick={()=>setFiles(items=>items.filter((_,itemIndex)=>itemIndex!==index))}>Hapus</button></div>)}</div>}
+   <label className="social-caption">Caption<textarea value={caption} onChange={event=>setCaption(event.target.value)} placeholder="Ceritakan momen atau kabar panggungmu..."/></label>
+   <div className="social-composer-footer"><small>{files.length} media dipilih · Story akan hilang dari feed followers setelah 24 jam.</small><button className="gold-btn" onClick={publish}>Terbitkan Story preview</button></div>
   </div>
-  <div className="social-feed-head"><div><span className="eyebrow">YOUR CONTENT</span><h2>Reel di feed</h2><p>Postingan Reel tetap tampil pada profil sampai dihapus.</p></div><b>{reels.length} Reel</b></div>
-  {reels.length===0?<div className="empty-state">Belum ada Reel. Pilih hingga 3 foto/video untuk membuat postingan pertamamu.</div>:<div className="social-reel-grid">{reels.map(r=><article className="social-reel-card" key={r.id}><div className="social-reel-media">{r.files.map((f,i)=><div key={i}>{media(f)}</div>)}{r.files.length>1&&<span className="social-media-count">{r.files.length} media</span>}</div><div><b>{r.caption||"Reel tanpa caption"}</b><small>{r.files.length} media · {new Date(r.createdAt).toLocaleString("id-ID")}</small><button onClick={()=>setReels(v=>v.filter(x=>x.id!==r.id))}>Hapus Reel</button></div></article>)}</div>}
-  <p className="helper">File hanya dipratinjau di browser selama sesi ini. Belum ada upload storage, publikasi publik, atau penyimpanan permanen. Story yang melewati 24 jam tidak lagi ditampilkan pada daftar aktif.</p>
-  {activeStory!==null&&(()=>{const s=stories.find(x=>x.id===activeStory);return s?<div className="modal-backdrop" onClick={()=>setActiveStory(null)}><section className="social-story-viewer" onClick={e=>e.stopPropagation()}><button className="close-modal" onClick={()=>setActiveStory(null)}>×</button><span className="eyebrow">{Date.now()-s.createdAt<24*60*60*1000?"STORY · 24 JAM · FOLLOWERS ONLY":"ARSIP STORY · PEMILIK AKUN"}</span><h3>{s.caption||"Story talent"}</h3><div>{s.files.map((f,i)=><div key={i}>{media(f)}</div>)}</div><small>Preview lokal · {s.files.length} media</small></section></div>:null;})()}
+  {activeStory!==null&&(()=>{const story=stories.find(item=>item.id===activeStory);return story?<div className="modal-backdrop" onClick={()=>setActiveStory(null)}><section className="social-story-viewer" onClick={event=>event.stopPropagation()}><button className="close-modal" onClick={()=>setActiveStory(null)}>×</button><span className="eyebrow">{Date.now()-story.createdAt<24*60*60*1000?"STORY · 24 JAM · FOLLOWERS ONLY":"ARSIP STORY · PEMILIK AKUN"}</span><h3>{story.caption||"Story talent"}</h3><div>{story.files.map((file,index)=><div key={index}>{media(file)}</div>)}</div><small>{story.files.length} media · {new Date(story.createdAt).toLocaleString("id-ID")}</small></section></div>:null;})()}
  </section>;
 }
-
 
 function ProfileQr({value}:{value:string}){const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data="+encodeURIComponent(value);return <img className="profile-qr-image" src={qrUrl} alt="QR code profil talent"/>;}
 function Admin({notify}:{notify:(s:string)=>void}){
