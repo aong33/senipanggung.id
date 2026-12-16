@@ -12,7 +12,7 @@ Mobile-first social discovery and stage-talent marketplace for **talent**, **eve
 - Admin overview for users, verification, content moderation, bookings, disputes, and operational controls.
 
 ## Design baseline
-Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b`, Syne display typography with Inter for interface/body text, mobile-first responsive layout.
+Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b`, Manrope display typography with Inter for interface/body text, mobile-first responsive layout.
 
 ## Run locally
 `npm install && npm run dev`
