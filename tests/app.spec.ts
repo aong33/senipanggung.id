@@ -160,7 +160,7 @@ test("Talent can upload portfolio media and select works for the public page", a
   await expect(card).toBeVisible();
   await card.getByLabel("Tampilkan di profil publik").check();
   await page.getByRole("tab", { name: "Halaman publik" }).click();
-  await expect(page.locator(".artist-public-work")).toContainText("Live test showcase");
+  await expect(page.locator(".artist-public-work").filter({ hasText: "Live test showcase" })).toBeVisible();
 });
 
 test("Talent profile editor selects portfolio works for its public media gallery", async ({ page }) => {
