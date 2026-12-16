@@ -21,7 +21,7 @@ Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b
 
 - `npm run build` — production build and TypeScript validation.
 - `npx playwright install chromium` — install the browser used by end-to-end tests.
-- `npm run test:e2e` — run workspace navigation, role switching, availability calendar, budget-formatting, and mobile-layout smoke tests.
+- `npm run test:e2e` — run workspace navigation, role switching, availability calendar, discovery filters, inspiration-feed follow interactions, booking entry, profile editing, talent category management, Indonesian Rupiah formatting, and mobile-layout smoke tests.
 - GitHub Actions runs the build and browser smoke tests for pull requests targeting `main`.
 
 ## Preview behavior and boundaries
