@@ -84,3 +84,58 @@ test("Booking Inquiry uses the custom calendar and Indonesian budget formatting"
   await budget.fill("15000000");
   await expect(budget).toHaveValue("15.000.000");
 });
+
+
+test("advanced discovery filters change the talent results", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".side-nav button").filter({ hasText: "Jelajah" }).click();
+  await page.getByRole("button", { name: /Filter lanjutan/ }).click();
+  await page.locator(".advanced-filters select").nth(1).selectOption("Di bawah Rp5 juta");
+  await expect(page.getByText("2 talenta ditemukan")).toBeVisible();
+  await page.getByRole("button", { name: /Reset filter lanjutan/ }).click();
+  await expect(page.getByText("10 talenta ditemukan")).toBeVisible();
+});
+
+test("inspiration feed tabs show different curated talent content", async ({ page }) => {
+  await openApp(page);
+  await page.getByRole("button", { name: "Event Idea" }).click();
+  await expect(page.getByText("Kurasi konsep acara dan talenta yang cocok.")).toBeVisible();
+  await expect(page.getByText("Laras Kencana").first()).toBeVisible();
+  await page.locator(".section-head .tabs button").filter({ hasText: "Mengikuti" }).click();
+  await expect(page.getByText("Karya terbaru dari talent yang kamu ikuti.")).toBeVisible();
+  await page.locator(".section-head .tabs button").filter({ hasText: "Untukmu" }).click();
+  await page.locator(".feed-card").first().getByRole("button", { name: /Ikuti/ }).click();
+  await page.locator(".section-head .tabs button").filter({ hasText: "Mengikuti" }).click();
+  await expect(page.locator(".feed-card").filter({ hasText: "Nadhira Jazz Collective" })).toBeVisible();
+});
+
+test("Booking baru opens the event creation flow instead of a warning toast", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".side-nav button").filter({ hasText: "Booking" }).click();
+  await page.getByRole("button", { name: /Buat event \/ booking/ }).click();
+  await expect(page.locator(".action-modal")).toBeVisible();
+  await expect(page.locator(".action-modal")).toContainText(/Buat event|Event baru/i);
+  await expect(page.locator(".toast")).toHaveCount(0);
+});
+
+test("Organizer can edit and save a local profile draft", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".side-nav button").filter({ hasText: "Profil" }).click();
+  await page.getByRole("button", { name: /Edit profil/ }).click();
+  const name = page.getByLabel("Nama organisasi");
+  await expect(name).toBeVisible();
+  await name.fill("Batavia Gala Production Updated");
+  await page.getByRole("button", { name: "Simpan draft profil" }).click();
+  await expect(page.getByRole("heading", { name: "Batavia Gala Production Updated" })).toBeVisible();
+});
+
+test("Talent can add a performance category from the Talent profile menu", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".role-switch > button").click();
+  await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
+  await page.locator(".side-nav button").filter({ hasText: "Profil" }).click();
+  await page.getByRole("button", { name: /Edit profil/ }).click();
+  await page.getByPlaceholder("Contoh: Puppet Theatre").fill("Puppet Theatre");
+  await page.getByRole("button", { name: /Tambah kategori talent/ }).click();
+  await expect(page.locator(".talent-category-manager")).toContainText("Kategori tambahan dikelola dari menu Talent");
+});
