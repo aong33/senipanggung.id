@@ -221,3 +221,21 @@ test("Organizer can view Stories only from followed talents", async ({ page }) =
   await page.locator(".feed-card").filter({ hasText: "Rizal Jazz Collective" }).getByRole("button", { name: "Mengikuti" }).click();
   await expect(stories.filter({ hasText: "Rizal" })).toHaveCount(0);
 });
+
+
+test("Talent home Share your work modal accepts media and adds a permanent portfolio post", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".role-switch > button").click();
+  await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
+  await page.getByRole("button", { name: /Unggah karya/ }).click();
+  await expect(page.getByRole("heading", { name: /Bagikan karya/ })).toBeVisible();
+  await page.locator(".upload-placeholder input[type=file]").setInputFiles({
+    name: "showcase.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j2ioAAAAASUVORK5CYII=", "base64"),
+  });
+  await page.getByLabel("Caption").fill("Live showcase from Talent Home");
+  await page.getByRole("button", { name: /Preview & simpan ke portofolio/ }).click();
+  await expect(page.getByRole("heading", { name: /Talent Studio/ })).toBeVisible();
+  await expect(page.locator(".portfolio-manager-card").filter({ hasText: "Live showcase from Talent Home" })).toBeVisible();
+});
