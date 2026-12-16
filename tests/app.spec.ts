@@ -139,3 +139,72 @@ test("Talent can add a performance category from the Talent profile menu", async
   await page.getByRole("button", { name: /Tambah kategori talent/ }).click();
   await expect(page.locator(".talent-category-manager")).toContainText("Kategori tambahan dikelola dari menu Talent");
 });
+
+
+test("Talent can upload portfolio media and select works for the public page", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".role-switch > button").click();
+  await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
+  await page.locator(".side-nav button").filter({ hasText: "Studio" }).click();
+  await page.getByRole("button", { name: /Tambah karya/ }).click();
+  await page.getByLabel("Judul karya").fill("Live test showcase");
+  await page.getByLabel("Deskripsi / caption").fill("Test portfolio upload from browser.");
+  await page.locator(".studio-media-picker input[type=file]").setInputFiles({
+    name: "stage.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j2ioAAAAASUVORK5CYII=", "base64"),
+  });
+  await expect(page.locator(".studio-media-preview-grid img")).toBeVisible();
+  await page.getByRole("button", { name: "Simpan karya" }).click();
+  const card = page.locator(".portfolio-manager-card").filter({ hasText: "Live test showcase" });
+  await expect(card).toBeVisible();
+  await card.getByLabel("Tampilkan di profil publik").check();
+  await page.getByRole("tab", { name: "Halaman publik" }).click();
+  await expect(page.locator(".artist-public-work")).toContainText("Live test showcase");
+});
+
+test("Talent profile editor selects portfolio works for its public media gallery", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".role-switch > button").click();
+  await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
+  await page.locator(".side-nav button").filter({ hasText: "Profil" }).click();
+  await page.getByRole("button", { name: /Edit profil/ }).click();
+  await page.locator(".profile-gallery-picker label").nth(2).locator("input").check();
+  await page.getByRole("button", { name: /Pratinjau publik/ }).click();
+  await expect(page.locator(".profile-preview-work-list")).toContainText("Wedding at The Langham");
+});
+
+test("Talent can create Story and access the private archive panel", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".role-switch > button").click();
+  await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
+  await page.locator(".side-nav button").filter({ hasText: "Studio" }).click();
+  await page.getByRole("tab", { name: "Story & Arsip" }).click();
+  await expect(page.getByText("Story hanya dapat dilihat followers selama 24 jam.")).toBeVisible();
+  await page.getByRole("button", { name: /Arsip/ }).click();
+  await expect(page.getByText("Story yang melewati 24 jam akan tersimpan di sini.")).toBeVisible();
+});
+
+test("Talent cannot create an event or booking", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".role-switch > button").click();
+  await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
+  await page.locator(".side-nav button").filter({ hasText: "Booking" }).click();
+  await expect(page.getByRole("button", { name: /Buat event \/ booking/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Booking/ })).toBeVisible();
+});
+
+test("Talent can share a public profile preview with a scannable QR link", async ({ page }) => {
+  await openApp(page);
+  await page.locator(".role-switch > button").click();
+  await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
+  await page.locator(".side-nav button").filter({ hasText: "Studio" }).click();
+  await page.getByRole("tab", { name: "Halaman publik" }).click();
+  await page.getByRole("button", { name: /Bagikan profil/ }).click();
+  await expect(page.getByRole("heading", { name: "QR Code profil talent" })).toBeVisible();
+  await expect(page.locator(".profile-qr-image")).toHaveAttribute("src", /api\.qrserver\.com/);
+  const sharedUrl = new URL(appUrl);
+  sharedUrl.searchParams.set("profile", "nadhira-jazz-collective");
+  await page.goto(sharedUrl.toString(), { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("tab", { name: "Halaman publik" })).toHaveAttribute("aria-selected", "true");
+});
