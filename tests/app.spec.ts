@@ -180,7 +180,7 @@ test("Talent can create Story and access the private archive panel", async ({ pa
   await page.locator(".role-menu").getByRole("button", { name: /^Talent/ }).click();
   await page.locator(".side-nav button").filter({ hasText: "Studio" }).click();
   await page.getByRole("tab", { name: "Story & Arsip" }).click();
-  await expect(page.getByText("Story hanya dapat dilihat followers selama 24 jam.")).toBeVisible();
+  await expect(page.getByText("Story hanya terlihat oleh followers selama 24 jam.")).toBeVisible();
   await page.getByRole("button", { name: /Arsip/ }).click();
   await expect(page.getByText("Story yang melewati 24 jam akan tersimpan di sini.")).toBeVisible();
 });
@@ -203,7 +203,7 @@ test("Talent can share a public profile preview with a scannable QR link", async
   await page.getByRole("button", { name: /Bagikan profil/ }).click();
   await expect(page.getByRole("heading", { name: "QR Code profil talent" })).toBeVisible();
   await expect(page.locator(".profile-qr-image")).toHaveAttribute("src", /api\.qrserver\.com/);
-  const sharedUrl = new URL(appUrl);
+  const sharedUrl = new URL(page.url());
   sharedUrl.searchParams.set("profile", "nadhira-jazz-collective");
   await page.goto(sharedUrl.toString(), { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("tab", { name: "Halaman publik" })).toHaveAttribute("aria-selected", "true");
