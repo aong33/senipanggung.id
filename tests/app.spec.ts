@@ -208,3 +208,16 @@ test("Talent can share a public profile preview with a scannable QR link", async
   await page.goto(sharedUrl.toString(), { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("tab", { name: "Halaman publik" })).toHaveAttribute("aria-selected", "true");
 });
+
+
+test("Organizer can view Stories only from followed talents", async ({ page }) => {
+  await openApp(page);
+  const stories = page.locator(".story-row .story");
+  await expect(stories.filter({ hasText: "Laras" })).toBeVisible();
+  await expect(stories.filter({ hasText: "Rizal" })).toBeVisible();
+  await stories.filter({ hasText: "Laras" }).click();
+  await expect(page.locator(".social-story-viewer")).toContainText("Laras Kencana");
+  await page.locator(".social-story-viewer .close-modal").click();
+  await page.locator(".feed-card").filter({ hasText: "Rizal Jazz Collective" }).getByRole("button", { name: "Mengikuti" }).click();
+  await expect(stories.filter({ hasText: "Rizal" })).toHaveCount(0);
+});
