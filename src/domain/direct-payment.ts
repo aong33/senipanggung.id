@@ -200,6 +200,7 @@ export function recordPaymentReversal(input: {
   reason: string;
   recordedAt: string;
   recordedBy: string;
+  existingReversals?: readonly PaymentReversal[];
 }): PaymentReversal {
   const receipt = input.transfer.receipts.find(item => item.id === input.receiptId);
   if (!receipt) throw new Error("Reversal must reference an existing Talent receipt confirmation.");
