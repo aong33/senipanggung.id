@@ -24,6 +24,7 @@ export function isBookingCompleted(input: {
   talentUserId: string;
   confirmations: readonly CompletionConfirmation[];
 }): boolean {
+  if (!input.organizerUserId || !input.talentUserId || input.organizerUserId === input.talentUserId) return false;
   const records = input.confirmations.filter(item => item.bookingId === input.bookingId);
   return records.some(item => item.role === "organizer" && item.userId === input.organizerUserId) &&
     records.some(item => item.role === "talent" && item.userId === input.talentUserId);
