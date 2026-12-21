@@ -37,7 +37,7 @@ export function isAgreementExecuted(input: {
   organizerUserId: string;
   talentUserId: string;
 }): boolean {
-  if (input.agreement.status !== "executed") return false;
+  if (input.agreement.status !== "executed" || !input.organizerUserId || !input.talentUserId || input.organizerUserId === input.talentUserId) return false;
   const matching = input.signatures.filter(signature =>
     signature.bookingId === input.agreement.bookingId &&
     signature.agreementVersionId === input.agreement.id &&
