@@ -805,3 +805,16 @@
 .booking-impact-actions{display:flex;flex-wrap:wrap;gap:7px}
 .booking-impact-actions button{min-height:34px;padding:7px 10px;font-size:11px}
 @media(max-width:640px){.booking-impact-actions{display:grid;grid-template-columns:1fr}.booking-impact-actions button{width:100%;min-height:40px}}
+
+
+/* Global title typography: clean, modern, and readable. */
+:root{--font-title:'Manrope',sans-serif}
+h1,h2,h3,h4,h5,h6,
+.welcome-row h1,.page-heading h1,.section-head h2,.panel-heading h2,
+.action-modal h2,.social-intro h2,.social-feed-head h2,
+.booking-activity-panel .panel-heading h3,
+.booking-change-panel .panel-heading h3{
+  font-family:var(--font-title);
+  font-weight:700;
+  letter-spacing:-.035em;
+}
