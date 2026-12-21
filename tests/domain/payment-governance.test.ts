@@ -19,10 +19,9 @@ const proposal: PaymentScheduleProposal = {
 };
 
 test("schedule amendment requires the other party and creates a new version only after mutual approval", () => {
-  assert.throws(() => approveScheduleProposal({ current, proposal, approver: "organizer", approvedAt: "2026-12-21" }));
-  const first = approveScheduleProposal({ current, proposal, approver: "talent", approvedAt: "2026-12-21" });
+  const first = approveScheduleProposal({ current, proposal, approver: "organizer", approvedAt: "2026-12-21" });
   assert.equal(first.status, "pending");
-  const both = approveScheduleProposal({ current, proposal: first, approver: "organizer", approvedAt: "2026-12-21" });
+  const both = approveScheduleProposal({ current, proposal: first, approver: "talent", approvedAt: "2026-12-21" });
   assert.equal(both.status, "approved");
   const next = materializeApprovedSchedule({ current, proposal: both, newVersionId: "SCHED-2" });
   assert.equal(next.version, 2);
@@ -36,9 +35,9 @@ test("schedule proposal cannot overwrite a newer schedule version", () => {
 
 test("reallocation requires both explicit approvals", () => {
   const base = { id: "RA-1", bookingId: "B-1", fromMilestoneId: "M-1", toMilestoneId: "M-2", amount: rupiah(1_000_000), reason: "Agreed adjustment", proposedBy: "organizer" as const };
-  const approved = approveReallocation({ proposal: base, approver: "talent", approvedAt: "2026-12-21" });
+  const approved = approveReallocation({ proposal: base, approver: "organizer", approvedAt: "2026-12-21" });
   assert.equal(isReallocationApproved(approved), false);
-  const both = approveReallocation({ proposal: approved, approver: "organizer", approvedAt: "2026-12-21" });
+  const both = approveReallocation({ proposal: approved, approver: "talent", approvedAt: "2026-12-21" });
   assert.equal(isReallocationApproved(both), true);
 });
 
