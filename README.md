@@ -76,4 +76,4 @@ The application is **not production ready**. Before release it requires, at mini
 7. Operational monitoring, backup/recovery, incident response, support, and legal/provider validation.
 8. Explicit production release approval.
 
-See `docs/RELEASE1_READINESS_REGISTER.md` for the current non-production readiness work plan and `docs/DOMAIN_IMPLEMENTATION_STATUS.md` for the isolated domain modules, semantics, limitations, and verification status.
+See `docs/RELEASE1_READINESS_REGISTER.md` for the non-production readiness work plan, `docs/DOMAIN_IMPLEMENTATION_STATUS.md` for domain modules and limitations, and `docs/RELEASE1_TRACEABILITY.md` for the requirement-to-screen-to-API-to-database-to-test mapping.
