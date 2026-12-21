@@ -65,8 +65,8 @@ Approved Release 1 principles to implement:
 | ID | Workstream | Status | Exit evidence |
 |---|---|---|---|
 | R-01 | Repository and deployment baseline | In progress | Branch, build, deployment and environment inventory |
-| R-02 | Business-rule reconciliation | In progress | No conflicting escrow/deposit workflow in active Release 1 paths |
-| R-02a | Isolated domain foundations | Implemented for review | Typed booking, direct-payment, agreement and completion modules with domain test cases; not wired to UI/API/DB |
+| R-02 | Business-rule reconciliation | In progress | No legacy SPK/BAP/deposit/settlement states in active booking-detail lifecycle; full UI audit still pending |
+| R-02a | Isolated domain foundations | Implemented for review | Typed booking, direct-payment, agreement, completion and payment-governance modules; booking lifecycle is wired to local preview; other domains remain unconnected to API/DB |
 | R-03 | UX and accessibility | Not started | Screen inventory, responsive and accessibility checks |
 | R-04 | Authentication and authorization | Blocked by backend decision | Server-enforced identity, roles, ownership and session controls |
 | R-05 | Persistent data model | Design only | Approved conceptual/physical mapping and reviewed migration plan |
@@ -76,7 +76,7 @@ Approved Release 1 principles to implement:
 | R-09 | Completion and reviews | Not implemented | Dual confirmation and eligibility enforcement |
 | R-10 | Managed Coordination | Design only | Scoped authorization, activity log and commercial decisions |
 | R-11 | Security and privacy | Not production ready | RLS/access tests, secure uploads, audit, retention and threat review |
-| R-12 | Test automation | Partially configured; execution blocked | Domain test command and test cases added; execution, integration, browser E2E and security suites still outstanding |
+| R-12 | Test automation | Partially configured; execution blocked | Domain test command and test cases added; execution blocked by unavailable repository network; integration, browser E2E and security suites still outstanding |
 | R-13 | Observability and operations | Not configured | Logs, monitoring, alerting, backups, recovery and incident runbooks |
 | R-14 | Legal and compliance | Pending | Indonesian legal, privacy, electronic-signature, tax and operational review |
 | R-15 | Production release | Prohibited pending approval | Explicit release consent and verified go-live checklist |
