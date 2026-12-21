@@ -818,3 +818,81 @@ h1,h2,h3,h4,h5,h6,
   font-weight:700;
   letter-spacing:-.035em;
 }
+
+
+/* SeniPanggung light theme — white canvas with soft blue and mint accents. */
+:root{
+  color-scheme:light;
+  --bg:#f7fafc;
+  --panel:#ffffff;
+  --panel2:#f0f6fa;
+  --line:#dce7ee;
+  --gold:#75aeda;
+  --gold2:#397fae;
+  --text:#233746;
+  --muted:#647987;
+  --dim:#8295a2;
+  --green:#54a88a;
+  --red:#d97878;
+  --blue:#75aeda;
+  --mint:#8bcdb8;
+  --surface:#ffffff;
+  --surface-soft:#f3f8f7;
+}
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{font-family:'Manrope',sans-serif!important}
+.app-shell,.workspace{background:var(--bg)!important}
+.sidebar{background:#fff!important;border-color:var(--line)!important}
+.topbar{background:rgba(255,255,255,.94)!important;border-color:var(--line)!important}
+.brand-mark{background:linear-gradient(145deg,#8fc5e8,#a9dfcf)!important;color:#23465b!important}
+.brand small,.nav-label,.role-switch>.overline{color:var(--dim)!important}
+.side-nav button{color:#526a79!important}
+.side-nav button>span{color:#8aa0ad!important}
+.side-nav button.active{background:#eaf4fa!important;color:#347da8!important}
+.side-nav button.active>span,.gold,.overline,.eyebrow{color:#397fae!important}
+.role-switch>button,.search-panel,.feed-card,.panel,.rail-card,.stat-card,.profile-panel,.workflow-panel,
+.chat-layout,.chat-body,.booking-progress,.booking-activity-panel,.booking-notes-panel,
+.booking-checklist-panel,.booking-change-panel,.social-story-strip,.social-composer,.social-reel-card,
+.social-story-viewer,.inquiry-guidance,.table-toolbar,.data-table,.profile-arrangement-row{
+  background:#fff!important;border-color:var(--line)!important;color:var(--text)!important
+}
+.role-menu{background:#fff!important;border-color:var(--line)!important;box-shadow:0 12px 35px #29465a18!important}
+.role-menu button:hover,.chat-contact.chosen{background:#edf5fa!important}
+.role-avatar,.avatar,.booking-icon,.idea-item>span,.story>span,.add-story>span{
+  background:#e7f3f8!important;color:#397fae!important
+}
+.help-card,.spotlight,.mini-event,.social-intro,.event-context{
+  background:linear-gradient(135deg,#edf6fb,#edf8f4)!important;border-color:#d5e8e8!important
+}
+.help-card>span,.help-card button,.rail-card>button,.panel-heading>button,
+.results-line button,.text-action{color:#397fae!important}
+.help-card small,.role-switch small,.user-mini small,.welcome-row p,.page-heading p,
+.section-head p,.panel-heading p,.rail-card p,.feed-author small,.feed-foot,
+.story small,.stat-card small,.booking-row small,.chat-contact small,.chat-header small,
+.social-intro p,.social-feed-head p,.social-rules,.social-story-add small,.social-story-bubble small{
+  color:var(--muted)!important
+}
+.gold-btn,.text-action,.status-pill,.genre-row button.selected,.tabs button.selected,
+.side-nav button.active,.social-kind-switch button.selected{
+  background:#e8f3fa!important;border-color:#b9d9eb!important;color:#347da8!important;box-shadow:none!important
+}
+.outline-btn,.tabs,.genre-row button,.search-panel select,.advanced-filters select,
+.advanced-filters input,.chat-compose input,.social-kind-switch button,.social-upload,
+.social-caption textarea,.profile-arrangement-row button{
+  background:#f6fafc!important;border-color:var(--line)!important;color:var(--text)!important
+}
+.status-pill{background:#eef7f3!important;border-color:#cde8dc!important;color:#438b70!important}
+.feed-media,.talent-art,.spot-art,.studio-cover{background:linear-gradient(145deg,#dceef8,#e1f3eb)!important;color:#31566c!important}
+.feed-media>b,.spot-art b,.talent-art>b{color:#31566c!important}
+.feed-media>b em,.spot-art span,.feed-media>small,.media-kicker,.art-label,.art-bottom{color:#397fae!important}
+.feed-caption,.feed-actions button,.crumb,.top-user{color:var(--text)!important}
+.chat-body{background:#f6fafc!important}
+.incoming{background:#eaf2f7!important;color:var(--text)!important}
+.outgoing,.quote-chat-card{background:#e9f5f0!important;border-color:#cce6dc!important;color:#315c4d!important}
+.social-upload{background:#f4faf8!important;border-color:#b8d9cd!important;color:#438b70!important}
+.social-kind-switch button.selected{background:#edf6fb!important;color:#347da8!important}
+.booking-impact-review,.booking-impact-baseline{background:#f1f7fa!important;border-color:#d5e5ed!important}
+.booking-impact-title span,.booking-impact-result{color:#397fae!important}
+button{color:inherit}
+input,select,textarea{color:var(--text)}
+::placeholder{color:#91a1ab!important}
