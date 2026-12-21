@@ -33,7 +33,8 @@ test("requires evidence and validates one transfer against one milestone", () =>
 
 test("requires Talent split-payment consent for a second transfer on a milestone", () => {
   const first = transfer();
-  assert.throws(() => createTransfer({ transfer: transfer("T-2"), milestone, existingTransfers: [first] }));\n  assert.throws(() => createTransfer({ transfer: { ...transfer("T-2"), amount: rupiah(1) }, milestone, existingTransfers: [first] }));
+  assert.throws(() => createTransfer({ transfer: transfer("T-2"), milestone, existingTransfers: [first] }));
+  assert.throws(() => createTransfer({ transfer: { ...transfer("T-2"), amount: rupiah(1) }, milestone, existingTransfers: [first] }));
   const second = { ...transfer("T-2"), splitPaymentConsentId: "CONSENT-1" };
   assert.doesNotThrow(() => createTransfer({
     transfer: second, milestone, existingTransfers: [first],
@@ -64,7 +65,8 @@ test("full Talent confirmation is required for agreement-copy release", () => {
 test("reversal is a separate event and reduces net confirmed amount", () => {
   const confirmed = confirmTalentReceipt({ transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
   const reversal = recordPaymentReversal({ transfer: confirmed, receiptId: confirmed.receipts[0].id, amount: 2_000_000, reason: "Transfer reversed", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "TAL-1" });
-  assert.throws(() => recordPaymentReversal({ transfer: confirmed, receiptId: confirmed.receipts[0].id, amount: 8_000_001, reason: "over reversal", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "TAL-1", existingReversals: [reversal] }));\n  const snapshot = calculateMilestoneSnapshot({ milestone, transfers: [confirmed], reversals: [reversal], asOfDate: "2026-12-21" });
+  assert.throws(() => recordPaymentReversal({ transfer: confirmed, receiptId: confirmed.receipts[0].id, amount: 8_000_001, reason: "over reversal", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "TAL-1", existingReversals: [reversal] }));
+  const snapshot = calculateMilestoneSnapshot({ milestone, transfers: [confirmed], reversals: [reversal], asOfDate: "2026-12-21" });
   assert.equal(snapshot.netTalentConfirmedAmount, 8_000_000);
   assert.equal(snapshot.outstandingAmount, 2_000_000);
   assert.equal(snapshot.eligibleForAgreementCopyRelease, false);
