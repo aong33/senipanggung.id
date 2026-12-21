@@ -87,7 +87,12 @@ export function rupiah(value: number): Rupiah {
   return value as Rupiah;
 }
 
-export function nonNegativeRupiah(value: number): NonNegativeRupiah {\n  if (!Number.isSafeInteger(value) || value < 0) throw new Error("Amount must be a non-negative safe integer in IDR.");\n  return value as NonNegativeRupiah;\n}\n\nexport function validateMilestone(milestone: PaymentMilestone): void {
+export function nonNegativeRupiah(value: number): NonNegativeRupiah {
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error("Amount must be a non-negative safe integer in IDR.");
+  return value as NonNegativeRupiah;
+}
+
+export function validateMilestone(milestone: PaymentMilestone): void {
   if (!milestone.id || !milestone.bookingId || !milestone.title.trim()) {
     throw new Error("Milestone identity and title are required.");
   }
@@ -129,7 +134,9 @@ export function createTransfer(input: {
   transfer.evidence.forEach(validateEvidence);
   if (transfer.receipts.length) throw new Error("New transfer cannot contain pre-existing Talent confirmations.");
   const sameMilestone = existingTransfers.filter(item => item.milestoneId === milestone.id && item.status !== "reversed");
-  const previouslyCommitted = sameMilestone.reduce((sum, item) => sum + item.amount, 0);\n  if (previouslyCommitted + transfer.amount > milestone.amount) throw new Error("Total submitted transfers cannot exceed the agreed milestone amount.");\n  if (sameMilestone.length > 0) {
+  const previouslyCommitted = sameMilestone.reduce((sum, item) => sum + item.amount, 0);
+  if (previouslyCommitted + transfer.amount > milestone.amount) throw new Error("Total submitted transfers cannot exceed the agreed milestone amount.");
+  if (sameMilestone.length > 0) {
     const validConsent = splitConsent &&
       splitConsent.bookingId === milestone.bookingId &&
       splitConsent.milestoneId === milestone.id &&
@@ -196,7 +203,8 @@ export function recordPaymentReversal(input: {
   const receipt = input.transfer.receipts.find(item => item.id === input.receiptId);
   if (!receipt) throw new Error("Reversal must reference an existing Talent receipt confirmation.");
   const amount = rupiah(input.amount);
-  const alreadyReversed = (input.existingReversals ?? []).filter(item => item.receiptId === receipt.id).reduce((sum, item) => sum + item.amount, 0);\n  if (alreadyReversed + amount > receipt.amount) throw new Error("Cumulative reversals cannot exceed the referenced receipt confirmation.");
+  const alreadyReversed = (input.existingReversals ?? []).filter(item => item.receiptId === receipt.id).reduce((sum, item) => sum + item.amount, 0);
+  if (alreadyReversed + amount > receipt.amount) throw new Error("Cumulative reversals cannot exceed the referenced receipt confirmation.");
   if (!input.reason.trim() || !input.recordedBy.trim() || !input.recordedAt) {
     throw new Error("Reversal reason, actor and timestamp are required.");
   }
