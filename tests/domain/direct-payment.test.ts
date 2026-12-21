@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   calculateMilestoneSnapshot, confirmTalentReceipt, createTransfer, recordPaymentReversal,
   rejectTransferEvidence, rupiah, type PaymentMilestone, type PaymentTransfer, type TransferEvidence,
-} from "../src/domain/direct-payment";
+} from "../../src/domain/direct-payment";
 
 const milestone: PaymentMilestone = {
   id: "M-1", bookingId: "B-1", currency: "IDR", title: "Agreement release milestone",
