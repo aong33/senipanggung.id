@@ -138,6 +138,7 @@ export function createTransfer(input: {
   if (previouslyCommitted + transfer.amount > milestone.amount) throw new Error("Total submitted transfers cannot exceed the agreed milestone amount.");
   if (sameMilestone.length > 0) {
     const validConsent = splitConsent &&
+      splitConsent.talentId.trim() !== "" && splitConsent.approvedAt.trim() !== "" &&
       splitConsent.bookingId === milestone.bookingId &&
       splitConsent.milestoneId === milestone.id &&
       splitConsent.organizerId === transfer.submittedByOrganizerId &&
@@ -232,8 +233,14 @@ export function calculateMilestoneSnapshot(input: {
   const grossConfirmed = relevantTransfers.reduce(
     (sum, transfer) => sum + transfer.receipts.reduce((receiptSum, receipt) => receiptSum + receipt.amount, 0), 0,
   );
-  const reversed = reversals.filter(reversal => relevantTransfers.some(transfer => transfer.id === reversal.transferId))
-    .reduce((sum, reversal) => sum + reversal.amount, 0);
+  for (const reversal of reversals) {
+    const transfer = relevantTransfers.find(item => item.id === reversal.transferId);
+    const receipt = transfer?.receipts.find(item => item.id === reversal.receiptId);
+    if (!receipt) throw new Error("Every reversal must reference a receipt in this milestone.");
+    const cumulative = reversals.filter(item => item.receiptId === reversal.receiptId).reduce((sum, item) => sum + item.amount, 0);
+    if (cumulative > receipt.amount) throw new Error("Cumulative reversals cannot exceed the Talent-confirmed receipt.");
+  }
+  const reversed = reversals.reduce((sum, reversal) => sum + reversal.amount, 0);
   const net = Math.max(0, grossConfirmed - reversed);
   if (net > milestone.amount) throw new Error("Net confirmed receipts exceed the agreed milestone amount.");
   const outstanding = milestone.amount - net;
