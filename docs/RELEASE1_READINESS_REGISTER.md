@@ -75,7 +75,7 @@ Approved Release 1 principles to implement:
 | R-08 | Direct payment tracking | Design only | Transfer/evidence/receipt/event model and invariant tests |
 | R-09 | Completion and reviews | Not implemented | Dual confirmation and eligibility enforcement |
 | R-10 | Managed Coordination | Design only | Scoped authorization, activity log and commercial decisions |
-| R-11 | Security and privacy | Not production ready | RLS/access tests, secure uploads, audit, retention and threat review |
+| R-11 | Security and privacy | Baseline headers added; not production ready | Browser response headers configured; RLS/access tests, secure uploads, audit, retention and threat review still pending |
 | R-12 | Test automation | Partially configured; execution blocked | Domain test command and test cases added; execution blocked by unavailable repository network; integration, browser E2E and security suites still outstanding |
 | R-13 | Observability and operations | Not configured | Logs, monitoring, alerting, backups, recovery and incident runbooks |
 | R-14 | Legal and compliance | Pending | Indonesian legal, privacy, electronic-signature, tax and operational review |
@@ -83,7 +83,7 @@ Approved Release 1 principles to implement:
 
 ## 6. Immediate technical priorities
 
-1. Inventory all source files, routes, components, state transitions and existing branches.
+1. Inventory all source files, routes, components, state transitions and existing branches. Branded not-found, error and loading states plus baseline browser security headers have been added on the working branch.
 2. Complete a reproducible dependency install and production build in a non-production environment; currently blocked because this execution environment cannot reach GitHub.
 3. Run the new TypeScript domain test command and add CI after confirming a non-billable runner is available.
 4. Reconcile the current UI's legacy SPK/BAP/deposit paths; they remain visible in the demo and are not approved Release 1 workflows.
