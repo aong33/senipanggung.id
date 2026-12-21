@@ -15,6 +15,8 @@ export type EvidenceMimeType = "application/pdf" | "image/jpeg" | "image/png";
 export interface PaymentMilestone {
   id: string;
   bookingId: string;
+  organizerId: string;
+  talentId: string;
   currency: "IDR";
   title: string;
   amount: Rupiah;
@@ -93,7 +95,7 @@ export function nonNegativeRupiah(value: number): NonNegativeRupiah {
 }
 
 export function validateMilestone(milestone: PaymentMilestone): void {
-  if (!milestone.id || !milestone.bookingId || !milestone.title.trim()) {
+  if (!milestone.id || !milestone.bookingId || !milestone.organizerId || !milestone.talentId || !milestone.title.trim()) {
     throw new Error("Milestone identity and title are required.");
   }
   if (milestone.currency !== "IDR") throw new Error("Release 1 supports IDR only.");
@@ -127,18 +129,18 @@ export function createTransfer(input: {
   }
   if (transfer.currency !== "IDR") throw new Error("Release 1 supports IDR only.");
   rupiah(transfer.amount);
-  if (!transfer.id || !transfer.submittedByOrganizerId || !transfer.submittedAt) {
+  if (!transfer.id || !transfer.submittedByOrganizerId || transfer.submittedByOrganizerId !== milestone.organizerId || !transfer.submittedAt) {
     throw new Error("Transfer identity, Organizer and submission time are required.");
   }
   if (!transfer.evidence.length) throw new Error("At least one evidence file is required.");
   transfer.evidence.forEach(validateEvidence);
   if (transfer.receipts.length) throw new Error("New transfer cannot contain pre-existing Talent confirmations.");
-  const sameMilestone = existingTransfers.filter(item => item.milestoneId === milestone.id && item.status !== "reversed");
+  const sameMilestone = existingTransfers.filter(item => item.bookingId === milestone.bookingId && item.milestoneId === milestone.id && item.status !== "reversed");
   const previouslyCommitted = sameMilestone.reduce((sum, item) => sum + item.amount, 0);
   if (previouslyCommitted + transfer.amount > milestone.amount) throw new Error("Total submitted transfers cannot exceed the agreed milestone amount.");
   if (sameMilestone.length > 0) {
     const validConsent = splitConsent &&
-      splitConsent.talentId.trim() !== "" && splitConsent.approvedAt.trim() !== "" &&
+      splitConsent.talentId === milestone.talentId && splitConsent.approvedAt.trim() !== "" &&
       splitConsent.bookingId === milestone.bookingId &&
       splitConsent.milestoneId === milestone.id &&
       splitConsent.organizerId === transfer.submittedByOrganizerId &&
@@ -161,7 +163,7 @@ export function confirmTalentReceipt(input: {
   if (transfer.milestoneId !== milestone.id || transfer.bookingId !== milestone.bookingId) {
     throw new Error("Transfer and milestone do not match.");
   }
-  if (!talentId.trim()) throw new Error("Talent identity is required.");
+  if (!talentId.trim() || talentId !== milestone.talentId) throw new Error("Only the assigned Talent may confirm receipt.");
   if (transfer.status === "rejected" || transfer.status === "reversed") {
     throw new Error("Rejected or reversed transfers cannot receive new confirmations.");
   }
