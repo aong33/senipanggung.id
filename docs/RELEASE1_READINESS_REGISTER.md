@@ -66,6 +66,7 @@ Approved Release 1 principles to implement:
 |---|---|---|---|
 | R-01 | Repository and deployment baseline | In progress | Branch, build, deployment and environment inventory |
 | R-02 | Business-rule reconciliation | In progress | No conflicting escrow/deposit workflow in active Release 1 paths |
+| R-02a | Isolated domain foundations | Implemented for review | Typed booking, direct-payment, agreement and completion modules with domain test cases; not wired to UI/API/DB |
 | R-03 | UX and accessibility | Not started | Screen inventory, responsive and accessibility checks |
 | R-04 | Authentication and authorization | Blocked by backend decision | Server-enforced identity, roles, ownership and session controls |
 | R-05 | Persistent data model | Design only | Approved conceptual/physical mapping and reviewed migration plan |
@@ -75,7 +76,7 @@ Approved Release 1 principles to implement:
 | R-09 | Completion and reviews | Not implemented | Dual confirmation and eligibility enforcement |
 | R-10 | Managed Coordination | Design only | Scoped authorization, activity log and commercial decisions |
 | R-11 | Security and privacy | Not production ready | RLS/access tests, secure uploads, audit, retention and threat review |
-| R-12 | Test automation | Not configured | Unit, integration, browser E2E and security suites |
+| R-12 | Test automation | Partially configured; execution blocked | Domain test command and test cases added; execution, integration, browser E2E and security suites still outstanding |
 | R-13 | Observability and operations | Not configured | Logs, monitoring, alerting, backups, recovery and incident runbooks |
 | R-14 | Legal and compliance | Pending | Indonesian legal, privacy, electronic-signature, tax and operational review |
 | R-15 | Production release | Prohibited pending approval | Explicit release consent and verified go-live checklist |
@@ -83,13 +84,12 @@ Approved Release 1 principles to implement:
 ## 6. Immediate technical priorities
 
 1. Inventory all source files, routes, components, state transitions and existing branches.
-2. Run a reproducible dependency install and production build in a non-production environment.
-3. Add static type-check and lint commands where appropriate; resolve existing errors.
-4. Extract business lifecycle logic from UI components into typed, testable domain modules.
-5. Replace obsolete escrow/deposit lifecycle states with the approved booking, agreement, direct-payment, completion and dispute state models.
-6. Add automated tests for the critical invariants before connecting any backend.
-7. Reconcile the detailed screen/API/security/test specifications with implementation.
-8. Prepare backend schema and RLS as reviewable artifacts only; do not provision or migrate.
+2. Complete a reproducible dependency install and production build in a non-production environment; currently blocked because this execution environment cannot reach GitHub.
+3. Run the new TypeScript domain test command and add CI after confirming a non-billable runner is available.
+4. Reconcile the current UI's legacy SPK/BAP/deposit paths; they remain visible in the demo and are not approved Release 1 workflows.
+5. Complete payment schedule amendments, mutual reallocation, dispute acknowledgement, and audit-event projections.
+6. Reconcile the detailed screen/API/security/test specifications with implementation.
+7. Prepare backend schema and RLS as reviewable artifacts only; do not provision or migrate.
 
 ## 7. Critical acceptance gates
 
