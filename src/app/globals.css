@@ -896,3 +896,98 @@ body{font-family:'Manrope',sans-serif!important}
 button{color:inherit}
 input,select,textarea{color:var(--text)}
 ::placeholder{color:#91a1ab!important}
+
+
+/* Light-theme correction: remove legacy dark surfaces and improve contrast. */
+:root{
+  color-scheme:light;
+  --bg:#f4f6f8;
+  --panel:#ffffff;
+  --panel2:#edf1f5;
+  --line:#d5dde5;
+  --gold:#356f9b;
+  --gold2:#285b82;
+  --text:#1e2935;
+  --muted:#526273;
+  --dim:#68798a;
+  --green:#39866e;
+  --red:#b94c4c;
+  --blue:#356f9b;
+  --mint:#5b9b84;
+}
+html,body,.app-shell,.workspace,.page-content,.main-content{
+  background:#f4f6f8!important;color:#1e2935!important;
+}
+body,button,input,select,textarea{font-family:'Manrope',Arial,sans-serif!important}
+.sidebar,.topbar,.panel,.feed-card,.rail-card,.stat-card,.search-panel,
+.social-story-strip,.social-reel-card,.social-story-viewer,.social-composer,
+.booking-activity-panel,.booking-change-panel,.booking-notes-panel,
+.booking-checklist-panel,.booking-progress,.inquiry-guidance,
+.talent-public-hero,.artist-public-hero,.artist-public-showreel,
+.artist-public-section,.portfolio-manager-card,.portfolio-manager-summary>div,
+.profile-customizer,.profile-arrangement,.profile-preview-modal,
+.profile-preview-status,.profile-preview-sections section,
+.public-profile-preview,.public-profile-preview-columns section,
+.open-call-card,.open-call-facts,.studio-preview-meta,.custom-category-row,
+.booking-mobile-card,.profile-checklist>div,.social-kind-switch button,
+.social-caption textarea,.open-call-create input,.open-call-create select,
+.open-call-create textarea,.open-application-actions select,
+.talent-editor-grid input,.talent-editor-grid textarea,
+.portfolio-manager-toolbar select,.portfolio-editor-grid input,
+.portfolio-editor-grid select,.portfolio-editor-grid textarea,
+.date-field,.role-switch>button,.role-menu,.chat-body,.chat-contact,
+.chat-compose input,.social-upload,.table-toolbar,.data-table{
+  background-color:#fff!important;
+  color:#1e2935!important;
+  border-color:#d5dde5!important;
+}
+.sidebar{background:#fff!important}
+.topbar{background:rgba(255,255,255,.97)!important}
+.help-card,.social-intro,.spotlight,.mini-event,.event-context{
+  background:#edf2f6!important;color:#1e2935!important;border-color:#d5dde5!important;
+}
+.help-card b,.help-card small,.help-card button,
+.welcome-row h1,.welcome-row p,.page-heading h1,.page-heading p,
+.section-head h2,.section-head p,.panel-heading h2,.panel-heading h3,
+.panel-heading p,.stat-card b,.stat-card small,.feed-author b,
+.feed-author small,.feed-caption,.feed-foot,.rail-card h3,.rail-card p,
+.booking-row b,.booking-row small,.chat-contact b,.chat-contact small,
+.social-intro h2,.social-intro p,.social-feed-head h2,.social-feed-head p,
+.role-switch b,.role-switch small,.user-mini b,.user-mini small,
+.crumb,.crumb b,.top-user,.nav-label,.side-nav button,
+.profile-customizer label,.social-caption,.date-field,
+.open-call-card,.open-call-facts,.talent-editor-grid label{
+  color:#263746!important;
+}
+h1,h2,h3,h4,h5,h6,.page-title,.page-heading,.section-title{
+  color:#172b3b!important;font-family:'Manrope',Arial,sans-serif!important;
+  font-weight:750!important;letter-spacing:-.025em;
+}
+p,small,label,.muted,.description{color:#526273}
+.overline,.eyebrow,.gold,.brand-accent{color:#356f9b!important}
+.brand-mark{background:#356f9b!important;color:#fff!important}
+.side-nav button.active,.tabs button.selected,.genre-row button.selected,
+.social-kind-switch button.selected,.gold-btn,.text-action{
+  background:#e5edf4!important;color:#285b82!important;border-color:#b8cad9!important;
+}
+.side-nav button.active>span{color:#285b82!important}
+.status-pill{background:#e7f1ed!important;color:#286b55!important;border-color:#c4ddd2!important}
+.role-avatar,.avatar{background:#e5edf4!important;color:#285b82!important}
+.role-menu button:hover,.chat-contact.chosen{background:#edf2f6!important}
+input,select,textarea{background:#fff!important;color:#1e2935!important;border-color:#cbd5df!important}
+input::placeholder,textarea::placeholder{color:#718096!important;opacity:1!important}
+button{color:inherit}
+a{color:#285b82}
+.date-field{color:#1e2935!important}
+.date-field>span:nth-child(2){color:#356f9b!important}
+.booking-mobile-card,.studio-preview-meta,.custom-category-row input,
+.open-call-card,.open-call-facts,.open-call-create input,
+.open-call-create select,.open-call-create textarea,
+.open-application-actions select,.talent-editor-grid input,
+.talent-editor-grid textarea,.portfolio-manager-toolbar select,
+.portfolio-editor-grid input,.portfolio-editor-grid select,
+.portfolio-editor-grid textarea,.inquiry-guidance,.booking-progress,
+.booking-activity-panel,.social-caption textarea{
+  background:#fff!important;color:#263746!important;border-color:#d5dde5!important;
+}
+/* Keep photographs, video, and intentional media artwork untouched. */
