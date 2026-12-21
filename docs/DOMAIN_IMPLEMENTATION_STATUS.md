@@ -35,6 +35,8 @@ The payment snapshot currently accepts caller-supplied reversal records and stat
 
 Domain test files and an npm test command have been added. Tests have **not yet been executed** because this environment cannot reach GitHub to clone the branch and no local dependency installation is available. Do not describe these tests as passing until run in a controlled environment.
 
+The end-to-end requirement mapping is maintained in `docs/RELEASE1_TRACEABILITY.md`. It distinguishes domain-only progress from server/API/database/test completion.
+
 ## Next implementation sequence
 
 1. Continue reconciling the demo UI with these domain modules; the old SPK/BAP/deposit/settlement vocabulary has been removed from the active booking detail preview, but other prototype screens still require review.
