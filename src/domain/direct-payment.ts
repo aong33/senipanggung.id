@@ -209,7 +209,7 @@ export function recordPaymentReversal(input: {
     throw new Error("Reversal reason, actor and timestamp are required.");
   }
   return {
-    id: `REV-${input.transfer.id}-${input.receiptId}-${input.transfer.receipts.length}`,
+    id: `REV-${input.transfer.id}-${input.receiptId}-${(input.existingReversals ?? []).filter(item => item.receiptId === input.receiptId).length + 1}`,
     transferId: input.transfer.id,
     receiptId: input.receiptId,
     amount,
