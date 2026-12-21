@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "tsc --module commonjs --target es2020 --esModuleInterop --outDir .test-dist tests/domain/direct-payment.test.ts src/domain/direct-payment.ts && node --test .test-dist/tests/domain/direct-payment.test.js"
+    "test": "tsc --module commonjs --target es2020 --esModuleInterop --outDir .test-dist tests/domain/*.test.ts src/domain/*.ts && node --test .test-dist/tests/domain/*.test.js"
   },
   "dependencies": {
     "next": "15.5.9",
