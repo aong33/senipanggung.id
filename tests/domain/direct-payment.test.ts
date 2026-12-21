@@ -6,7 +6,7 @@ import {
 } from "../../src/domain/direct-payment";
 
 const milestone: PaymentMilestone = {
-  id: "M-1", bookingId: "B-1", currency: "IDR", title: "Agreement release milestone",
+  id: "M-1", bookingId: "B-1", organizerId: "ORG-1", talentId: "TAL-1", currency: "IDR", title: "Agreement release milestone",
   amount: rupiah(10_000_000), dueDate: "2026-12-30", isAgreementCopyReleaseMilestone: true,
 };
 const evidence: TransferEvidence = {
@@ -32,10 +32,10 @@ test("requires evidence and validates one transfer against one milestone", () =>
 });
 
 test("requires Talent split-payment consent for a second transfer on a milestone", () => {
-  const first = transfer();
-  assert.throws(() => createTransfer({ transfer: transfer("T-2"), milestone, existingTransfers: [first] }));
-  assert.throws(() => createTransfer({ transfer: { ...transfer("T-2"), amount: rupiah(1) }, milestone, existingTransfers: [first] }));
-  const second = { ...transfer("T-2"), splitPaymentConsentId: "CONSENT-1" };
+  const first = { ...transfer(), amount: rupiah(4_000_000) };
+  const secondWithoutConsent = { ...transfer("T-2"), amount: rupiah(6_000_000) };
+  assert.throws(() => createTransfer({ transfer: secondWithoutConsent, milestone, existingTransfers: [first] }));
+  const second = { ...secondWithoutConsent, splitPaymentConsentId: "CONSENT-1" };
   assert.doesNotThrow(() => createTransfer({
     transfer: second, milestone, existingTransfers: [first],
     splitConsent: { id: "CONSENT-1", bookingId: "B-1", milestoneId: "M-1", talentId: "TAL-1", organizerId: "ORG-1", approvedAt: "2026-12-21T09:00:00Z" },
@@ -44,6 +44,7 @@ test("requires Talent split-payment consent for a second transfer on a milestone
 
 test("Talent confirmation is capped at transfer amount and never Organizer confirmation", () => {
   const submitted = transfer();
+  assert.throws(() => confirmTalentReceipt({ transfer: submitted, milestone, talentId: "ORG-1", amount: 1, confirmedAt: "2026-12-21T10:00:00Z" }));
   assert.throws(() => confirmTalentReceipt({ transfer: submitted, milestone, talentId: "TAL-1", amount: 10_000_001, confirmedAt: "2026-12-21T10:00:00Z" }));
   const partial = confirmTalentReceipt({ transfer: submitted, milestone, talentId: "TAL-1", amount: 4_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
   assert.equal(partial.status, "partially_confirmed");
