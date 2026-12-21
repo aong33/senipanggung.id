@@ -24,6 +24,8 @@ Available scripts currently listed in `package.json`:
 - `npm run dev`
 - `npm run build`
 - `npm run start`
+- `npm run typecheck`
+- `npm test` (domain tests; not yet executed in this environment)
 
 There are currently no declared test, lint, typecheck, or end-to-end test scripts in `package.json`.
 
@@ -74,4 +76,4 @@ The application is **not production ready**. Before release it requires, at mini
 7. Operational monitoring, backup/recovery, incident response, support, and legal/provider validation.
 8. Explicit production release approval.
 
-See `docs/RELEASE1_READINESS_REGISTER.md` for the current non-production readiness work plan.
+See `docs/RELEASE1_READINESS_REGISTER.md` for the current non-production readiness work plan and `docs/DOMAIN_IMPLEMENTATION_STATUS.md` for the isolated domain modules, semantics, limitations, and verification status.
