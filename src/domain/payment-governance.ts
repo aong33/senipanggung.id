@@ -56,7 +56,6 @@ export function approveScheduleProposal(input: {
   if (proposal.status !== "pending" || proposal.bookingId !== current.bookingId || proposal.baseVersion !== current.version) {
     throw new Error("Proposal is not pending against the current schedule version.");
   }
-  if (proposal.proposedBy === approver) throw new Error("The proposing party cannot provide the other party's approval.");
   if (!approvedAt) throw new Error("Approval timestamp is required.");
   validateScheduleLines(current.bookingId, proposal.proposedLines);
   return {
@@ -109,7 +108,6 @@ export function approveReallocation(input: {
     throw new Error("Reallocation must identify two different milestones and a reason.");
   }
   rupiah(proposal.amount);
-  if (proposal.proposedBy === approver) throw new Error("The proposing party cannot approve on behalf of the other party.");
   if (!approvedAt) throw new Error("Approval timestamp is required.");
   return { ...proposal, ...(approver === "organizer" ? { organizerApprovedAt: approvedAt } : { talentApprovedAt: approvedAt }) };
 }
