@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { canTransitionBooking, isBookingStatus } from "@/domain/booking-lifecycle";
 
 type Role = "event_coordinator" | "talent" | "admin";
 type Page = "home" | "explore" | "open_calls" | "bookings" | "messages" | "profile" | "calendar" | "studio" | "admin";
@@ -27,24 +28,7 @@ const talents:Talent[] = [
  {id:10,name:"Wayang Eksperimen",genre:"Traditional & Experimental",city:"Jakarta",price:5000000,rating:"—",gigs:3,initials:"WE",tone:"green",verified:false,bio:"Seniman muda yang mengembangkan pertunjukan wayang kontemporer dan kolaborasi musik.",experienceLevel:"emerging",independent:true}
 ];
 const money=(n:number)=>"Rp "+new Intl.NumberFormat("id-ID").format(n);
-const lifecycleTransitions:Record<string,string[]> = {
- draft:["inquiry_sent","cancelled"],
- inquiry_sent:["under_review","rejected","cancelled"],
- under_review:["negotiating","rejected","cancelled"],
- negotiating:["quotation_sent","rejected","cancelled"],
- quotation_sent:["quotation_revision","quotation_accepted","rejected","expired","cancelled"],
- quotation_revision:["negotiating","quotation_sent","rejected","cancelled"],
- quotation_accepted:["agreement_pending","cancelled"],
- agreement_pending:["agreement_partially_signed","agreement_executed","cancelled"],
- agreement_partially_signed:["agreement_executed","cancelled"],
- agreement_executed:["confirmed"],
- confirmed:["in_progress","cancelled"],
- in_progress:["awaiting_completion_confirmation"],
- awaiting_completion_confirmation:["completed","completion_disputed"],
- completion_disputed:[],
- rejected:[],expired:[],cancelled:[],completed:[]
-};
-const canTransition=(from:string,to:string)=>lifecycleTransitions[from]?.includes(to)??false;
+const canTransition=(from:string,to:string)=>isBookingStatus(from)&&isBookingStatus(to)&&canTransitionBooking(from,to);
 const fmt=(n:number)=>new Intl.NumberFormat("id-ID").format(n);
 const navByRole:Record<Role,{key:Page;label:string;icon:string}[]> = {
  event_coordinator:[{key:"home",label:"Untukmu",icon:"⌂"},{key:"explore",label:"Jelajah",icon:"⌕"},{key:"open_calls",label:"Panggung Terbuka",icon:"✦"},{key:"bookings",label:"Booking",icon:"▤"},{key:"messages",label:"Pesan",icon:"▱"},{key:"profile",label:"Profil",icon:"◉"}],
