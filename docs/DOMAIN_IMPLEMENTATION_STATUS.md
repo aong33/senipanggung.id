@@ -11,6 +11,7 @@
 | Direct payment tracking | `src/domain/direct-payment.ts` | IDR integer amounts, milestone/transfer association, evidence metadata validation, split-payment consent gate, Talent receipt confirmations, partial receipt, reversal event, net milestone snapshot, agreement-copy release eligibility flag |
 | Agreement | `src/domain/agreement.ts` | Two-party signatures against one agreement version; provider evidence references; copy-release eligibility gate separated from execution |
 | Completion and reviews | `src/domain/completion.ts` | Independent Organizer and Talent completion confirmations; Admin cannot substitute; review eligibility after both confirmations |
+| Payment governance | `src/domain/payment-governance.ts` | Schedule versioning, mutual schedule approval, mutual reallocation approval, and two-party payment-dispute acknowledgement |
 
 ## Important semantics
 
@@ -26,9 +27,9 @@
 
 ## Limitations — not production controls
 
-These modules are pure domain logic and are not yet wired into the frontend, API, database, authentication, provider callbacks, or persistent audit store. The current function parameters are trusted inputs; production must enforce user identity, role, ownership, idempotency, concurrency, evidence scanning, and append-only storage on the server.
+These modules are pure domain logic. The frontend now uses the typed booking lifecycle module and the local booking preview has been renamed to Agreement execution and dual-party completion confirmation. Direct-payment and payment-governance modules are not yet wired into the frontend, API, database, authentication, provider callbacks, or persistent audit store. The current function parameters are trusted inputs; production must enforce user identity, role, ownership, idempotency, concurrency, evidence scanning, and append-only storage on the server.
 
-The payment snapshot currently accepts caller-supplied reversal records and status dates; a production ledger must derive those records from an authoritative append-only event store and validate every reversal against remaining unreversed receipt amounts. Agreement provider evidence references are placeholders for server-verified provider callbacks, not proof of legal validity. Split-payment consent identity must be tied to authenticated, separately recorded approvals from both parties.
+The payment snapshot currently accepts caller-supplied reversal records and status dates; a production ledger must derive those records from an authoritative append-only event store and validate every reversal against remaining unreversed receipt amounts. Agreement provider evidence references are placeholders for server-verified provider callbacks, not proof of legal validity. Split-payment consent identity must be tied to authenticated, separately recorded approvals from both parties. The current payment-governance functions model approval data but do not authenticate the actors or apply transactional locking.
 
 ## Verification status
 
@@ -36,7 +37,7 @@ Domain test files and an npm test command have been added. Tests have **not yet 
 
 ## Next implementation sequence
 
-1. Reconcile the current demo UI with these domain modules; remove or visibly quarantine legacy SPK/BAP/deposit/settlement controls.
+1. Continue reconciling the demo UI with these domain modules; the old SPK/BAP/deposit/settlement vocabulary has been removed from the active booking detail preview, but other prototype screens still require review.
 2. Complete payment schedule amendments, mutual reallocation, dispute acknowledgement, and full audit-event projections.
 3. Define server API contracts and the Requirements-to-Screen-to-API-to-Database-to-Test mappings.
 4. Prepare physical schema and row-level authorization policies as review artifacts only.
