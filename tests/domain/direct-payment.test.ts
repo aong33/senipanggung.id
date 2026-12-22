@@ -209,3 +209,16 @@ test("payment reversal cannot be recorded by an unrelated actor", () => {
     reason: "Reported reversal", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "ADMIN-1",
   }));
 });
+
+
+test("split-payment consent must have a valid approval timestamp", () => {
+  const first = { ...transfer(), amount: rupiah(4_000_000) };
+  const second = { ...transfer("T-2"), amount: rupiah(6_000_000), splitPaymentConsentId: "CONSENT-2" };
+  assert.throws(() => createTransfer({
+    transfer: second, milestone, existingTransfers: [first],
+    splitConsent: {
+      id: "CONSENT-2", bookingId: "B-1", milestoneId: "M-1",
+      talentId: "TAL-1", organizerId: "ORG-1", approvedAt: "not-a-date",
+    },
+  }));
+});
