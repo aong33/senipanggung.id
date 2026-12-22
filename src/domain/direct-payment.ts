@@ -258,6 +258,9 @@ export function recordPaymentReversal(input: {
   if (!input.reason.trim() || !input.recordedBy.trim() || !input.recordedAt.trim() || Number.isNaN(Date.parse(input.recordedAt))) {
     throw new Error("Reversal reason, actor and valid timestamp are required.");
   }
+  if (input.recordedBy !== input.transfer.submittedByOrganizerId && input.recordedBy !== receipt.confirmedByTalentId) {
+    throw new Error("Only the Organizer or Talent participating in the transfer may record its reversal.");
+  }
   const receiptReversals = (input.existingReversals ?? []).filter(item =>
     item.transferId === input.transfer.id && item.receiptId === receipt.id
   );
