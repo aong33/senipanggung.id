@@ -33,7 +33,7 @@ export interface PaymentScheduleProposal {
   status: "pending" | "approved" | "rejected";
 }
 function isValidIsoDate(value: string): boolean {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [year, month, day] = value.split("-").map(Number);
   const parsed = new Date(Date.UTC(year, month - 1, day));
   return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
@@ -48,7 +48,7 @@ export function validateScheduleLines(bookingId: string, lines: readonly Payment
     }
     ids.add(line.id);
     rupiah(line.amount);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(line.dueDate) || Number.isNaN(Date.parse(line.dueDate))) {
+    if (!isValidIsoDate(line.dueDate)) {
       throw new Error("Every milestone must have a valid ISO due date.");
     }
   }
