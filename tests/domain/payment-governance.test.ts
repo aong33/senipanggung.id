@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { rupiah } from "../../src/domain/direct-payment";
 import {
   acknowledgePaymentDispute, approveReallocation, approveScheduleProposal,
-  isReallocationApproved, materializeApprovedSchedule, type PaymentScheduleProposal,
+  isReallocationApproved, materializeApprovedSchedule, validateScheduleLines, type PaymentScheduleProposal,
   type PaymentScheduleVersion, type PaymentDispute,
 } from "../../src/domain/payment-governance";
 
@@ -33,12 +33,38 @@ test("schedule proposal cannot overwrite a newer schedule version", () => {
   assert.throws(() => materializeApprovedSchedule({ current, proposal: stale, newVersionId: "SCHED-2" }));
 });
 
+test("schedule approval rejects duplicate approval and impossible calendar dates", () => {
+  assert.throws(() => approveScheduleProposal({
+    current,
+    proposal: { ...proposal, proposedLines: [{ ...proposal.proposedLines[0], dueDate: "2026-02-31" }] },
+    approver: "organizer",
+    approvedAt: "2026-12-21T10:00:00Z",
+  }));
+  const first = approveScheduleProposal({
+    current, proposal, approver: "organizer", approvedAt: "2026-12-21T10:00:00Z",
+  });
+  assert.throws(() => approveScheduleProposal({
+    current, proposal: first, approver: "organizer", approvedAt: "2026-12-21T10:01:00Z",
+  }));
+});
+
 test("reallocation requires both explicit approvals", () => {
   const base = { id: "RA-1", bookingId: "B-1", fromMilestoneId: "M-1", toMilestoneId: "M-2", amount: rupiah(1_000_000), reason: "Agreed adjustment", proposedBy: "organizer" as const };
   const approved = approveReallocation({ proposal: base, approver: "organizer", approvedAt: "2026-12-21" });
   assert.equal(isReallocationApproved(approved), false);
   const both = approveReallocation({ proposal: approved, approver: "talent", approvedAt: "2026-12-21" });
   assert.equal(isReallocationApproved(both), true);
+});
+
+test("reallocation rejects repeated approval and invalid approval timestamps", () => {
+  const base = { id: "RA-2", bookingId: "B-1", fromMilestoneId: "M-1", toMilestoneId: "M-2", amount: rupiah(500_000), reason: "Agreed", proposedBy: "talent" as const };
+  assert.throws(() => approveReallocation({ proposal: base, approver: "organizer", approvedAt: "not-a-date" }));
+  const first = approveReallocation({ proposal: base, approver: "organizer", approvedAt: "2026-12-21T10:00:00Z" });
+  assert.throws(() => approveReallocation({ proposal: first, approver: "organizer", approvedAt: "2026-12-21T10:01:00Z" }));
+});
+
+test("schedule line validator rejects impossible dates", () => {
+  assert.throws(() => validateScheduleLines("B-1", [{ id: "M-X", bookingId: "B-1", currency: "IDR", amount: rupiah(1000), dueDate: "2026-02-31" }]));
 });
 
 test("payment dispute remains open until both actual parties acknowledge", () => {
@@ -48,4 +74,25 @@ test("payment dispute remains open until both actual parties acknowledge", () =>
   assert.throws(() => acknowledgePaymentDispute({ dispute: first, party: "talent", userId: "ADMIN", expectedOrganizerId: "ORG-1", expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:01:00Z" }));
   const both = acknowledgePaymentDispute({ dispute: first, party: "talent", userId: "TAL-1", expectedOrganizerId: "ORG-1", expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:01:00Z" });
   assert.equal(both.status, "resolved");
+});
+
+
+test("payment dispute rejects duplicate acknowledgement by the same party", () => {
+  const dispute: PaymentDispute = { id: "D-2", bookingId: "B-1", openedBy: "ORG-1", reason: "Receipt mismatch", status: "open" };
+  const first = acknowledgePaymentDispute({
+    dispute, party: "organizer", userId: "ORG-1", expectedOrganizerId: "ORG-1",
+    expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:00:00Z",
+  });
+  assert.throws(() => acknowledgePaymentDispute({
+    dispute: first, party: "organizer", userId: "ORG-1", expectedOrganizerId: "ORG-1",
+    expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:01:00Z",
+  }));
+});
+
+test("payment dispute rejects invalid party identity configuration", () => {
+  const dispute: PaymentDispute = { id: "D-3", bookingId: "B-1", openedBy: "ADMIN", reason: "Review", status: "open" };
+  assert.throws(() => acknowledgePaymentDispute({
+    dispute, party: "organizer", userId: "ORG-1", expectedOrganizerId: "ORG-1",
+    expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:00:00Z",
+  }));
 });

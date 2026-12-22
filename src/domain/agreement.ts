@@ -37,15 +37,23 @@ export function isAgreementExecuted(input: {
   organizerUserId: string;
   talentUserId: string;
 }): boolean {
-  if (input.agreement.status !== "executed" || !input.organizerUserId || !input.talentUserId || input.organizerUserId === input.talentUserId) return false;
-  const matching = input.signatures.filter(signature =>
-    signature.bookingId === input.agreement.bookingId &&
-    signature.agreementVersionId === input.agreement.id &&
-    signature.providerEnvelopeId.trim() !== "" &&
-    signature.providerEvidenceReference.trim() !== ""
+  const { agreement, signatures, organizerUserId, talentUserId } = input;
+  if (agreement.status !== "executed" || !agreement.id.trim() || !agreement.bookingId.trim() ||
+      !Number.isSafeInteger(agreement.version) || agreement.version < 1 ||
+      !/^[a-f0-9]{64}$/i.test(agreement.documentSha256) ||
+      !agreement.createdAt.trim() || Number.isNaN(Date.parse(agreement.createdAt)) ||
+      !organizerUserId || !talentUserId || organizerUserId === talentUserId) return false;
+  const matching = signatures.filter(signature =>
+    signature.bookingId === agreement.bookingId && signature.agreementVersionId === agreement.id
   );
-  return matching.some(s => s.signerRole === "organizer" && s.signerUserId === input.organizerUserId) &&
-    matching.some(s => s.signerRole === "talent" && s.signerUserId === input.talentUserId);
+  if (new Set(matching.map(signature => signature.id)).size !== matching.length ||
+      matching.some(signature => !signature.id.trim() || !signature.providerEnvelopeId.trim() ||
+        !signature.providerEvidenceReference.trim() || !signature.signedAt.trim() ||
+        Number.isNaN(Date.parse(signature.signedAt)))) return false;
+  const organizer = matching.filter(s => s.signerRole === "organizer" && s.signerUserId === organizerUserId);
+  const talent = matching.filter(s => s.signerRole === "talent" && s.signerUserId === talentUserId);
+  return organizer.length === 1 && talent.length === 1 &&
+    organizer[0].providerEnvelopeId === talent[0].providerEnvelopeId;
 }
 export function canReleaseExecutedAgreementCopy(input: {
   agreement: AgreementVersion;

@@ -87,9 +87,9 @@ Approved Release 1 principles to implement:
 2. Complete a reproducible dependency install and production build in a non-production environment; currently blocked because this execution environment cannot reach GitHub.
 3. Run the new TypeScript domain test command and add CI after confirming a non-billable runner is available.
 4. Reconcile the current UI's legacy SPK/BAP/deposit paths; they remain visible in the demo and are not approved Release 1 workflows.
-5. Complete payment schedule amendments, mutual reallocation, dispute acknowledgement, and audit-event projections.
-6. Reconcile the detailed screen/API/security/test specifications with implementation.
-7. Prepare backend schema and RLS as reviewable artifacts only; do not provision or migrate.
+5. Continue connecting payment schedule amendments, mutual reallocation, dispute acknowledgement, and audit-event projections to authenticated server APIs and durable storage.
+6. Reconcile the detailed screen/API/security/test specifications with implementation; an API and append-only audit-event contract baseline is now documented in `docs/RELEASE1_AUDIT_EVENT_API_CONTRACT.md`.
+7. Prepare backend schema and RLS as reviewable artifacts only; do not provision or migrate. The remaining legacy dark UI surfaces have received a second light-theme cleanup pass and Manrope is now loaded as the global font; browser-by-browser visual verification remains pending.
 
 ## 7. Critical acceptance gates
 
@@ -126,6 +126,14 @@ This readiness work does not authorize:
 
 A separate explicit approval is required before any of these actions.
 
-## 9. Current conclusion
+## 9. Latest non-production verification — 22 December 2026
+
+- Vercel preview commit `f0cf36c` reached `READY`; the build log reports successful TypeScript validity checking, optimized compilation, and static page generation.
+- A TypeScript build failure in an earlier preview was traced to the stricter Talent evidence-rejection helper requiring its booking milestone. The Booking Detail component now passes the matching milestone.
+- Additional payment, agreement and completion domain validation and regression tests have been committed after that successful preview. Their newest preview build is still pending; do not infer they are verified from the earlier build.
+- Domain regression tests are present but have not been executed. Browser-based visual regression is also pending; the light-theme changes have only received source-level selector review so far.
+- The PR remains draft. No production release, database migration, paid provider activation, or Supabase project creation has occurred.
+
+## 10. Current conclusion
 
 The repository is a useful interactive frontend prototype, not a production-ready marketplace. The immediate focus is to make the codebase consistent with approved Release 1 policy, establish repeatable non-billable quality checks, and prepare implementation artifacts without provisioning paid services or touching production.
