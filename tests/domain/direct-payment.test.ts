@@ -137,14 +137,14 @@ test("reversal records reject duplicate IDs and invalid timestamps", () => {
 });
 
 test("rejection requires reason and cannot erase confirmed receipt", () => {
-  assert.throws(() => rejectTransferEvidence({ transfer: transfer(), talentId: "TAL-1", reason: "" }));
+  assert.throws(() => rejectTransferEvidence({ transfer: transfer(), milestone, talentId: "TAL-1", reason: "" }));
   const confirmed = confirmTalentReceipt({ transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
-  assert.throws(() => rejectTransferEvidence({ transfer: confirmed, talentId: "TAL-1", reason: "wrong" }));
+  assert.throws(() => rejectTransferEvidence({ transfer: confirmed, milestone, talentId: "TAL-1", reason: "wrong" }));
 });
 
 
 test("allows a replacement transfer after Talent rejects prior evidence", () => {
-  const rejected = rejectTransferEvidence({ transfer: transfer(), talentId: "TAL-1", reason: "Bukti tidak terbaca" });
+  const rejected = rejectTransferEvidence({ transfer: transfer(), milestone, talentId: "TAL-1", reason: "Bukti tidak terbaca" });
   const replacement = { ...transfer("T-2"), amount: rupiah(10_000_000) };
   assert.doesNotThrow(() => createTransfer({ transfer: replacement, milestone, existingTransfers: [rejected] }));
 });
@@ -166,4 +166,15 @@ test("rejects unsafe aggregate transfer totals", () => {
   const existing = { ...transfer(), amount: rupiah(Number.MAX_SAFE_INTEGER - 1) };
   const next = { ...transfer("T-2"), amount: rupiah(10) };
   assert.throws(() => createTransfer({ transfer: next, milestone: hugeMilestone, existingTransfers: [existing] }));
+});
+
+
+test("only the assigned Talent can reject evidence for the matching milestone", () => {
+  assert.throws(() => rejectTransferEvidence({
+    transfer: transfer(), milestone, talentId: "OTHER-TALENT", reason: "Tidak sesuai",
+  }));
+  assert.throws(() => rejectTransferEvidence({
+    transfer: transfer(), milestone: { ...milestone, id: "OTHER-MILESTONE" },
+    talentId: "TAL-1", reason: "Tidak sesuai",
+  }));
 });
