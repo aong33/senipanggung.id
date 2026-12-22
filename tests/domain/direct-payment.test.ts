@@ -74,6 +74,39 @@ test("reversal is a separate event and reduces net confirmed amount", () => {
   assert.equal(confirmed.receipts.length, 1, "Original confirmation remains unchanged");
 });
 
+test("reversals from another milestone do not reduce this milestone snapshot", () => {
+  const firstMilestone = { ...milestone, amount: rupiah(10_000_000) };
+  const secondMilestone: PaymentMilestone = {
+    ...milestone, id: "M-2", title: "Final payment", isAgreementCopyReleaseMilestone: false,
+  };
+  const firstTransfer = {
+    ...transfer("T-1"), amount: rupiah(4_000_000),
+  };
+  const secondTransfer = {
+    ...transfer("T-2"), milestoneId: "M-2", amount: rupiah(10_000_000),
+  };
+  const firstConfirmed = confirmTalentReceipt({
+    transfer: firstTransfer, milestone: firstMilestone, talentId: "TAL-1",
+    amount: 4_000_000, confirmedAt: "2026-12-21T10:00:00Z",
+  });
+  const secondConfirmed = confirmTalentReceipt({
+    transfer: secondTransfer, milestone: secondMilestone, talentId: "TAL-1",
+    amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z",
+  });
+  const otherMilestoneReversal = recordPaymentReversal({
+    transfer: secondConfirmed, receiptId: secondConfirmed.receipts[0].id,
+    amount: 10_000_000, reason: "Reversal for second milestone",
+    recordedAt: "2026-12-21T11:00:00Z", recordedBy: "TAL-1",
+  });
+  const snapshot = calculateMilestoneSnapshot({
+    milestone: firstMilestone, transfers: [firstConfirmed, secondConfirmed],
+    reversals: [otherMilestoneReversal], asOfDate: "2026-12-21",
+  });
+  assert.equal(snapshot.netTalentConfirmedAmount, 4_000_000);
+  assert.equal(snapshot.outstandingAmount, 6_000_000);
+  assert.equal(snapshot.status, "partially_received");
+});
+
 test("rejection requires reason and cannot erase confirmed receipt", () => {
   assert.throws(() => rejectTransferEvidence({ transfer: transfer(), talentId: "TAL-1", reason: "" }));
   const confirmed = confirmTalentReceipt({ transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
