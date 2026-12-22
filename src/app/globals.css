@@ -1061,3 +1061,31 @@ a{color:#285b82}
 .payment-reversal-row{padding:8px 10px;border-radius:8px;background:#f8eded;color:#9b3d45}
 .payment-feedback{margin:0;padding:10px 12px;border-radius:8px;background:#e7f1ed;color:#286b55;font-size:12px}
 @media(max-width:640px){.booking-payment-panel{padding:12px}.payment-amount-grid{grid-template-columns:1fr}.payment-action-form{grid-template-columns:1fr}.payment-milestone-heading{flex-direction:column}}
+
+
+/* Admin payment monitoring — restrained light theme */
+.admin-payment-workspace{display:flex;flex-direction:column;gap:20px;color:#1e2935}
+.payment-admin-warning{background:#edf3f7;border:1px solid #cbd8e2;border-radius:12px;padding:16px 18px;color:#263746}
+.payment-admin-warning p{margin:6px 0 0;color:#526575;line-height:1.55}
+.admin-payment-panel{padding:20px}
+.admin-payment-filters{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}
+.admin-payment-filters input{flex:1;min-width:220px}
+.admin-payment-filters input,.admin-payment-filters select,.admin-payment-detail textarea{background:#fff!important;color:#243443!important;border:1px solid #cbd5df!important;border-radius:9px;padding:11px 13px}
+.admin-payment-layout{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(360px,1.4fr);gap:16px;align-items:start}
+.admin-payment-list{display:flex;flex-direction:column;gap:9px}
+.admin-payment-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff!important;color:#263746!important;border:1px solid #d5dde5!important;border-radius:10px;padding:14px;cursor:pointer}
+.admin-payment-item.selected{border-color:#477fa5!important;background:#f0f5f9!important;box-shadow:inset 3px 0 #477fa5}
+.admin-payment-item span:not(.admin-payment-status),.admin-payment-item small{color:#607181}
+.admin-payment-status{font-size:11px;font-weight:700;padding:5px 8px;border-radius:20px;background:#edf2f6;color:#40566a}
+.admin-payment-detail{background:#f8fafb;border:1px solid #d5dde5;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;color:#253746}
+.admin-payment-detail h3,.admin-payment-detail h4{margin:4px 0;color:#203243}
+.admin-payment-detail p{margin:0;color:#607181}
+.admin-payment-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.admin-payment-facts>div{background:#fff;border:1px solid #e0e6eb;border-radius:9px;padding:11px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.admin-payment-facts small{color:#71808d}
+.admin-payment-facts b{color:#263746;overflow-wrap:anywhere}
+.admin-facilitation-note{padding:9px 11px;background:#eef4f7;border-left:3px solid #477fa5;border-radius:4px}
+.admin-payment-detail .outline-btn{align-self:flex-start}
+.admin-payment-detail .helper{color:#667786;line-height:1.5}
+@media(max-width:850px){.admin-payment-layout{grid-template-columns:1fr}.admin-payment-detail{min-width:0}.admin-payment-facts{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.admin-payment-facts{grid-template-columns:1fr}.admin-payment-filters{flex-direction:column}.admin-payment-filters input,.admin-payment-filters select{width:100%}}
