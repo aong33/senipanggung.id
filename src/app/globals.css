@@ -1291,3 +1291,5 @@ a{color:#285b82}
 .social-manager{display:grid;gap:18px}
 .social-manager .studio-demo-label{color:#64748b;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:11px;letter-spacing:.06em}
 @media(max-width:640px){.social-story-viewer{padding:18px}.profile-qr-panel{align-items:flex-start}.profile-qr-image{width:120px;height:120px}}
+
+.public-profile-route .topbar{display:none}.public-profile-route .workspace{margin-left:0;width:100%}.public-profile-route .page-content{max-width:1180px;margin:0 auto}
