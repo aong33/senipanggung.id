@@ -1100,3 +1100,103 @@ a{color:#285b82}
 .admin-payment-timeline small,.admin-facilitation-note small{color:#71808d;font-size:11px}
 .admin-payment-timeline p,.admin-facilitation-note p{margin:0;color:#607181;line-height:1.5}
 .admin-facilitation-note{display:flex;flex-direction:column;gap:5px}
+
+
+/* Release 1 visual audit pass 2: replace remaining legacy dark UI surfaces.
+   Intentional media artwork and dimmed modal backdrops remain unchanged. */
+:root{--bg:#f4f6f8;--panel:#fff;--panel2:#edf1f5;--line:#d5dde5;--gold:#356f9b;--gold2:#285b82;--text:#1e2935;--muted:#526273;--dim:#68798a;--green:#39866e;--red:#b94c4c}
+.sidebar,.topbar,.mobile-nav,.preview-note{background:#fff!important;color:#263746!important;border-color:#d5dde5!important}
+.role-menu,.role-menu button,.tabs,.profile-completion,.studio-preview-meta,
+.quote-summary,.selected-talent,.package-box,.hint-box,.security-note,
+.event-context,.open-call-banner,.emerging-note,.profile-demo-note,.profile-save-note,
+.public-profile-preview-footer,.profile-preview-modal,.profile-preview-status,
+.profile-preview-sections section,.public-profile-preview,.public-profile-preview-columns section,
+.talent-public-hero,.artist-public-hero,.artist-public-showreel,.artist-public-section,
+.artist-public-work,.portfolio-manager-card,.portfolio-manager-summary>div,
+.portfolio-manager-actions button,.profile-arrangement-row,.social-story-strip,
+.social-story-viewer,.social-kind-switch button,.social-upload,.social-caption textarea,
+.inquiry-guidance,.booking-progress,.booking-activity-panel,.booking-notes-panel,
+.booking-change-panel,.booking-checklist-panel,.booking-payment-panel,
+.payment-milestone-form,.payment-transfer-form,.open-call-card,.open-call-facts,
+.open-call-create input,.open-call-create select,.open-call-create textarea,
+.open-call-apply textarea,.open-application-actions select,.talent-editor-grid input,
+.talent-editor-grid textarea,.portfolio-manager-toolbar select,.portfolio-editor-grid input,
+.portfolio-editor-grid select,.portfolio-editor-grid textarea,.custom-category-row input,
+.date-field,.search-panel select,.advanced-filters select,.advanced-filters input,
+.chat-compose input,.profile-customizer-grid input,.profile-customizer-grid select{
+ background:#fff!important;background-color:#fff!important;color:#263746!important;border-color:#d5dde5!important;
+}
+.help-card,.spotlight,.mini-event,.event-context,.open-call-banner,.emerging-note,
+.hint-box,.security-note,.package-box,.quote-summary,.profile-demo-note,.profile-save-note,
+.public-profile-preview-footer{
+ background:#edf2f6!important;background-image:none!important;color:#263746!important;border-color:#d5dde5!important;
+}
+.role-menu button:hover,.chat-contact.chosen,.discovery-callout button.selected,
+.open-call-card.active,.genre-row button.selected,.tabs button.selected,
+.side-nav button.active,.social-kind-switch button.selected{
+ background:#e5edf4!important;color:#285b82!important;border-color:#b8cad9!important;
+}
+.role-avatar,.avatar,.idea-item>span,.booking-icon,.booking-empty-icon,
+.open-call-banner>span,.open-application-avatar,.social-story-add>span,
+.social-story-bubble>span,.open-call-tabs button span{
+ background:#e5edf4!important;color:#285b82!important;border-color:#b8cad9!important;
+}
+.text-action,.profile-links button,.booking-mobile-card>button,.open-call-category,
+.open-application-actions .application-status,.emerging-tag,.featured-work-tag,
+.talent-chip-list span,.status-pill,.application-status{
+ background:#e8eef4!important;color:#285b82!important;border-color:#cbd8e3!important;
+}
+.application-status.status-shortlisted,.check,.change-status.approved,
+.profile-checklist>div.is-done,.preview-ready,.status-pill.status-received{
+ background:#e7f1ed!important;color:#286b55!important;border-color:#c4ddd2!important;
+}
+.application-status.status-tidak-terpilih,.status-pill.status-overdue,
+.status-pill.status-disputed,.payment-reversal-row{
+ background:#f8eded!important;color:#9b3d45!important;border-color:#e7c9cc!important;
+}
+.progress,.workflow>div span,.table-head,.profile-preview-status,
+.profile-arrangement-row button,.portfolio-manager-actions button{
+ background:#edf1f5!important;color:#405365!important;border-color:#d5dde5!important;
+}
+.workflow>div:before{background:#c4d0da!important}
+.workflow>div.done span{background:#e7f1ed!important;border-color:#c4ddd2!important;color:#286b55!important}
+.workflow>div.current span,.booking-progress-steps>div.current>span{
+ background:#e5edf4!important;border-color:#b8cad9!important;color:#285b82!important;
+}
+.incoming,.quote-chat-card,.outgoing,.chat-body{
+ background:#edf2f6!important;color:#263746!important;border-color:#d5dde5!important;
+}
+.profile-completion,.admin-payment-detail,.admin-payment-item,.admin-payment-facts>div{
+ background:#fff!important;color:#263746!important;border-color:#d5dde5!important;
+}
+.table-head,.preview-note{color:#68798a!important}
+.calendar-grid .unavailable-day,.status-pill.unavailable-day{
+ background:#edf1f5!important;color:#68798a!important;border-color:#d5dde5!important;
+}
+.calendar-grid .external-day,.status-pill.external-day{
+ background:#e5edf4!important;color:#285b82!important;border-color:#b8cad9!important;
+}
+.calendar-grid .hold-day,.status-pill.hold-day{
+ background:#f2eee5!important;color:#80612c!important;border-color:#e5d8bd!important;
+}
+.booking-empty-icon{background:#e5edf4!important;color:#285b82!important}
+.talent-modal,.action-modal,.social-story-viewer{
+ background:#fff!important;color:#263746!important;border-color:#d5dde5!important;
+}
+.talent-modal h1,.talent-modal h2,.talent-modal h3,.action-modal h1,
+.action-modal h2,.action-modal h3,.action-modal label,.action-modal p,
+.social-story-viewer h1,.social-story-viewer h2,.social-story-viewer p{
+ color:#263746!important;
+}
+.action-modal input,.action-modal select,.action-modal textarea{
+ background:#fff!important;color:#1e2935!important;border-color:#cbd5df!important;
+}
+.close-modal{background:#edf1f5!important;color:#263746!important}
+.gold-btn{background:#356f9b!important;color:#fff!important;border-color:#356f9b!important}
+.gold-btn:hover{background:#285b82!important;color:#fff!important}
+.text-action{background:#e5edf4!important;color:#285b82!important;border-color:#b8cad9!important}
+.welcome-row h1 em,.page-heading h1 em,.action-modal h2 em{color:#356f9b!important}
+.brand-mark{background:#356f9b!important;color:#fff!important}
+.side-nav button.active{background:#e5edf4!important;color:#285b82!important}
+.story>span,.add-story>span{background:#e5edf4!important;color:#285b82!important;border-color:#b8cad9!important}
+@media(max-width:850px){.app-shell{padding-left:0}.preview-note{left:0}}
