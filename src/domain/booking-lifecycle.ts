@@ -42,7 +42,9 @@ const transitions: Readonly<Record<BookingStatus, readonly BookingStatus[]>> = {
   confirmed: ["in_progress", "cancelled"],
   in_progress: ["awaiting_completion_confirmation"],
   awaiting_completion_confirmation: ["completed", "completion_disputed"],
-  completion_disputed: ["completed"],
+  // A completion dispute is not auto-resolved by a booking status transition.
+  // Mutual acknowledgement / external resolution must be recorded separately.
+  completion_disputed: [],
   completed: [],
   rejected: [],
   expired: [],
