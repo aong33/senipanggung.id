@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { rupiah } from "../../src/domain/direct-payment";
 import {
   acknowledgePaymentDispute, approveReallocation, approveScheduleProposal,
-  isReallocationApproved, materializeApprovedSchedule, type PaymentScheduleProposal,
+  isReallocationApproved, materializeApprovedSchedule, validateScheduleLines, type PaymentScheduleProposal,
   type PaymentScheduleVersion, type PaymentDispute,
 } from "../../src/domain/payment-governance";
 
@@ -64,7 +64,6 @@ test("reallocation rejects repeated approval and invalid approval timestamps", (
 });
 
 test("schedule line validator rejects impossible dates", () => {
-  const { validateScheduleLines } = require("../../src/domain/payment-governance") as typeof import("../../src/domain/payment-governance");
   assert.throws(() => validateScheduleLines("B-1", [{ id: "M-X", bookingId: "B-1", currency: "IDR", amount: rupiah(1000), dueDate: "2026-02-31" }]));
 });
 
