@@ -197,3 +197,15 @@ test("ledger snapshot rejects invalid dates, foreign Talent receipts and malform
     reversals: [], asOfDate: "2026-12-21",
   }));
 });
+
+
+test("payment reversal cannot be recorded by an unrelated actor", () => {
+  const confirmed = confirmTalentReceipt({
+    transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000,
+    confirmedAt: "2026-12-21T10:00:00Z",
+  });
+  assert.throws(() => recordPaymentReversal({
+    transfer: confirmed, receiptId: confirmed.receipts[0].id, amount: 1_000_000,
+    reason: "Reported reversal", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "ADMIN-1",
+  }));
+});
