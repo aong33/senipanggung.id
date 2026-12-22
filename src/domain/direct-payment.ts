@@ -252,14 +252,18 @@ export function calculateMilestoneSnapshot(input: {
   const grossConfirmed = relevantTransfers.reduce(
     (sum, transfer) => sum + transfer.receipts.reduce((receiptSum, receipt) => receiptSum + receipt.amount, 0), 0,
   );
-  for (const reversal of reversals) {
+  const relevantTransferIds = new Set(relevantTransfers.map(item => item.id));
+  const relevantReversals = reversals.filter(item => relevantTransferIds.has(item.transferId));
+  for (const reversal of relevantReversals) {
     const transfer = relevantTransfers.find(item => item.id === reversal.transferId);
     const receipt = transfer?.receipts.find(item => item.id === reversal.receiptId);
     if (!receipt) throw new Error("Every reversal must reference a receipt in this milestone.");
-    const cumulative = reversals.filter(item => item.receiptId === reversal.receiptId).reduce((sum, item) => sum + item.amount, 0);
-    if (cumulative > receipt.amount) throw new Error("Cumulative reversals cannot exceed the Talent-confirmed receipt.");
+    const cumulative = relevantReversals.filter(item => item.receiptId === reversal.receiptId).reduce((sum, item) => sum + item.amount, 0);
+    if (!Number.isSafeInteger(cumulative) || cumulative > receipt.amount) throw new Error("Cumulative reversals cannot exceed the Talent-confirmed receipt.");
   }
-  const reversed = reversals.reduce((sum, reversal) => sum + reversal.amount, 0);
+  if (!Number.isSafeInteger(grossConfirmed)) throw new Error("Confirmed receipt total exceeds the safe integer range.");
+  const reversed = relevantReversals.reduce((sum, reversal) => sum + reversal.amount, 0);
+  if (!Number.isSafeInteger(reversed)) throw new Error("Reversal total exceeds the safe integer range.");
   const net = Math.max(0, grossConfirmed - reversed);
   if (net > milestone.amount) throw new Error("Net confirmed receipts exceed the agreed milestone amount.");
   const outstanding = milestone.amount - net;
