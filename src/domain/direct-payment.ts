@@ -227,12 +227,18 @@ export function confirmTalentReceipt(input: {
 
 export function rejectTransferEvidence(input: {
   transfer: PaymentTransfer;
+  milestone: PaymentMilestone;
   talentId: string;
   reason: string;
 }): PaymentTransfer {
-  if (!input.talentId.trim() || !input.reason.trim()) throw new Error("Talent identity and rejection reason are required.");
+  if (input.transfer.bookingId !== input.milestone.bookingId || input.transfer.milestoneId !== input.milestone.id) {
+    throw new Error("Transfer and milestone do not match.");
+  }
+  if (!input.talentId.trim() || input.talentId !== input.milestone.talentId || !input.reason.trim()) {
+    throw new Error("Only the assigned Talent may reject evidence and provide a reason.");
+  }
   if (input.transfer.receipts.length) throw new Error("A transfer with confirmed receipt cannot be rejected; record a reversal event instead.");
-  if (input.transfer.status === "reversed") throw new Error("Reversed transfer cannot be rejected.");
+  if (input.transfer.status === "reversed" || input.transfer.status === "rejected") throw new Error("Rejected or reversed transfer cannot be rejected again.");
   return { ...input.transfer, status: "rejected" };
 }
 
