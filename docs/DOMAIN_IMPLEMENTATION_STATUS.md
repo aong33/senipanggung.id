@@ -11,7 +11,8 @@
 | Direct payment tracking | `src/domain/direct-payment.ts` | IDR integer amounts, milestone/transfer association, evidence metadata validation, split-payment consent gate, Talent receipt confirmations, partial receipt, reversal event, net milestone snapshot, agreement-copy release eligibility flag |
 | Agreement | `src/domain/agreement.ts` | Two-party signatures against one agreement version; provider evidence references; copy-release eligibility gate separated from execution |
 | Completion and reviews | `src/domain/completion.ts` | Independent Organizer and Talent completion confirmations; Admin cannot substitute; review eligibility after both confirmations |
-| Payment governance | `src/domain/payment-governance.ts` | Schedule versioning, mutual schedule approval, mutual reallocation approval, and two-party payment-dispute acknowledgement |
+| Payment governance | `src/domain/payment-governance.ts` | Schedule versioning, strict calendar-date validation, mutual schedule/reallocation approval, and two-party payment-dispute acknowledgement |
+| Admin payment monitoring | `src/components/admin-payment-monitoring.tsx` | Illustrative read-only case queue, search/filter, transaction activity timeline, and timestamped local facilitation notes; not connected to persistent payment records |
 
 ## Important semantics
 
@@ -40,8 +41,9 @@ The end-to-end requirement mapping is maintained in `docs/RELEASE1_TRACEABILITY.
 ## Next implementation sequence
 
 1. Continue reconciling the demo UI with these domain modules; the old SPK/BAP/deposit/settlement vocabulary has been removed from the active booking detail preview, but other prototype screens still require review.
-2. Complete payment schedule amendments, mutual reallocation, dispute acknowledgement, and full audit-event projections.
+2. Connect the Admin payment monitoring view to authorized server-side payment records, immutable evidence metadata, and append-only audit events; keep Admin actions strictly facilitative.
+3. Complete server-side payment schedule amendments, mutual reallocation, dispute acknowledgement, and full audit-event projections.
 3. Define server API contracts and the Requirements-to-Screen-to-API-to-Database-to-Test mappings.
-4. Prepare physical schema and row-level authorization policies as review artifacts only.
-5. Implement authenticated server actions and persistent storage only after backend provisioning is explicitly approved.
-6. Run unit, integration, security, accessibility, responsive and end-to-end suites before release review.
+5. Prepare physical schema and row-level authorization policies as review artifacts only.
+6. Implement authenticated server actions and persistent storage only after backend provisioning is explicitly approved.
+7. Run unit, integration, security, accessibility, responsive and end-to-end suites before release review.
