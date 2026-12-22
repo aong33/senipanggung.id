@@ -121,8 +121,9 @@ export function createTransfer(input: {
   milestone: PaymentMilestone;
   existingTransfers: readonly PaymentTransfer[];
   splitConsent?: SplitPaymentConsent;
+  existingReversals?: readonly PaymentReversal[];
 }): PaymentTransfer {
-  const { transfer, milestone, existingTransfers, splitConsent } = input;
+  const { transfer, milestone, existingTransfers, splitConsent, existingReversals = [] } = input;
   validateMilestone(milestone);
   if (transfer.bookingId !== milestone.bookingId || transfer.milestoneId !== milestone.id) {
     throw new Error("Transfer must belong to exactly one matching booking and milestone.");
@@ -135,9 +136,24 @@ export function createTransfer(input: {
   if (!transfer.evidence.length) throw new Error("At least one evidence file is required.");
   transfer.evidence.forEach(validateEvidence);
   if (transfer.receipts.length) throw new Error("New transfer cannot contain pre-existing Talent confirmations.");
-  const sameMilestone = existingTransfers.filter(item => item.bookingId === milestone.bookingId && item.milestoneId === milestone.id && item.status !== "reversed");
-  const previouslyCommitted = sameMilestone.reduce((sum, item) => sum + item.amount, 0);
-  if (previouslyCommitted + transfer.amount > milestone.amount) throw new Error("Total submitted transfers cannot exceed the agreed milestone amount.");
+  const sameMilestone = existingTransfers.filter(item => item.bookingId === milestone.bookingId && item.milestoneId === milestone.id);
+  const previouslyCommitted = sameMilestone.reduce((sum, item) => {
+    if (item.status === "rejected") return sum;
+    const reversedForTransfer = existingReversals.filter(reversal => reversal.transferId === item.id).reduce((reversalSum, reversal) => {
+      const receipt = item.receipts.find(candidate => candidate.id === reversal.receiptId);
+      if (!receipt) throw new Error("Existing reversal must reference a receipt in its transfer.");
+      const receiptReversed = existingReversals.filter(candidate => candidate.receiptId === receipt.id).reduce((value, candidate) => value + candidate.amount, 0);
+      if (!Number.isSafeInteger(receiptReversed) || receiptReversed > receipt.amount) throw new Error("Existing reversals exceed the referenced receipt.");
+      return reversalSum + reversal.amount;
+    }, 0);
+    const committed = item.amount - reversedForTransfer;
+    const next = sum + committed;
+    if (!Number.isSafeInteger(next)) throw new Error("Committed transfer total exceeds the safe integer range.");
+    return next;
+  }, 0);
+  const nextCommitted = previouslyCommitted + transfer.amount;
+  if (!Number.isSafeInteger(nextCommitted)) throw new Error("Committed transfer total exceeds the safe integer range.");
+  if (nextCommitted > milestone.amount) throw new Error("Total submitted transfers cannot exceed the agreed milestone amount.");
   if (sameMilestone.length > 0) {
     const validConsent = splitConsent &&
       splitConsent.talentId === milestone.talentId && splitConsent.approvedAt.trim() !== "" &&
