@@ -75,3 +75,24 @@ test("payment dispute remains open until both actual parties acknowledge", () =>
   const both = acknowledgePaymentDispute({ dispute: first, party: "talent", userId: "TAL-1", expectedOrganizerId: "ORG-1", expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:01:00Z" });
   assert.equal(both.status, "resolved");
 });
+
+
+test("payment dispute rejects duplicate acknowledgement by the same party", () => {
+  const dispute: PaymentDispute = { id: "D-2", bookingId: "B-1", openedBy: "ORG-1", reason: "Receipt mismatch", status: "open" };
+  const first = acknowledgePaymentDispute({
+    dispute, party: "organizer", userId: "ORG-1", expectedOrganizerId: "ORG-1",
+    expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:00:00Z",
+  });
+  assert.throws(() => acknowledgePaymentDispute({
+    dispute: first, party: "organizer", userId: "ORG-1", expectedOrganizerId: "ORG-1",
+    expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:01:00Z",
+  }));
+});
+
+test("payment dispute rejects invalid party identity configuration", () => {
+  const dispute: PaymentDispute = { id: "D-3", bookingId: "B-1", openedBy: "ADMIN", reason: "Review", status: "open" };
+  assert.throws(() => acknowledgePaymentDispute({
+    dispute, party: "organizer", userId: "ORG-1", expectedOrganizerId: "ORG-1",
+    expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:00:00Z",
+  }));
+});
