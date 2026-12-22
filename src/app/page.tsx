@@ -39,7 +39,7 @@ const navByRole:Record<Role,{key:Page;label:string;icon:string}[]> = {
  talent:[{key:"home",label:"Feed",icon:"⌂"},{key:"open_calls",label:"Cari Panggung",icon:"✦"},{key:"studio",label:"Studio",icon:"▦"},{key:"calendar",label:"Kalender",icon:"▦"},{key:"bookings",label:"Booking",icon:"▤"},{key:"profile",label:"Profil",icon:"◉"}],
  admin:[{key:"admin",label:"Overview",icon:"▦"},{key:"bookings",label:"Booking",icon:"▤"},{key:"profile",label:"Pengguna",icon:"◉"}]
 };
-function formatIndonesianNumberText(value:string){const digits=value.replace(/\\D/g,"");return digits?new Intl.NumberFormat("id-ID").format(Number(digits)):"";}
+function formatIndonesianNumberText(value:string){const digits=value.replace(/\D/g,"");return digits?new Intl.NumberFormat("id-ID").format(Number(digits)):"";}
 export default function Home(){
  const [role,setRole]=useState<Role>("event_coordinator");
  const [page,setPage]=useState<Page>("home");
