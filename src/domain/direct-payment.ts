@@ -282,8 +282,14 @@ export function calculateMilestoneSnapshot(input: {
     (sum, transfer) => sum + transfer.receipts.reduce((receiptSum, receipt) => receiptSum + receipt.amount, 0), 0,
   );
   const relevantTransferIds = new Set(relevantTransfers.map(item => item.id));
+  if (relevantTransferIds.size !== relevantTransfers.length) throw new Error("Transfer IDs must be unique within a booking milestone.");
   const relevantReversals = reversals.filter(item => relevantTransferIds.has(item.transferId));
+  const reversalIds = relevantReversals.map(item => item.id);
+  if (reversalIds.some(id => !id) || new Set(reversalIds).size !== reversalIds.length) {
+    throw new Error("Reversal IDs must be present and unique within a milestone.");
+  }
   for (const reversal of relevantReversals) {
+    rupiah(reversal.amount);
     const transfer = relevantTransfers.find(item => item.id === reversal.transferId);
     const receipt = transfer?.receipts.find(item => item.id === reversal.receiptId);
     if (!receipt) throw new Error("Every reversal must reference a receipt in this milestone.");
