@@ -94,15 +94,24 @@ export function nonNegativeRupiah(value: number): NonNegativeRupiah {
   return value as NonNegativeRupiah;
 }
 
+function isValidIsoDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
+}
+
+function isValidTimestamp(value: string): boolean {
+  return !!value.trim() && !Number.isNaN(Date.parse(value));
+}
+
 export function validateMilestone(milestone: PaymentMilestone): void {
-  if (!milestone.id || !milestone.bookingId || !milestone.organizerId || !milestone.talentId || !milestone.title.trim()) {
+  if (!milestone.id.trim() || !milestone.bookingId.trim() || !milestone.organizerId.trim() || !milestone.talentId.trim() || !milestone.title.trim()) {
     throw new Error("Milestone identity and title are required.");
   }
   if (milestone.currency !== "IDR") throw new Error("Release 1 supports IDR only.");
   rupiah(milestone.amount);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(milestone.dueDate) || Number.isNaN(Date.parse(milestone.dueDate))) {
-    throw new Error("Milestone due date must be a valid ISO date.");
-  }
+  if (!isValidIsoDate(milestone.dueDate)) throw new Error("Milestone due date must be a real ISO calendar date.");
 }
 
 export function validateEvidence(evidence: TransferEvidence): void {
@@ -130,7 +139,7 @@ export function createTransfer(input: {
   }
   if (transfer.currency !== "IDR") throw new Error("Release 1 supports IDR only.");
   rupiah(transfer.amount);
-  if (!transfer.id || !transfer.submittedByOrganizerId || transfer.submittedByOrganizerId !== milestone.organizerId || !transfer.submittedAt) {
+  if (!transfer.id || !transfer.submittedByOrganizerId || transfer.submittedByOrganizerId !== milestone.organizerId || !isValidTimestamp(transfer.submittedAt)) {
     throw new Error("Transfer identity, Organizer and submission time are required.");
   }
   if (!transfer.evidence.length) throw new Error("At least one evidence file is required.");
@@ -193,7 +202,7 @@ export function confirmTalentReceipt(input: {
   if (!confirmedAt.trim() || Number.isNaN(Date.parse(confirmedAt))) throw new Error("A valid receipt confirmation timestamp is required.");
   const receiptIds = new Set<string>();
   const alreadyConfirmed = transfer.receipts.reduce((sum, receipt) => {
-    if (!receipt.id || receiptIds.has(receipt.id)) throw new Error("Receipt IDs must be present and unique.");
+    if (!receipt.id || receiptIds.has(receipt.id) || !isValidTimestamp(receipt.confirmedAt) || receipt.confirmedByTalentId !== milestone.talentId) throw new Error("Receipt IDs, Talent identity and confirmation timestamps must be valid.");
     receiptIds.add(receipt.id);
     rupiah(receipt.amount);
     const next = sum + receipt.amount;
