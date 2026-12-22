@@ -1306,3 +1306,97 @@ p,small,label,.muted,.description{color:#526273}
   color:#285b82!important;
   border:1px solid #b8cad9!important;
 }
+
+
+/* Full screenshot audit — remaining legacy dark controls and surfaces. */
+.advanced-filters{
+  background:#edf2f6!important;
+  background-image:none!important;
+  border:1px solid #d5dde5!important;
+}
+.advanced-filters label,.action-modal label{color:#405365!important}
+.advanced-filters select,.advanced-filters input,
+.portfolio-manager-toolbar select,
+.open-application-actions select{
+  background:#fff!important;
+  color:#263746!important;
+  border:1px solid #c8d3dd!important;
+}
+.studio-demo-label{
+  background:#edf2f6!important;
+  color:#405365!important;
+  border:1px solid #d5dde5!important;
+}
+.portfolio-manager-summary>div,
+.portfolio-manager-card{
+  background:#fff!important;
+  color:#263746!important;
+  border:1px solid #d5dde5!important;
+}
+.portfolio-manager-summary b{color:#285b82!important}
+.portfolio-manager-summary span,
+.portfolio-manager-copy>p,
+.portfolio-manager-copy>small{color:#526273!important}
+.portfolio-manager-actions button{
+  background:#f4f6f8!important;
+  color:#33485a!important;
+  border:1px solid #d5dde5!important;
+}
+.portfolio-manager-actions button:last-child{color:#a33d46!important}
+.featured-work-tag,.open-call-category,
+.open-application-avatar,.application-status,
+.status-pill{
+  background:#eaf0f5!important;
+  color:#285b82!important;
+  border:1px solid #c8d7e3!important;
+}
+.open-call-card{
+  background:#fff!important;
+  color:#263746!important;
+}
+.open-call-card.active{
+  background:#edf2f6!important;
+  border-color:#9fb9cb!important;
+}
+.open-call-card em{color:#286b55!important}
+.open-call-facts{background:#f4f6f8!important}
+.open-call-facts small{color:#526273!important}
+.open-application-avatar{background:#e5edf4!important}
+.application-status.status-shortlisted{
+  background:#e7f1ed!important;color:#286b55!important;border-color:#c4ddd2!important;
+}
+.application-status.status-tidak-terpilih{
+  background:#f8eded!important;color:#9b3d45!important;border-color:#e7c9cc!important;
+}
+.security-note{
+  background:#edf2f6!important;
+  background-image:none!important;
+  color:#263746!important;
+  border:1px solid #d5dde5!important;
+}
+.security-note b,.security-note p,.security-note>span{color:#33485a!important}
+.security-note .status-pill{
+  background:#e7f1ed!important;color:#286b55!important;border-color:#c4ddd2!important;
+}
+/* Dialog surfaces are light; only the backdrop remains dark to focus the dialog. */
+.talent-modal,.action-modal{
+  background:#fff!important;
+  color:#263746!important;
+  border:1px solid #d5dde5!important;
+  box-shadow:0 20px 60px rgba(25,42,56,.18)!important;
+}
+.talent-modal-body,.action-modal{color:#263746!important}
+.talent-modal-body p,.action-modal p{color:#526273!important}
+.close-modal{
+  background:#edf2f6!important;
+  color:#263746!important;
+  border:1px solid #d5dde5!important;
+}
+.quote-summary,.studio-preview-meta,.hint-box{
+  background:#f4f6f8!important;
+  color:#263746!important;
+  border-color:#d5dde5!important;
+}
+.quote-summary span,.studio-preview-meta small,.hint-box{color:#526273!important}
+.progress{background:#dce4eb!important}
+.progress i{background:#356f9b!important}
