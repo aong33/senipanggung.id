@@ -1252,3 +1252,25 @@ a{color:#285b82}
 .coordinator-profile-page .profile-checklist b{font-size:10px;color:#526273}
 @media(max-width:900px){.coordinator-profile-grid{grid-template-columns:1fr}.coordinator-profile-side{grid-template-columns:1fr 1fr}.coordinator-profile-side .profile-completion{grid-column:1/-1}}
 @media(max-width:600px){.coordinator-profile-hero{align-items:flex-start;flex-wrap:wrap;padding:17px}.coordinator-org-mark{width:58px;height:58px;border-radius:13px;font-size:21px}.coordinator-org-identity{min-width:calc(100% - 80px)}.coordinator-org-identity h2{font-size:19px}.coordinator-profile-status{width:100%;justify-items:start}.coordinator-editor-grid{grid-template-columns:1fr}.coordinator-editor-grid label.wide{grid-column:auto}.coordinator-profile-side{grid-template-columns:1fr}.coordinator-profile-side .profile-completion{grid-column:auto}.coordinator-editor-footer{align-items:flex-start;flex-direction:column}.coordinator-editor-footer small{max-width:100%}}
+
+/* Accessible custom booking date picker — light theme */
+.booking-date-picker{position:relative;width:100%}
+.booking-date-trigger{cursor:pointer;text-align:left;font:inherit}
+.booking-date-trigger>span:first-child{color:#1e2935}
+.booking-date-popover{position:absolute;z-index:80;top:calc(100% + 8px);left:0;width:min(100%,320px);padding:13px;border:1px solid #cbd5df;border-radius:12px;background:#fff;box-shadow:0 18px 48px rgba(30,41,53,.18)}
+.booking-date-head{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:8px;margin-bottom:11px}
+.booking-date-head b{text-align:center;color:#1e2935;font-size:13px;text-transform:capitalize}
+.booking-date-head button,.booking-date-footer button{min-height:32px;border:1px solid #d5dde5;border-radius:7px;background:#f4f6f8;color:#285b82;cursor:pointer;font-size:18px}
+.booking-date-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.booking-date-weekday{display:grid;place-items:center;height:28px;color:#64748b;font-size:10px;font-weight:700}
+.booking-date-empty{height:34px}
+.booking-date-grid>button{height:34px;border:1px solid transparent;border-radius:7px;background:transparent;color:#1e2935;cursor:pointer;font:inherit;font-size:12px}
+.booking-date-grid>button:hover:not(:disabled){border-color:#9db5c9;background:#edf2f6}
+.booking-date-grid>button.is-today{border-color:#356f9b;color:#285b82}
+.booking-date-grid>button.is-selected{background:#356f9b;border-color:#356f9b;color:#fff;font-weight:800}
+.booking-date-grid>button.is-past{color:#aab4bf;cursor:not-allowed}
+.booking-date-grid>button:disabled{opacity:.55}
+.booking-date-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #e2e8ef}
+.booking-date-footer span{color:#64748b;font-size:10px}
+.booking-date-footer button{padding:0 10px;font-size:11px}
+@media(max-width:520px){.booking-date-popover{width:100%;min-width:0}.booking-date-grid{gap:2px}}
