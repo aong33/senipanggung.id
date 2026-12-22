@@ -107,6 +107,35 @@ test("reversals from another milestone do not reduce this milestone snapshot", (
   assert.equal(snapshot.status, "partially_received");
 });
 
+test("receipt confirmation rejects invalid timestamps and additional confirmation after full receipt", () => {
+  const submitted = transfer();
+  assert.throws(() => confirmTalentReceipt({
+    transfer: submitted, milestone, talentId: "TAL-1", amount: 1, confirmedAt: "not-a-date",
+  }));
+  const full = confirmTalentReceipt({
+    transfer: submitted, milestone, talentId: "TAL-1", amount: 10_000_000,
+    confirmedAt: "2026-12-21T10:00:00Z",
+  });
+  assert.throws(() => confirmTalentReceipt({
+    transfer: full, milestone, talentId: "TAL-1", amount: 1,
+    confirmedAt: "2026-12-21T10:01:00Z",
+  }));
+});
+
+test("reversal records reject duplicate IDs and invalid timestamps", () => {
+  const confirmed = confirmTalentReceipt({
+    transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000,
+    confirmedAt: "2026-12-21T10:00:00Z",
+  });
+  const base = {
+    transfer: confirmed, receiptId: confirmed.receipts[0].id, amount: 1_000_000,
+    reason: "Partial reversal", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "TAL-1",
+  };
+  assert.throws(() => recordPaymentReversal({ ...base, recordedAt: "invalid" }));
+  const existing = recordPaymentReversal(base);
+  assert.throws(() => recordPaymentReversal({ ...base, existingReversals: [existing, existing] }));
+});
+
 test("rejection requires reason and cannot erase confirmed receipt", () => {
   assert.throws(() => rejectTransferEvidence({ transfer: transfer(), talentId: "TAL-1", reason: "" }));
   const confirmed = confirmTalentReceipt({ transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
