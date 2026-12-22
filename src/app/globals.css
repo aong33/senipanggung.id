@@ -1293,3 +1293,9 @@ a{color:#285b82}
 @media(max-width:640px){.social-story-viewer{padding:18px}.profile-qr-panel{align-items:flex-start}.profile-qr-image{width:120px;height:120px}}
 
 .public-profile-route .topbar{display:none}.public-profile-route .workspace{margin-left:0;width:100%}.public-profile-route .page-content{max-width:1180px;margin:0 auto}
+
+
+/* Shared Talent profile route: show only the public portfolio surface. */
+.public-profile-route .studio-public-only>.page-heading,
+.public-profile-route .studio-public-only>.studio-tabs{display:none!important;}
+.public-profile-route .studio-public-only .artist-public-page{margin-top:0;}
