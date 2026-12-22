@@ -49,7 +49,7 @@ export default function Home(){
  const [followedTalentIds,setFollowedTalentIds]=useState<number[]>([2,4]);
  const [talentStories,setTalentStories]=useState<TalentStory[]>([{id:9202,talentId:2,caption:"Rehearsal acoustic session — new arrangement for this weekend.",files:[],createdAt:Date.now()-60*60*1000},{id:9204,talentId:4,caption:"Jazz night highlights from Bandung.",files:[],createdAt:Date.now()-2*60*60*1000}]);
  const [storyPreview,setStoryPreview]=useState<TalentStory|null>(null);
- useEffect(()=>{const params=new URLSearchParams(window.location.search);if(params.get("profile")){setRole("talent");setPage("profile");setSharedProfileRoute(true);}},[]);
+ useEffect(()=>{const params=new URLSearchParams(window.location.search);if(params.get("profile")){setRole("talent");setPage("studio");setSharedProfileRoute(true);}},[]);
  const [query,setQuery]=useState("");
  const [genre,setGenre]=useState("Semua");
  const [customCategories,setCustomCategories]=useState<string[]>([]);
