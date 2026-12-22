@@ -126,6 +126,14 @@ This readiness work does not authorize:
 
 A separate explicit approval is required before any of these actions.
 
-## 9. Current conclusion
+## 9. Latest non-production verification — 22 December 2026
+
+- Vercel preview commit `f0cf36c` reached `READY`; the build log reports successful TypeScript validity checking, optimized compilation, and static page generation.
+- A TypeScript build failure in an earlier preview was traced to the stricter Talent evidence-rejection helper requiring its booking milestone. The Booking Detail component now passes the matching milestone.
+- Additional payment, agreement and completion domain validation and regression tests have been committed after that successful preview. Their newest preview build is still pending; do not infer they are verified from the earlier build.
+- Domain regression tests are present but have not been executed. Browser-based visual regression is also pending; the light-theme changes have only received source-level selector review so far.
+- The PR remains draft. No production release, database migration, paid provider activation, or Supabase project creation has occurred.
+
+## 10. Current conclusion
 
 The repository is a useful interactive frontend prototype, not a production-ready marketplace. The immediate focus is to make the codebase consistent with approved Release 1 policy, establish repeatable non-billable quality checks, and prepare implementation artifacts without provisioning paid services or touching production.
