@@ -178,3 +178,22 @@ test("only the assigned Talent can reject evidence for the matching milestone", 
     talentId: "TAL-1", reason: "Tidak sesuai",
   }));
 });
+
+
+test("ledger snapshot rejects invalid dates, foreign Talent receipts and malformed receipt totals", () => {
+  const confirmed = confirmTalentReceipt({
+    transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000,
+    confirmedAt: "2026-12-21T10:00:00Z",
+  });
+  assert.throws(() => calculateMilestoneSnapshot({
+    milestone, transfers: [confirmed], reversals: [], asOfDate: "2026-02-31",
+  }));
+  assert.throws(() => calculateMilestoneSnapshot({
+    milestone, transfers: [{ ...confirmed, receipts: [{ ...confirmed.receipts[0], confirmedByTalentId: "OTHER" }] }],
+    reversals: [], asOfDate: "2026-12-21",
+  }));
+  assert.throws(() => calculateMilestoneSnapshot({
+    milestone, transfers: [{ ...confirmed, receipts: [{ ...confirmed.receipts[0], amount: rupiah(10_000_001) }] }],
+    reversals: [], asOfDate: "2026-12-21",
+  }));
+});
