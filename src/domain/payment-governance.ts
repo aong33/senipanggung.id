@@ -32,8 +32,15 @@ export interface PaymentScheduleProposal {
   talentApprovedAt?: string;
   status: "pending" | "approved" | "rejected";
 }
+function isValidIsoDate(value: string): boolean {
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
+}
+
 export function validateScheduleLines(bookingId: string, lines: readonly PaymentScheduleLine[]): void {
-  if (!bookingId || lines.length === 0) throw new Error("A booking and at least one payment milestone are required.");
+  if (!bookingId.trim() || lines.length === 0) throw new Error("A booking and at least one payment milestone are required.");
   const ids = new Set<string>();
   for (const line of lines) {
     if (!line.id || ids.has(line.id) || line.bookingId !== bookingId || line.currency !== "IDR") {
@@ -56,7 +63,13 @@ export function approveScheduleProposal(input: {
   if (proposal.status !== "pending" || proposal.bookingId !== current.bookingId || proposal.baseVersion !== current.version) {
     throw new Error("Proposal is not pending against the current schedule version.");
   }
-  if (!approvedAt) throw new Error("Approval timestamp is required.");
+  if (!approvedAt.trim() || Number.isNaN(Date.parse(approvedAt))) throw new Error("A valid approval timestamp is required.");
+  if (!proposal.id.trim() || !proposal.reason.trim() || !proposal.createdAt.trim() || Number.isNaN(Date.parse(proposal.createdAt))) {
+    throw new Error("Proposal identity, reason and valid creation timestamp are required.");
+  }
+  if ((approver === "organizer" && proposal.organizerApprovedAt) || (approver === "talent" && proposal.talentApprovedAt)) {
+    throw new Error("This party has already approved the schedule proposal.");
+  }
   validateScheduleLines(current.bookingId, proposal.proposedLines);
   return {
     ...proposal,
@@ -70,6 +83,7 @@ export function materializeApprovedSchedule(input: {
   newVersionId: string;
 }): PaymentScheduleVersion {
   const { current, proposal, newVersionId } = input;
+  if (!newVersionId.trim()) throw new Error("New schedule version identity is required.");
   if (proposal.status !== "approved" || !proposal.organizerApprovedAt || !proposal.talentApprovedAt) {
     throw new Error("Both Organizer and Talent approvals are required before creating a new schedule version.");
   }
