@@ -1274,3 +1274,20 @@ a{color:#285b82}
 .booking-date-footer span{color:#64748b;font-size:10px}
 .booking-date-footer button{padding:0 10px;font-size:11px}
 @media(max-width:520px){.booking-date-popover{width:100%;min-width:0}.booking-date-grid{gap:2px}}
+
+/* Release 1 social profile reconciliation */
+.story-empty-note{align-self:center;color:#64748b;font-size:12px;padding:8px 12px}
+.social-story-viewer{width:min(460px,calc(100vw - 32px));max-height:88vh;overflow:auto;background:#fff;color:#172033;border:1px solid #dbe2ea;border-radius:20px;padding:24px;box-shadow:0 24px 80px rgba(15,23,42,.22)}
+.social-story-viewer h3{margin:10px 0 6px;font-size:22px}
+.social-story-viewer p{color:#475569;line-height:1.6}
+.social-story-viewer img,.social-story-viewer video{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:14px;background:#f1f5f9;margin:12px 0}
+.story-preview-placeholder{min-height:240px;border-radius:14px;background:linear-gradient(145deg,#e8edf5,#dbe5f2);display:grid;place-content:center;gap:8px;text-align:center;color:#52647d;font-size:32px}
+.story-preview-placeholder small{font-size:12px}
+.follow-mini-btn{margin-left:auto;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.follow-mini-btn:hover{background:#eaf0f7;border-color:#94a3b8}
+.profile-qr-panel{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.profile-qr-panel>div{flex:1;min-width:220px}
+.profile-qr-image{width:150px;height:150px;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px}
+.social-manager{display:grid;gap:18px}
+.social-manager .studio-demo-label{color:#64748b;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:11px;letter-spacing:.06em}
+@media(max-width:640px){.social-story-viewer{padding:18px}.profile-qr-panel{align-items:flex-start}.profile-qr-image{width:120px;height:120px}}
