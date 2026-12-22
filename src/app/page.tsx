@@ -306,8 +306,7 @@ function Calendar({records,entries,onAdd,onRemove,onOpenBooking,canManage}:{reco
 }
 
 function Studio({onPost,notify,works,setWorks,publicWorkIds,setPublicWorkIds,stories,setStories,publicOnly}:{onPost:()=>void;notify:(s:string)=>void;works:PortfolioWork[];setWorks:React.Dispatch<React.SetStateAction<PortfolioWork[]>>;publicWorkIds:number[];setPublicWorkIds:React.Dispatch<React.SetStateAction<number[]>>;stories:TalentStory[];setStories:React.Dispatch<React.SetStateAction<TalentStory[]>>;publicOnly:boolean}){
- const [tab,setTab]=useState<"content"|"social"|"public"|"insight"|"settings">("content");
- useEffect(()=>{if(publicOnly)setTab("public");},[publicOnly]);
+ const [tab,setTab]=useState<"content"|"social"|"public"|"insight"|"settings">(publicOnly?"public":"content");
  const [selectedId,setSelectedId]=useState<number|null>(null);
  const [editor,setEditor]=useState(false);
  const [editingId,setEditingId]=useState<number|null>(null);
