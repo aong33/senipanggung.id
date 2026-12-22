@@ -171,7 +171,7 @@ export function createTransfer(input: {
   if (nextCommitted > milestone.amount) throw new Error("Total submitted transfers cannot exceed the agreed milestone amount.");
   if (previouslyCommitted > 0) {
     const validConsent = splitConsent &&
-      splitConsent.talentId === milestone.talentId && splitConsent.approvedAt.trim() !== "" &&
+      splitConsent.talentId === milestone.talentId && isValidTimestamp(splitConsent.approvedAt) &&
       splitConsent.bookingId === milestone.bookingId &&
       splitConsent.milestoneId === milestone.id &&
       splitConsent.organizerId === transfer.submittedByOrganizerId &&
