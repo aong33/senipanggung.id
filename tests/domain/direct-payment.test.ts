@@ -1,0 +1,81 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  calculateMilestoneSnapshot, confirmTalentReceipt, createTransfer, recordPaymentReversal,
+  rejectTransferEvidence, rupiah, type PaymentMilestone, type PaymentTransfer, type TransferEvidence,
+} from "../../src/domain/direct-payment";
+
+const milestone: PaymentMilestone = {
+  id: "M-1", bookingId: "B-1", organizerId: "ORG-1", talentId: "TAL-1", currency: "IDR", title: "Agreement release milestone",
+  amount: rupiah(10_000_000), dueDate: "2026-12-30", isAgreementCopyReleaseMilestone: true,
+};
+const evidence: TransferEvidence = {
+  id: "E-1", fileName: "transfer.png", mimeType: "image/png", sizeBytes: 1024, storageObjectKey: "private/B-1/E-1",
+};
+function transfer(id = "T-1"): PaymentTransfer {
+  return {
+    id, bookingId: "B-1", milestoneId: "M-1", currency: "IDR", amount: rupiah(10_000_000),
+    submittedByOrganizerId: "ORG-1", submittedAt: "2026-12-21T09:00:00Z",
+    evidence: [evidence], receipts: [], status: "evidence_submitted",
+  };
+}
+
+test("rejects non-integer, zero and negative rupiah amounts", () => {
+  for (const amount of [0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.throws(() => rupiah(amount));
+  }
+});
+
+test("requires evidence and validates one transfer against one milestone", () => {
+  assert.throws(() => createTransfer({ transfer: { ...transfer(), evidence: [] }, milestone, existingTransfers: [] }));
+  assert.throws(() => createTransfer({ transfer: { ...transfer(), milestoneId: "M-2" }, milestone, existingTransfers: [] }));
+});
+
+test("requires Talent split-payment consent for a second transfer on a milestone", () => {
+  const first = { ...transfer(), amount: rupiah(4_000_000) };
+  const secondWithoutConsent = { ...transfer("T-2"), amount: rupiah(6_000_000) };
+  assert.throws(() => createTransfer({ transfer: secondWithoutConsent, milestone, existingTransfers: [first] }));
+  const second = { ...secondWithoutConsent, splitPaymentConsentId: "CONSENT-1" };
+  assert.doesNotThrow(() => createTransfer({
+    transfer: second, milestone, existingTransfers: [first],
+    splitConsent: { id: "CONSENT-1", bookingId: "B-1", milestoneId: "M-1", talentId: "TAL-1", organizerId: "ORG-1", approvedAt: "2026-12-21T09:00:00Z" },
+  }));
+});
+
+test("Talent confirmation is capped at transfer amount and never Organizer confirmation", () => {
+  const submitted = transfer();
+  assert.throws(() => confirmTalentReceipt({ transfer: submitted, milestone, talentId: "ORG-1", amount: 1, confirmedAt: "2026-12-21T10:00:00Z" }));
+  assert.throws(() => confirmTalentReceipt({ transfer: submitted, milestone, talentId: "TAL-1", amount: 10_000_001, confirmedAt: "2026-12-21T10:00:00Z" }));
+  const partial = confirmTalentReceipt({ transfer: submitted, milestone, talentId: "TAL-1", amount: 4_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
+  assert.equal(partial.status, "partially_confirmed");
+  assert.equal(partial.receipts[0].confirmedByTalentId, "TAL-1");
+});
+
+test("full Talent confirmation is required for agreement-copy release", () => {
+  const submitted = transfer();
+  const partial = confirmTalentReceipt({ transfer: submitted, milestone, talentId: "TAL-1", amount: 4_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
+  const snapshot = calculateMilestoneSnapshot({ milestone, transfers: [partial], reversals: [], asOfDate: "2026-12-21" });
+  assert.equal(snapshot.status, "partially_received");
+  assert.equal(snapshot.eligibleForAgreementCopyRelease, false);
+  const full = confirmTalentReceipt({ transfer: submitted, milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
+  const complete = calculateMilestoneSnapshot({ milestone, transfers: [full], reversals: [], asOfDate: "2026-12-21" });
+  assert.equal(complete.status, "received");
+  assert.equal(complete.eligibleForAgreementCopyRelease, true);
+});
+
+test("reversal is a separate event and reduces net confirmed amount", () => {
+  const confirmed = confirmTalentReceipt({ transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
+  const reversal = recordPaymentReversal({ transfer: confirmed, receiptId: confirmed.receipts[0].id, amount: 2_000_000, reason: "Transfer reversed", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "TAL-1" });
+  assert.throws(() => recordPaymentReversal({ transfer: confirmed, receiptId: confirmed.receipts[0].id, amount: 8_000_001, reason: "over reversal", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "TAL-1", existingReversals: [reversal] }));
+  const snapshot = calculateMilestoneSnapshot({ milestone, transfers: [confirmed], reversals: [reversal], asOfDate: "2026-12-21" });
+  assert.equal(snapshot.netTalentConfirmedAmount, 8_000_000);
+  assert.equal(snapshot.outstandingAmount, 2_000_000);
+  assert.equal(snapshot.eligibleForAgreementCopyRelease, false);
+  assert.equal(confirmed.receipts.length, 1, "Original confirmation remains unchanged");
+});
+
+test("rejection requires reason and cannot erase confirmed receipt", () => {
+  assert.throws(() => rejectTransferEvidence({ transfer: transfer(), talentId: "TAL-1", reason: "" }));
+  const confirmed = confirmTalentReceipt({ transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
+  assert.throws(() => rejectTransferEvidence({ transfer: confirmed, talentId: "TAL-1", reason: "wrong" }));
+});
