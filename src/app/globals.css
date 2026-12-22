@@ -1200,3 +1200,16 @@ a{color:#285b82}
 .side-nav button.active{background:#e5edf4!important;color:#285b82!important}
 .story>span,.add-story>span{background:#e5edf4!important;color:#285b82!important;border-color:#b8cad9!important}
 @media(max-width:850px){.app-shell{padding-left:0}.preview-note{left:0}}
+
+
+/* Last pass: advanced discovery controls and calendar/action status contrast. */
+.advanced-filters{background:#fff!important;background-color:#fff!important;color:#263746!important;border-color:#d5dde5!important}
+.advanced-filters label,.advanced-filters small,.advanced-filters span{color:#526273!important}
+.booked-day,.calendar-grid button.booked-day{background:#356f9b!important;color:#fff!important;border-color:#356f9b!important}
+.progress>span{background:#39866e!important}
+.toast{background:#356f9b!important;color:#fff!important;box-shadow:0 8px 24px rgba(30,41,53,.14)!important}
+.idea-item>span,.booking-icon,.booking-empty-icon{background:#e5edf4!important;color:#285b82!important}
+.emerging-tag,.featured-work-tag,.open-call-category{background:#edf2f6!important;color:#285b82!important;border-color:#d5dde5!important}
+.talent-chip-list span{background:#edf2f6!important;color:#405365!important}
+.application-status.status-shortlisted,.check{background:#e7f1ed!important;color:#286b55!important}
+.application-status.status-tidak-terpilih{background:#f8eded!important;color:#9b3d45!important}
