@@ -56,6 +56,18 @@ test("reallocation requires both explicit approvals", () => {
   assert.equal(isReallocationApproved(both), true);
 });
 
+test("reallocation rejects repeated approval and invalid approval timestamps", () => {
+  const base = { id: "RA-2", bookingId: "B-1", fromMilestoneId: "M-1", toMilestoneId: "M-2", amount: rupiah(500_000), reason: "Agreed", proposedBy: "talent" as const };
+  assert.throws(() => approveReallocation({ proposal: base, approver: "organizer", approvedAt: "not-a-date" }));
+  const first = approveReallocation({ proposal: base, approver: "organizer", approvedAt: "2026-12-21T10:00:00Z" });
+  assert.throws(() => approveReallocation({ proposal: first, approver: "organizer", approvedAt: "2026-12-21T10:01:00Z" }));
+});
+
+test("schedule line validator rejects impossible dates", () => {
+  const { validateScheduleLines } = require("../../src/domain/payment-governance") as typeof import("../../src/domain/payment-governance");
+  assert.throws(() => validateScheduleLines("B-1", [{ id: "M-X", bookingId: "B-1", currency: "IDR", amount: rupiah(1000), dueDate: "2026-02-31" }]));
+});
+
 test("payment dispute remains open until both actual parties acknowledge", () => {
   const dispute: PaymentDispute = { id: "D-1", bookingId: "B-1", openedBy: "ORG-1", reason: "Amount mismatch", status: "open" };
   const first = acknowledgePaymentDispute({ dispute, party: "organizer", userId: "ORG-1", expectedOrganizerId: "ORG-1", expectedTalentId: "TAL-1", acknowledgedAt: "2026-12-21T10:00:00Z" });
