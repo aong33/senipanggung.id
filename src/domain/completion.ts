@@ -25,9 +25,13 @@ export function isBookingCompleted(input: {
   confirmations: readonly CompletionConfirmation[];
 }): boolean {
   if (!input.organizerUserId || !input.talentUserId || input.organizerUserId === input.talentUserId) return false;
+  if (!input.bookingId.trim()) return false;
   const records = input.confirmations.filter(item => item.bookingId === input.bookingId);
-  return records.some(item => item.role === "organizer" && item.userId === input.organizerUserId) &&
-    records.some(item => item.role === "talent" && item.userId === input.talentUserId);
+  if (new Set(records.map(item => item.id)).size !== records.length ||
+      records.some(item => !item.id.trim() || !item.confirmedAt.trim() || Number.isNaN(Date.parse(item.confirmedAt)))) return false;
+  const organizer = records.filter(item => item.role === "organizer" && item.userId === input.organizerUserId);
+  const talent = records.filter(item => item.role === "talent" && item.userId === input.talentUserId);
+  return organizer.length === 1 && talent.length === 1;
 }
 export function canSubmitReview(input: {
   bookingId: string;
