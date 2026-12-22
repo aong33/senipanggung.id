@@ -1157,3 +1157,75 @@ p,small,label,.muted,.description{color:#526273}
   background:#356f9b!important;color:#fff!important;border:1px solid #356f9b!important;
 }
 .outline-btn{background:#fff!important;color:#285b82!important;border:1px solid #b8cad9!important}
+
+
+/* Screenshot-driven final pass: remove remaining dark legacy banners, badges and table headers. */
+.profile-hero,
+.profile-hero .profile-hero-content,
+.organization-profile-hero,
+.organization-profile-header,
+.open-call-banner,
+.emerging-note,
+.open-call-highlight,
+.talent-discovery-banner,
+.discovery-banner,
+.callout-banner,
+.profile-completion-card,
+.profile-completion,
+.profile-progress-card,
+.profile-strength-card {
+  background:#edf2f6!important;
+  background-image:none!important;
+  color:#263746!important;
+  border-color:#d5dde5!important;
+}
+.profile-hero h1,.profile-hero h2,.profile-hero h3,
+.profile-hero p,.profile-hero span,.profile-hero small,
+.organization-profile-hero *,.organization-profile-header *,
+.open-call-banner *,.emerging-note *,.open-call-highlight *,
+.talent-discovery-banner *,.discovery-banner *,.callout-banner *,
+.profile-completion-card *,.profile-completion *,
+.profile-progress-card *,.profile-strength-card * {
+  color:#263746!important;
+}
+.profile-hero .avatar,.profile-hero .profile-avatar,
+.organization-profile-hero .avatar {
+  background:#dce8f0!important;
+  color:#285b82!important;
+  border-color:#9fb9cb!important;
+}
+.table-head,.data-table .table-head,
+.booking-table .table-head,.booking-list-header {
+  background:#eaf0f5!important;
+  color:#405365!important;
+  border-color:#d5dde5!important;
+}
+.table-head *,.data-table .table-head *,
+.booking-table .table-head *,.booking-list-header * {
+  color:#405365!important;
+}
+.genre-row button,.category-chip,.category-tag,.talent-category,
+.open-call-card .category,.open-call-card .category-tag,
+.talent-card .category,.talent-card .category-tag,
+.badge,.tag,.pill {
+  background:#edf2f6!important;
+  color:#405365!important;
+  border:1px solid #d5dde5!important;
+}
+.emerging-badge,.emerging-label,.beginner-friendly,
+.open-call-card .emerging-note,.talent-card .emerging-note {
+  background:#e7f1ed!important;
+  color:#286b55!important;
+  border-color:#c4ddd2!important;
+}
+.profile-completion-card,.profile-completion,
+.profile-progress-card,.profile-strength-card {
+  background:#fff!important;
+  color:#263746!important;
+  border:1px solid #d5dde5!important;
+  box-shadow:none!important;
+}
+.profile-completion-card p,.profile-completion p,
+.profile-progress-card p,.profile-strength-card p {
+  color:#526273!important;
+}
