@@ -33,6 +33,21 @@ test("schedule proposal cannot overwrite a newer schedule version", () => {
   assert.throws(() => materializeApprovedSchedule({ current, proposal: stale, newVersionId: "SCHED-2" }));
 });
 
+test("schedule approval rejects duplicate approval and impossible calendar dates", () => {
+  assert.throws(() => approveScheduleProposal({
+    current,
+    proposal: { ...proposal, proposedLines: [{ ...proposal.proposedLines[0], dueDate: "2026-02-31" }] },
+    approver: "organizer",
+    approvedAt: "2026-12-21T10:00:00Z",
+  }));
+  const first = approveScheduleProposal({
+    current, proposal, approver: "organizer", approvedAt: "2026-12-21T10:00:00Z",
+  });
+  assert.throws(() => approveScheduleProposal({
+    current, proposal: first, approver: "organizer", approvedAt: "2026-12-21T10:01:00Z",
+  }));
+});
+
 test("reallocation requires both explicit approvals", () => {
   const base = { id: "RA-1", bookingId: "B-1", fromMilestoneId: "M-1", toMilestoneId: "M-2", amount: rupiah(1_000_000), reason: "Agreed adjustment", proposedBy: "organizer" as const };
   const approved = approveReallocation({ proposal: base, approver: "organizer", approvedAt: "2026-12-21" });
