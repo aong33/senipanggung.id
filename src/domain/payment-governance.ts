@@ -149,8 +149,13 @@ export function acknowledgePaymentDispute(input: {
 }): PaymentDispute {
   const { dispute, party, userId, expectedOrganizerId, expectedTalentId, acknowledgedAt } = input;
   const expected = party === "organizer" ? expectedOrganizerId : expectedTalentId;
-  if (dispute.status !== "open" || !userId || userId !== expected || !acknowledgedAt.trim() || Number.isNaN(Date.parse(acknowledgedAt))) {
-    throw new Error("Only the actual booking party may acknowledge an open payment dispute.");
+  if (!dispute.id.trim() || !dispute.bookingId.trim() || !dispute.reason.trim() ||
+      !expectedOrganizerId.trim() || !expectedTalentId.trim() || expectedOrganizerId === expectedTalentId ||
+      (dispute.openedBy !== expectedOrganizerId && dispute.openedBy !== expectedTalentId) ||
+      dispute.status !== "open" || !userId || userId !== expected ||
+      (party === "organizer" ? !!dispute.organizerAcknowledgedAt : !!dispute.talentAcknowledgedAt) ||
+      !acknowledgedAt.trim() || Number.isNaN(Date.parse(acknowledgedAt))) {
+    throw new Error("Only an actual booking party may acknowledge an open dispute once, with valid dispute and timestamp details.");
   }
   return {
     ...dispute,
