@@ -27,7 +27,7 @@ const demoCases:PaymentCase[] = [
   {id:"PAY-DEMO-004",booking:"BK-DEMO-1017",parties:"Pasar Kreatif Yogyakarta · Aksa Magic",milestone:"Pembayaran penuh",amount:9500000,received:7000000,dueDate:"2026-12-19",status:"Reversal dicatat",evidence:"Konfirmasi Talent dan peristiwa reversal terpisah",updated:"20 Des 2026, 14:05",timeline:[
     {id:"4a",at:"19 Des 2026 · 11:00",actor:"Talent",title:"Penerimaan dikonfirmasi",detail:"Talent mengonfirmasi penerimaan awal."},
     {id:"4b",at:"20 Des 2026 · 14:05",actor:"Talent",title:"Peristiwa reversal dicatat",detail:"Reversal tercatat sebagai peristiwa terpisah; riwayat konfirmasi asli dipertahankan."}
-  ]}
+  ]},
   {id:"PAY-DEMO-005",booking:"BK-DEMO-1008",parties:"Ruang Acara Kota · Kirana Dance Project",milestone:"Pembayaran penuh",amount:12000000,received:12000000,dueDate:"2026-12-15",status:"Selesai",evidence:"Bukti transfer dan konfirmasi penerimaan Talent tercatat pada simulasi",updated:"16 Des 2026, 12:15",timeline:[
     {id:"5a",at:"15 Des 2026 · 09:00",actor:"Organizer",title:"Bukti transfer diunggah",detail:"Bukti pembayaran penuh dikaitkan dengan milestone."},
     {id:"5b",at:"16 Des 2026 · 12:15",actor:"Talent",title:"Penerimaan penuh dikonfirmasi",detail:"Talent mengonfirmasi penerimaan seluruh jumlah yang disepakati."}
