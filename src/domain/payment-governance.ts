@@ -122,7 +122,8 @@ export function approveReallocation(input: {
     throw new Error("Reallocation must identify two different milestones and a reason.");
   }
   rupiah(proposal.amount);
-  if (!approvedAt) throw new Error("Approval timestamp is required.");
+  if (!approvedAt.trim() || Number.isNaN(Date.parse(approvedAt))) throw new Error("A valid approval timestamp is required.");
+  if (approver === "organizer" ? !!proposal.organizerApprovedAt : !!proposal.talentApprovedAt) throw new Error("This party has already approved the reallocation.");
   return { ...proposal, ...(approver === "organizer" ? { organizerApprovedAt: approvedAt } : { talentApprovedAt: approvedAt }) };
 }
 export function isReallocationApproved(proposal: PaymentReallocationProposal): boolean {
@@ -148,7 +149,7 @@ export function acknowledgePaymentDispute(input: {
 }): PaymentDispute {
   const { dispute, party, userId, expectedOrganizerId, expectedTalentId, acknowledgedAt } = input;
   const expected = party === "organizer" ? expectedOrganizerId : expectedTalentId;
-  if (dispute.status !== "open" || !userId || userId !== expected || !acknowledgedAt) {
+  if (dispute.status !== "open" || !userId || userId !== expected || !acknowledgedAt.trim() || Number.isNaN(Date.parse(acknowledgedAt))) {
     throw new Error("Only the actual booking party may acknowledge an open payment dispute.");
   }
   return {
