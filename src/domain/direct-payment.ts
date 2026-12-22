@@ -292,12 +292,35 @@ export function calculateMilestoneSnapshot(input: {
 }): PaymentLedgerSnapshot {
   const { milestone, transfers, reversals, asOfDate, hasOpenDispute = false } = input;
   validateMilestone(milestone);
+  if (!isValidIsoDate(asOfDate)) throw new Error("Snapshot date must be a valid ISO calendar date.");
   const relevantTransfers = transfers.filter(item => item.bookingId === milestone.bookingId && item.milestoneId === milestone.id);
-  const grossConfirmed = relevantTransfers.reduce(
-    (sum, transfer) => sum + transfer.receipts.reduce((receiptSum, receipt) => receiptSum + receipt.amount, 0), 0,
-  );
   const relevantTransferIds = new Set(relevantTransfers.map(item => item.id));
-  if (relevantTransferIds.size !== relevantTransfers.length) throw new Error("Transfer IDs must be unique within a booking milestone.");
+  if (relevantTransferIds.size !== relevantTransfers.length || [...relevantTransferIds].some(id => !id)) {
+    throw new Error("Transfer IDs must be present and unique within a booking milestone.");
+  }
+  let grossConfirmed = 0;
+  const receiptIds = new Set<string>();
+  for (const transfer of relevantTransfers) {
+    if (transfer.currency !== "IDR" || !transfer.submittedByOrganizerId || transfer.submittedByOrganizerId !== milestone.organizerId) {
+      throw new Error("Every transfer must use IDR and be submitted by the assigned Organizer.");
+    }
+    rupiah(transfer.amount);
+    if (transfer.receipts.length && transfer.status === "rejected") throw new Error("A rejected transfer cannot contain Talent receipt confirmations.");
+    let transferReceiptTotal = 0;
+    for (const receipt of transfer.receipts) {
+      if (!receipt.id || receiptIds.has(receipt.id) || receipt.confirmedByTalentId !== milestone.talentId || !isValidTimestamp(receipt.confirmedAt)) {
+        throw new Error("Receipt IDs, assigned Talent identity and confirmation timestamps must be valid and unique.");
+      }
+      receiptIds.add(receipt.id);
+      rupiah(receipt.amount);
+      transferReceiptTotal += receipt.amount;
+      grossConfirmed += receipt.amount;
+      if (!Number.isSafeInteger(transferReceiptTotal) || !Number.isSafeInteger(grossConfirmed)) {
+        throw new Error("Confirmed receipt total exceeds the safe integer range.");
+      }
+    }
+    if (transferReceiptTotal > transfer.amount) throw new Error("Talent-confirmed receipts cannot exceed the submitted transfer amount.");
+  }
   const relevantReversals = reversals.filter(item => relevantTransferIds.has(item.transferId));
   const reversalIds = relevantReversals.map(item => item.id);
   if (reversalIds.some(id => !id) || new Set(reversalIds).size !== reversalIds.length) {
@@ -305,13 +328,15 @@ export function calculateMilestoneSnapshot(input: {
   }
   for (const reversal of relevantReversals) {
     rupiah(reversal.amount);
+    if (!reversal.reason.trim() || !reversal.recordedBy.trim() || !isValidTimestamp(reversal.recordedAt)) {
+      throw new Error("Every reversal must include a reason, actor and valid timestamp.");
+    }
     const transfer = relevantTransfers.find(item => item.id === reversal.transferId);
     const receipt = transfer?.receipts.find(item => item.id === reversal.receiptId);
     if (!receipt) throw new Error("Every reversal must reference a receipt in this milestone.");
-    const cumulative = relevantReversals.filter(item => item.receiptId === reversal.receiptId).reduce((sum, item) => sum + item.amount, 0);
+    const cumulative = relevantReversals.filter(item => item.transferId === reversal.transferId && item.receiptId === reversal.receiptId).reduce((sum, item) => sum + item.amount, 0);
     if (!Number.isSafeInteger(cumulative) || cumulative > receipt.amount) throw new Error("Cumulative reversals cannot exceed the Talent-confirmed receipt.");
   }
-  if (!Number.isSafeInteger(grossConfirmed)) throw new Error("Confirmed receipt total exceeds the safe integer range.");
   const reversed = relevantReversals.reduce((sum, reversal) => sum + reversal.amount, 0);
   if (!Number.isSafeInteger(reversed)) throw new Error("Reversal total exceeds the safe integer range.");
   const net = Math.max(0, grossConfirmed - reversed);
