@@ -112,7 +112,7 @@ test("inspiration feed tabs show different curated talent content", async ({ pag
 test("Booking baru opens the event creation flow instead of a warning toast", async ({ page }) => {
   await openApp(page);
   await page.locator(".side-nav button").filter({ hasText: "Booking" }).click();
-  await page.getByRole("button", { name: /Buat event \/ booking/ }).click();
+  await page.getByRole("button", { name: /Booking baru/i }).click();
   await expect(page.locator(".action-modal")).toBeVisible();
   await expect(page.locator(".action-modal")).toContainText(/Buat event|Event baru/i);
   await expect(page.locator(".toast")).toHaveCount(0);
