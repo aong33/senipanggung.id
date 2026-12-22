@@ -154,7 +154,7 @@ export function createTransfer(input: {
   const nextCommitted = previouslyCommitted + transfer.amount;
   if (!Number.isSafeInteger(nextCommitted)) throw new Error("Committed transfer total exceeds the safe integer range.");
   if (nextCommitted > milestone.amount) throw new Error("Total submitted transfers cannot exceed the agreed milestone amount.");
-  if (sameMilestone.length > 0) {
+  if (previouslyCommitted > 0) {
     const validConsent = splitConsent &&
       splitConsent.talentId === milestone.talentId && splitConsent.approvedAt.trim() !== "" &&
       splitConsent.bookingId === milestone.bookingId &&
