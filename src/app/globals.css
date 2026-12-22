@@ -1030,3 +1030,34 @@ a{color:#285b82}
 }
 .profile-preview-backdrop{background:rgba(30,41,53,.42)!important}
 .social-media-count{background:rgba(30,41,53,.82)!important;color:#fff!important}
+
+
+/* Booking Detail — direct payment tracking (local preview only). */
+.booking-payment-panel{display:grid;gap:16px;padding:18px;border:1px solid #d5dde5;border-radius:16px;background:#fff;color:#263746}
+.booking-payment-panel .panel-heading{margin:0}
+.payment-policy-note,.payment-release-gate{padding:13px 15px;border:1px solid #d5dde5;border-radius:10px;background:#edf2f6;color:#33485a}
+.payment-policy-note p,.payment-release-gate small{display:block;margin:5px 0 0;color:#526273;font-size:12px;line-height:1.55}
+.payment-milestone-form,.payment-transfer-form{display:grid;gap:10px;padding:15px;border:1px solid #d5dde5;border-radius:12px;background:#f8fafb}
+.payment-milestone-form h4,.payment-transfer-form h5{margin:0;color:#263746}
+.payment-milestone-form label,.payment-transfer-form label,.payment-action-form label{display:grid;gap:6px;color:#405365;font-size:12px;font-weight:600}
+.payment-milestone-form input,.payment-transfer-form input,.payment-action-form input{width:100%;min-width:0;padding:10px 11px;border:1px solid #c8d3dd;border-radius:8px;background:#fff;color:#263746;font:inherit}
+.payment-checkbox{display:flex!important;align-items:center;gap:9px!important}
+.payment-checkbox input{width:auto!important}
+.payment-milestone-card{display:grid;gap:13px;padding:15px;border:1px solid #d5dde5;border-radius:12px;background:#fff}
+.payment-milestone-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.payment-milestone-heading h4{margin:4px 0;color:#263746}
+.payment-milestone-heading small,.payment-transfer-row small{display:block;color:#657586;font-size:11px}
+.payment-status{padding:5px 9px;border:1px solid #c8d7e3;border-radius:999px;background:#edf2f6;color:#285b82;font-size:10px;text-transform:capitalize;white-space:nowrap}
+.payment-status.status-received{background:#e7f1ed;color:#286b55;border-color:#c4ddd2}
+.payment-status.status-overdue,.payment-status.status-disputed{background:#f8eded;color:#9b3d45;border-color:#e7c9cc}
+.payment-amount-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.payment-amount-grid>div{display:grid;gap:4px;padding:10px;border-radius:9px;background:#f4f6f8}
+.payment-amount-grid small{color:#657586;font-size:10px}
+.payment-amount-grid b{color:#263746;font-size:14px;overflow-wrap:anywhere}
+.payment-transfer-row{display:grid;gap:10px;padding:12px 0;border-top:1px solid #e2e8ee}
+.payment-transfer-row>div:first-child{display:grid;gap:4px}
+.payment-action-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:end}
+.payment-action-form button{align-self:end}
+.payment-reversal-row{padding:8px 10px;border-radius:8px;background:#f8eded;color:#9b3d45}
+.payment-feedback{margin:0;padding:10px 12px;border-radius:8px;background:#e7f1ed;color:#286b55;font-size:12px}
+@media(max-width:640px){.booking-payment-panel{padding:12px}.payment-amount-grid{grid-template-columns:1fr}.payment-action-form{grid-template-columns:1fr}.payment-milestone-heading{flex-direction:column}}
