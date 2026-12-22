@@ -1089,3 +1089,14 @@ a{color:#285b82}
 .admin-payment-detail .helper{color:#667786;line-height:1.5}
 @media(max-width:850px){.admin-payment-layout{grid-template-columns:1fr}.admin-payment-detail{min-width:0}.admin-payment-facts{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.admin-payment-facts{grid-template-columns:1fr}.admin-payment-filters{flex-direction:column}.admin-payment-filters input,.admin-payment-filters select{width:100%}}
+
+
+.admin-payment-timeline{list-style:none;margin:0;padding:0 0 0 8px;display:flex;flex-direction:column;gap:0}
+.admin-payment-timeline li{position:relative;border-left:2px solid #d7e1e8;padding:0 0 16px 18px;margin-left:5px}
+.admin-payment-timeline li:last-child{border-left-color:transparent;padding-bottom:2px}
+.admin-payment-timeline li:before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:#477fa5;border:2px solid #f8fafb}
+.admin-payment-timeline li>div{display:flex;flex-direction:column;gap:4px}
+.admin-payment-timeline b{color:#263746;font-size:13px}
+.admin-payment-timeline small,.admin-facilitation-note small{color:#71808d;font-size:11px}
+.admin-payment-timeline p,.admin-facilitation-note p{margin:0;color:#607181;line-height:1.5}
+.admin-facilitation-note{display:flex;flex-direction:column;gap:5px}
