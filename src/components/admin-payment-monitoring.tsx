@@ -18,7 +18,7 @@ export default function AdminPaymentMonitoring(){
  const [filter,setFilter]=useState<"Semua"|"Perlu tindak lanjut"|"Sengketa"|"Reversal"|"Selesai">("Semua");
  const [query,setQuery]=useState("");
  const [selected,setSelected]=useState(demoCases[0].id);
- const [notes,setNotes]=useState<Record<string,string>>({});
+ const [notes,setNotes]=useState<Record<string,string[]>>({});
  const [draft,setDraft]=useState("");
  const [notice,setNotice]=useState("");
  const visible=useMemo(()=>demoCases.filter(item=>(filter==="Semua"||(filter==="Perlu tindak lanjut"&&(item.status==="Terlambat"||item.status==="Menunggu konfirmasi Talent"))||(filter==="Sengketa"&&item.status==="Sengketa terbuka")||(filter==="Reversal"&&item.status==="Reversal dicatat")||(filter==="Selesai"&&item.status==="Selesai"))&&(item.id+" "+item.booking+" "+item.parties+" "+item.milestone).toLowerCase().includes(query.toLowerCase())),[filter,query]);
