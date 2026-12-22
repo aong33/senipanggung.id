@@ -87,9 +87,9 @@ Approved Release 1 principles to implement:
 2. Complete a reproducible dependency install and production build in a non-production environment; currently blocked because this execution environment cannot reach GitHub.
 3. Run the new TypeScript domain test command and add CI after confirming a non-billable runner is available.
 4. Reconcile the current UI's legacy SPK/BAP/deposit paths; they remain visible in the demo and are not approved Release 1 workflows.
-5. Complete payment schedule amendments, mutual reallocation, dispute acknowledgement, and audit-event projections.
-6. Reconcile the detailed screen/API/security/test specifications with implementation.
-7. Prepare backend schema and RLS as reviewable artifacts only; do not provision or migrate.
+5. Continue connecting payment schedule amendments, mutual reallocation, dispute acknowledgement, and audit-event projections to authenticated server APIs and durable storage.
+6. Reconcile the detailed screen/API/security/test specifications with implementation; an API and append-only audit-event contract baseline is now documented in `docs/RELEASE1_AUDIT_EVENT_API_CONTRACT.md`.
+7. Prepare backend schema and RLS as reviewable artifacts only; do not provision or migrate. The remaining legacy dark UI surfaces have received a second light-theme cleanup pass and Manrope is now loaded as the global font; browser-by-browser visual verification remains pending.
 
 ## 7. Critical acceptance gates
 
