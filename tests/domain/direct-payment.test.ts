@@ -79,3 +79,29 @@ test("rejection requires reason and cannot erase confirmed receipt", () => {
   const confirmed = confirmTalentReceipt({ transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
   assert.throws(() => rejectTransferEvidence({ transfer: confirmed, talentId: "TAL-1", reason: "wrong" }));
 });
+
+
+test("allows a replacement transfer after Talent rejects prior evidence", () => {
+  const rejected = rejectTransferEvidence({ transfer: transfer(), talentId: "TAL-1", reason: "Bukti tidak terbaca" });
+  const replacement = { ...transfer("T-2"), amount: rupiah(10_000_000) };
+  assert.doesNotThrow(() => createTransfer({ transfer: replacement, milestone, existingTransfers: [rejected] }));
+});
+
+test("allows replacement payment after a fully reversed receipt without treating reversed value as committed", () => {
+  const confirmed = confirmTalentReceipt({ transfer: transfer(), milestone, talentId: "TAL-1", amount: 10_000_000, confirmedAt: "2026-12-21T10:00:00Z" });
+  const reversal = recordPaymentReversal({
+    transfer: confirmed, receiptId: confirmed.receipts[0].id, amount: 10_000_000,
+    reason: "Bank reversal", recordedAt: "2026-12-21T11:00:00Z", recordedBy: "TAL-1",
+  });
+  const replacement = { ...transfer("T-2"), amount: rupiah(10_000_000) };
+  assert.doesNotThrow(() => createTransfer({
+    transfer: replacement, milestone, existingTransfers: [confirmed], existingReversals: [reversal],
+  }));
+});
+
+test("rejects unsafe aggregate transfer totals", () => {
+  const hugeMilestone = { ...milestone, amount: rupiah(Number.MAX_SAFE_INTEGER) };
+  const existing = { ...transfer(), amount: rupiah(Number.MAX_SAFE_INTEGER - 1) };
+  const next = { ...transfer("T-2"), amount: rupiah(10) };
+  assert.throws(() => createTransfer({ transfer: next, milestone: hugeMilestone, existingTransfers: [existing] }));
+});
