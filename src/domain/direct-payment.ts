@@ -142,9 +142,15 @@ export function createTransfer(input: {
     const reversedForTransfer = existingReversals.filter(reversal => reversal.transferId === item.id).reduce((reversalSum, reversal) => {
       const receipt = item.receipts.find(candidate => candidate.id === reversal.receiptId);
       if (!receipt) throw new Error("Existing reversal must reference a receipt in its transfer.");
-      const receiptReversed = existingReversals.filter(candidate => candidate.receiptId === receipt.id).reduce((value, candidate) => value + candidate.amount, 0);
-      if (!Number.isSafeInteger(receiptReversed) || receiptReversed > receipt.amount) throw new Error("Existing reversals exceed the referenced receipt.");
-      return reversalSum + reversal.amount;
+      const receiptReversals = existingReversals.filter(candidate => candidate.transferId === item.id && candidate.receiptId === receipt.id);
+      const receiptReversed = receiptReversals.reduce((value, candidate) => value + candidate.amount, 0);
+      if (receiptReversals.some(candidate => !Number.isSafeInteger(candidate.amount) || candidate.amount <= 0) ||
+          !Number.isSafeInteger(receiptReversed) || receiptReversed > receipt.amount) {
+        throw new Error("Existing reversals exceed or invalidate the referenced receipt.");
+      }
+      const nextReversalSum = reversalSum + reversal.amount;
+      if (!Number.isSafeInteger(nextReversalSum)) throw new Error("Reversal total exceeds the safe integer range.");
+      return nextReversalSum;
     }, 0);
     const committed = item.amount - reversedForTransfer;
     const next = sum + committed;
@@ -163,7 +169,7 @@ export function createTransfer(input: {
       splitConsent.id === transfer.splitPaymentConsentId;
     if (!validConsent) throw new Error("Additional transfers for one milestone require recorded Talent consent to split payment.");
   }
-  if (sameMilestone.some(item => item.id === transfer.id)) throw new Error("Transfer ID already exists.");
+  if (existingTransfers.some(item => item.bookingId === transfer.bookingId && item.id === transfer.id)) throw new Error("Transfer ID already exists.");
   return { ...transfer, status: "evidence_submitted", receipts: [...transfer.receipts], evidence: [...transfer.evidence] };
 }
 
@@ -184,7 +190,17 @@ export function confirmTalentReceipt(input: {
     throw new Error("Rejected or reversed transfers cannot receive new confirmations.");
   }
   const receiptAmount = rupiah(amount);
-  const alreadyConfirmed = transfer.receipts.reduce((sum, receipt) => sum + receipt.amount, 0);
+  if (!confirmedAt.trim() || Number.isNaN(Date.parse(confirmedAt))) throw new Error("A valid receipt confirmation timestamp is required.");
+  const receiptIds = new Set<string>();
+  const alreadyConfirmed = transfer.receipts.reduce((sum, receipt) => {
+    if (!receipt.id || receiptIds.has(receipt.id)) throw new Error("Receipt IDs must be present and unique.");
+    receiptIds.add(receipt.id);
+    rupiah(receipt.amount);
+    const next = sum + receipt.amount;
+    if (!Number.isSafeInteger(next)) throw new Error("Confirmed receipt total exceeds the safe integer range.");
+    return next;
+  }, 0);
+  if (alreadyConfirmed >= transfer.amount) throw new Error("This transfer has already been fully confirmed.");
   if (alreadyConfirmed + receiptAmount > transfer.amount) {
     throw new Error("Talent-confirmed receipt cannot exceed this transfer amount.");
   }
@@ -220,16 +236,29 @@ export function recordPaymentReversal(input: {
   recordedBy: string;
   existingReversals?: readonly PaymentReversal[];
 }): PaymentReversal {
+  if (!input.transfer.id || !input.receiptId) throw new Error("Transfer and receipt identity are required.");
   const receipt = input.transfer.receipts.find(item => item.id === input.receiptId);
   if (!receipt) throw new Error("Reversal must reference an existing Talent receipt confirmation.");
   const amount = rupiah(input.amount);
-  const alreadyReversed = (input.existingReversals ?? []).filter(item => item.receiptId === receipt.id).reduce((sum, item) => sum + item.amount, 0);
-  if (alreadyReversed + amount > receipt.amount) throw new Error("Cumulative reversals cannot exceed the referenced receipt confirmation.");
-  if (!input.reason.trim() || !input.recordedBy.trim() || !input.recordedAt) {
-    throw new Error("Reversal reason, actor and timestamp are required.");
+  if (!input.reason.trim() || !input.recordedBy.trim() || !input.recordedAt.trim() || Number.isNaN(Date.parse(input.recordedAt))) {
+    throw new Error("Reversal reason, actor and valid timestamp are required.");
   }
+  const receiptReversals = (input.existingReversals ?? []).filter(item =>
+    item.transferId === input.transfer.id && item.receiptId === receipt.id
+  );
+  if (receiptReversals.some(item => !item.id || !Number.isSafeInteger(item.amount) || item.amount <= 0)) {
+    throw new Error("Existing reversal records must have unique valid identities and positive safe-integer amounts.");
+  }
+  if (new Set((input.existingReversals ?? []).map(item => item.id)).size !== (input.existingReversals ?? []).length) {
+    throw new Error("Reversal IDs must be unique.");
+  }
+  const alreadyReversed = receiptReversals.reduce((sum, item) => sum + item.amount, 0);
+  if (!Number.isSafeInteger(alreadyReversed) || alreadyReversed + amount > receipt.amount) {
+    throw new Error("Cumulative reversals cannot exceed the referenced receipt confirmation.");
+  }
+  const reversalNumber = receiptReversals.length + 1;
   return {
-    id: `REV-${input.transfer.id}-${input.receiptId}-${(input.existingReversals ?? []).filter(item => item.receiptId === input.receiptId).length + 1}`,
+    id: `REV-${input.transfer.id}-${input.receiptId}-${reversalNumber}`,
     transferId: input.transfer.id,
     receiptId: input.receiptId,
     amount,
