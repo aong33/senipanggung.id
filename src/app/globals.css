@@ -1229,3 +1229,80 @@ p,small,label,.muted,.description{color:#526273}
 .profile-progress-card p,.profile-strength-card p {
   color:#526273!important;
 }
+
+
+/* Exact component selectors confirmed against current JSX/CSS — eliminate legacy dark styling. */
+.discovery-callout{
+  background:#edf2f6!important;
+  background-image:none!important;
+  border:1px solid #d5dde5!important;
+  color:#263746!important;
+}
+.discovery-callout b,.discovery-callout p,.discovery-callout .eyebrow{
+  color:#263746!important;
+}
+.discovery-callout button{
+  background:#fff!important;
+  color:#285b82!important;
+  border:1px solid #b8cad9!important;
+}
+.discovery-callout button.selected{
+  background:#e5edf4!important;
+  color:#285b82!important;
+}
+.emerging-tag{
+  background:#e7f1ed!important;
+  color:#286b55!important;
+  border:1px solid #c4ddd2!important;
+}
+.open-call-banner{
+  background:#edf2f6!important;
+  background-image:none!important;
+  border:1px solid #d5dde5!important;
+  color:#263746!important;
+}
+.open-call-banner>span{
+  background:#e5edf4!important;
+  color:#285b82!important;
+}
+.open-call-banner b,.open-call-banner p,.open-call-banner small{
+  color:#405365!important;
+}
+.table-head{
+  background:#eaf0f5!important;
+  color:#405365!important;
+  border-bottom:1px solid #d5dde5!important;
+}
+.table-head *{color:#405365!important}
+.profile-hero{
+  background:#edf2f6!important;
+  background-image:none!important;
+  color:#263746!important;
+}
+.profile-hero h2,.profile-hero p,.profile-hero .profile-stats b,
+.profile-hero .profile-stats small{color:#263746!important}
+.profile-hero .verified-label{color:#286b55!important}
+.profile-hero .big-avatar{
+  background:#dce8f0!important;
+  color:#285b82!important;
+  border:2px solid #b8cad9!important;
+}
+.profile-completion{
+  background:#f4f6f8!important;
+  border:1px solid #d5dde5!important;
+  color:#263746!important;
+}
+.profile-completion b,.profile-completion small{color:#405365!important}
+.profile-links button{
+  background:#fff!important;
+  color:#285b82!important;
+  border:1px solid #b8cad9!important;
+}
+.workflow>div:after,.workflow>div:before{
+  background:#9fb2c1!important;
+}
+.workflow>div>span,.workflow-dot,.booking-empty-icon{
+  background:#e5edf4!important;
+  color:#285b82!important;
+  border:1px solid #b8cad9!important;
+}
