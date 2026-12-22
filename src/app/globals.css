@@ -1400,3 +1400,27 @@ p,small,label,.muted,.description{color:#526273}
 .quote-summary span,.studio-preview-meta small,.hint-box{color:#526273!important}
 .progress{background:#dce4eb!important}
 .progress i{background:#356f9b!important}
+
+
+/* Final screenshot pass: navigation count, story creation and skill chips. */
+.nav-count{
+  background:#e5edf4!important;
+  color:#285b82!important;
+  border:1px solid #c8d7e3!important;
+}
+.add-story,.story.add-story,.social-story-add{
+  background:#fff!important;
+  color:#285b82!important;
+  border:1px solid #d5dde5!important;
+}
+.add-story>span,.social-story-add>span,.story>span{
+  background:#e5edf4!important;
+  color:#285b82!important;
+  border:1px solid #c8d7e3!important;
+}
+.talent-chip-list span,.public-profile-chips span,
+.artist-public-tags span{
+  background:#edf2f6!important;
+  color:#405365!important;
+  border:1px solid #d5dde5!important;
+}
