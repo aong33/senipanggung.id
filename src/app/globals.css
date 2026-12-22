@@ -991,3 +991,42 @@ a{color:#285b82}
   background:#fff!important;color:#263746!important;border-color:#d5dde5!important;
 }
 /* Keep photographs, video, and intentional media artwork untouched. */
+
+
+/* Final legacy-surface cleanup for screens that still used the former dark palette. */
+.talent-public-cover,.artist-public-cover,.artist-public-showreel,
+.artist-public-section,.artist-public-work,.public-profile-preview,
+.public-profile-preview-columns section,.profile-preview-modal,
+.profile-preview-status,.profile-preview-sections section,
+.profile-checklist>div,.portfolio-manager-card,.portfolio-manager-summary>div,
+.studio-preview-meta,.open-call-card,.open-call-facts,
+.booking-mobile-card,.custom-category-row input,
+.open-call-create input,.open-call-create select,.open-call-create textarea,
+.open-call-apply textarea,.open-application-actions select,
+.talent-editor-grid input,.talent-editor-grid textarea,
+.portfolio-manager-toolbar select,.portfolio-editor-grid input,
+.portfolio-editor-grid select,.portfolio-editor-grid textarea,
+.date-field,.social-caption textarea,.social-kind-switch button,
+.social-story-viewer,.social-reel-card{
+  background:#fff!important;
+  background-image:none!important;
+  color:#263746!important;
+  border-color:#d5dde5!important;
+}
+.talent-public-cover h1,.talent-public-cover h2,.talent-public-cover h3,
+.talent-public-cover p,.talent-public-cover span,
+.artist-public-cover h1,.artist-public-cover h2,.artist-public-cover h3,
+.artist-public-cover p,.artist-public-cover span,
+.public-profile-preview h1,.public-profile-preview h2,
+.public-profile-preview h3,.public-profile-preview p,
+.public-profile-preview span,.profile-preview-modal h1,
+.profile-preview-modal h2,.profile-preview-modal h3,
+.profile-preview-modal p,.profile-preview-modal label,
+.portfolio-manager-card h2,.portfolio-manager-card h3,
+.portfolio-manager-card p,.portfolio-manager-card small,
+.open-call-card h2,.open-call-card h3,.open-call-card p,
+.open-call-facts b,.open-call-facts span{
+  color:#263746!important;
+}
+.profile-preview-backdrop{background:rgba(30,41,53,.42)!important}
+.social-media-count{background:rgba(30,41,53,.82)!important;color:#fff!important}
