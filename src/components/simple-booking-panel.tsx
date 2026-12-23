@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Role = "event_coordinator" | "talent" | "admin";
 type Props = { bookingId:string; role:Role; talentName:string; eventName:string; quoteTotal:number; notify:(message:string)=>void };
@@ -29,6 +29,32 @@ export default function SimpleBookingPanel({bookingId,role,talentName,eventName,
  const [eventProof,setEventProof]=useState<File|null>(null);
  const [finalEvidence,setFinalEvidence]=useState<File|null>(null);
  const [eventDoneAt,setEventDoneAt]=useState("");
+ const [hydrated,setHydrated]=useState(false);
+ const storageKey="senipanggung:booking-workflow:"+bookingId;
+ useEffect(()=>{
+  try{
+   const raw=window.localStorage.getItem(storageKey);
+   if(raw){
+    const saved=JSON.parse(raw);
+    if(saved&&typeof saved==="object"){
+     if(saved.stage)setStage(saved.stage);
+     if(typeof saved.available==="boolean")setAvailable(saved.available);
+     for(const [key,setter] of [["originalTotal",setOriginalTotal],["originalInitial",setOriginalInitial],["total",setTotal],["initial",setInitial],["instructions",setInstructions],["validUntil",setValidUntil],["counter",setCounter],["counterNote",setCounterNote],["eventDoneAt",setEventDoneAt]] as const){if(typeof saved[key]==="string")setter(saved[key]);}
+     for(const [key,setter] of [["counterUsed",setCounterUsed],["organizerSigned",setOrganizerSigned],["talentSigned",setTalentSigned]] as const){if(typeof saved[key]==="boolean")setter(saved[key]);}
+     if(saved.initialEvidence)setInitialEvidence({name:saved.initialEvidence.name,size:saved.initialEvidence.size} as File);
+     if(saved.eventProof)setEventProof({name:saved.eventProof.name,size:saved.eventProof.size} as File);
+     if(saved.finalEvidence)setFinalEvidence({name:saved.finalEvidence.name,size:saved.finalEvidence.size} as File);
+    }
+   }
+  }catch{notify("Data booking lokal tidak dapat dibaca; status dimulai dari data awal.");}
+  setHydrated(true);
+ },[storageKey]);
+ useEffect(()=>{
+  if(!hydrated)return;
+  const fileMeta=(file:File|null)=>file?{name:file.name,size:file.size}:null;
+  try{window.localStorage.setItem(storageKey,JSON.stringify({stage,available,originalTotal,originalInitial,total,initial,instructions,validUntil,counter,counterNote,counterUsed,organizerSigned,talentSigned,initialEvidence:fileMeta(initialEvidence),eventProof:fileMeta(eventProof),finalEvidence:fileMeta(finalEvidence),eventDoneAt}));}
+  catch{notify("Penyimpanan lokal penuh atau tidak tersedia. File asli belum tersimpan.");}
+ },[hydrated,storageKey,stage,available,originalTotal,originalInitial,total,initial,instructions,validUntil,counter,counterNote,counterUsed,organizerSigned,talentSigned,initialEvidence,eventProof,finalEvidence,eventDoneAt]);
  const totalAmount=rupiah(total),initialAmount=rupiah(initial),finalAmount=totalAmount-initialAmount;
  const statusLabel:Record<Stage,string>={
  quotation_requested:"Menunggu quotation Talent",quotation_sent:"Quotation menunggu Organizer",counter_offer_sent:"Penawaran balik menunggu Talent",final_quote_sent:"Harga final menunggu Organizer",agreement_signing:"Menunggu tanda tangan kontrak",awaiting_initial_payment:"Menunggu transfer awal",initial_payment_review:"Menunggu konfirmasi Talent",confirmed:"Booking confirmed",event_proof_review:"Menunggu verifikasi bukti acara",awaiting_final_payment:"Menunggu pelunasan Organizer",final_payment_review:"Menunggu konfirmasi pelunasan",fully_completed:"Booking selesai",declined:"Talent tidak tersedia"
@@ -38,7 +64,7 @@ export default function SimpleBookingPanel({bookingId,role,talentName,eventName,
  const stepIndex:Record<Stage,number>={quotation_requested:0,quotation_sent:1,counter_offer_sent:1,final_quote_sent:1,agreement_signing:2,awaiting_initial_payment:3,initial_payment_review:3,confirmed:4,event_proof_review:4,awaiting_final_payment:5,final_payment_review:5,fully_completed:6,declined:0};
  const canSendQuote=available&&totalAmount>0&&initialAmount>=0&&initialAmount<=totalAmount&&instructions.trim().length>0&&!!validUntil;
  const signatureComplete=organizerSigned&&talentSigned;
- return <section className="simple-booking-panel">
+ return <section className="simple-booking-panel" aria-busy={!hydrated}>
   <div className="simple-booking-head"><div><span className="eyebrow">BOOKING · PROSES SEDERHANA</span><h3>Booking & pembayaran</h3><p>{eventName} · {talentName}</p></div><span className="status-pill">{statusLabel[stage]}</span></div>
   <div className="simple-booking-steps">{steps.map((label,i)=><div key={label} className={i<stepIndex[stage]?"done":i===stepIndex[stage]?"current":""}><i>{i<stepIndex[stage]?"✓":i+1}</i><small>{label}</small></div>)}</div>
 
@@ -66,6 +92,6 @@ export default function SimpleBookingPanel({bookingId,role,talentName,eventName,
 
   {stage==="fully_completed"&&<div className="simple-booking-success"><b>✓ Booking selesai</b><p>Kontrak ditandatangani, acara terlaksana, bukti acara tercatat dan seluruh pembayaran telah dikonfirmasi Talent.</p></div>}
   {stage==="declined"&&<div className="simple-booking-form"><h4>Talent tidak tersedia</h4><p>Organizer dapat memilih Talent lain.</p></div>}
-  <small className="helper">Preview frontend lokal. Tanda tangan, file bukti, perubahan status dan persetujuan masih simulasi browser; belum tersimpan di server atau dibagikan lintas akun. Integrasi e-signature, penyimpanan file, audit trail dan notifikasi otomatis memerlukan backend. Pembayaran dilakukan langsung Organizer kepada Talent; SeniPanggung.id tidak menahan dana.</small>
+  <small className="helper">Status booking dan metadata nama file disimpan lokal pada browser/perangkat ini agar tidak hilang saat berpindah halaman. Isi file asli belum tersimpan atau dibagikan lintas akun; data belum tersinkron antar perangkat. Tanda tangan masih konfirmasi simulasi, bukan e-signature legal. Penyimpanan bersama, audit trail, e-signature dan notifikasi otomatis memerlukan backend. Pembayaran dilakukan langsung Organizer kepada Talent; SeniPanggung.id tidak menahan dana.</small>
  </section>;
 }
