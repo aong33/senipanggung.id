@@ -39,3 +39,17 @@ The database names above are proposed logical record groups, not an approved phy
 ## Exit criteria
 
 A requirement is not complete merely because a screen or pure function exists. Production traceability requires a verified chain from requirement to screen, authenticated server API, constrained database records, automated tests, and operational controls. No item in this matrix should be marked production-complete until that entire chain has evidence.
+
+
+## Simplified booking flow decision — 23 December 2026
+
+| Requirement | Screen / journey | Domain implementation | Test coverage | Status |
+|---|---|---|---|---|
+| Organizer requests quotation; Talent responds with availability, total fee, payment instructions, initial amount and final balance | Quotation request and Talent quotation response | `src/domain/simple-booking-flow.ts` validates IDR totals, split, availability and payment instructions | `tests/domain/simple-booking-flow.test.ts` | Domain foundation added; screen integration pending |
+| Initial payment is required by default; Talent may explicitly quote zero initial payment | Accept quotation / payment step | `acceptSimpleQuotation`, `confirmZeroInitialPaymentBooking` | Standard and zero-initial paths covered | Domain foundation added |
+| Organizer uploads evidence; only Talent confirms actual receipt | Payment evidence and Talent confirmation | `submitInitialPaymentEvidence`, `confirmSimplePaymentReceipt` | Evidence amount and Talent identity validation covered | Domain foundation added; persistent evidence/API pending |
+| Talent confirms booking after agreed initial payment (or explicitly offered zero initial payment) | Booking confirmation | `confirmSimplePaymentReceipt`, `confirmZeroInitialPaymentBooking` | Positive and zero initial cases covered | Domain foundation added |
+| Talent marks event completed; Organizer pays balance; Talent confirms receipt | Event completion and final payment | `markSimpleEventCompleted`, `submitFinalPaymentEvidence`, `confirmSimplePaymentReceipt` | Final balance and receipt path covered | Domain foundation added; reminders/API pending |
+| Booking is fully complete only after event completion and Talent-confirmed final payment | Booking summary | Separate event and payment stages in `SimpleBookingSnapshot` | Completion state tests | Domain foundation added |
+
+The approved decision is recorded in `docs/RELEASE1_SIMPLIFIED_BOOKING_DECISION.md`. This new module is additive and not yet wired into the existing Booking Detail screen or persistent backend. Do not treat the old agreement-signature/dual-completion flow as removed from the UI until screen integration and regression tests are complete.
