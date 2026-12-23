@@ -1509,3 +1509,42 @@ input:focus,select:focus,textarea:focus{border-color:#B2761B!important;box-shado
 .studio-demo-label{color:#8A5B18}
 .profile-qr-panel code{color:#68430F;background:#F4EBDD}
 button:disabled{opacity:.55}
+
+
+/* FINAL BRAND TOKEN RESET — Panggung Brand Kit. Keep after all legacy styles. */
+:root{
+ color-scheme:light;
+ --bg:#FAF6EE;--panel:#FFFCF6;--panel2:#F4EBDD;--line:#E4D8C5;
+ --gold:#B2761B;--gold2:#D8B46A;--text:#4B2E0F;--muted:#786B5D;--dim:#9B8B79;
+ --green:#B2761B;--red:#7A1E1E;--blue:#B2761B;--mint:#D8B46A;
+ --surface:#FFFCF6;--surface-soft:#F4EBDD;
+ --brand-primary:#4B2E0F;--brand-secondary:#B2761B;--brand-accent:#D8B46A;
+ --brand-background:#FAF6EE;--brand-highlight:#7A1E1E;
+ --font-title:'Cinzel',Georgia,serif;
+}
+html,body{background:#FAF6EE!important;color:#4B2E0F!important;font-family:'Lato',Arial,sans-serif!important}
+body,button,input,select,textarea{font-family:'Lato',Arial,sans-serif!important}
+h1,h2,h3,h4,h5,h6,.brand,.brand-wordmark,.page-title,.section-title,.modal-title{font-family:'Cinzel',Georgia,serif!important;color:#4B2E0F}
+.app-shell,.workspace,.page-content,.main-content,.public-profile-route,.profile-page,.studio-page{background:#FAF6EE!important;color:#4B2E0F}
+.topbar,.sidebar,.mobile-nav,.nav-panel{background:#F4EBDD!important;border-color:#E4D8C5!important;color:#4B2E0F}
+.panel,.card,.feed-card,.rail-card,.stat-card,.profile-panel,.workflow-panel,.simple-booking-panel,
+.artist-public-section,.artist-public-work,.public-feedback-policy,.studio-info-panel,
+.search-panel,.advanced-filters,.discovery-callout,.action-modal,.social-story-viewer,
+.profile-preview-modal,.profile-preview-top,.profile-preview-footer,.profile-preview-sections>section{
+ background:#FFFCF6!important;border-color:#E4D8C5!important;color:#4B2E0F!important
+}
+input,select,textarea,.form-control{background:#FFFCF6!important;color:#4B2E0F!important;border-color:#D8C8B1!important}
+input::placeholder,textarea::placeholder{color:#9B8B79!important}
+button.gold-btn,button.primary-btn,.primary-button,.submit-btn,.cta-button,.btn-primary{
+ background:#B2761B!important;color:#FFFCF6!important;border-color:#B2761B!important
+}
+button.outline-btn,.secondary-btn,.btn-secondary{background:#FFFCF6!important;color:#4B2E0F!important;border-color:#D8C8B1!important}
+button:hover:not(:disabled){border-color:#D8B46A}
+a,.gold,.eyebrow,.overline,.section-kicker,.nav-count{color:#B2761B}
+.status-success,.check,.preview-ready{background:#F4EBDD!important;color:#4B2E0F!important;border-color:#D8B46A!important}
+.status-error,.preview-incomplete,.status-danger{background:#F3E7E3!important;color:#7A1E1E!important;border-color:#7A1E1E55!important}
+.tabs,.tab-list,.filter-tabs{background:#F4EBDD!important;border-color:#E4D8C5!important}
+.tabs button.selected,.tab-list button[aria-selected="true"],.filter-tabs button.active{background:#4B2E0F!important;color:#FAF6EE!important}
+hr,.divider,.section-divider{border-color:#E4D8C5!important}
+::selection{background:#D8B46A66!important;color:#4B2E0F!important}
+:focus-visible{outline:2px solid #B2761B!important;outline-offset:2px}
