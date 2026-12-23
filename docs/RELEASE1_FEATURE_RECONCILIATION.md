@@ -25,7 +25,7 @@ The old booking branch diverged from main (117 commits ahead, 1 behind at compar
 | Reel/permanent works | Product decisions and PR #3 | Restore selectively | Permanent works remain in portfolio/feed and can be selected for public profile |
 | Stories | PR #3 Talent Studio follow-up | Restore selectively | Follower-only, 24-hour expiry, private Talent archive; not conflated with permanent portfolio |
 | Social feed and Following | PR #3 UX follow-up | Restore selectively | Distinct feed tabs and follow/unfollow state; Story visibility follows current follows |
-| Public Talent profile | PR #3 Talent Studio follow-up | Restore selectively | Public-only view, selected works, share link and QR preview; no Studio/admin navigation |
+| Public Talent profile | PR #3 Talent Studio follow-up | Implemented in preview branch | Shared read-only profile displays all uploaded portfolio photos/videos by default; no Studio/admin navigation; media persistence remains blocked on backend/storage |
 | Talent categories | PR #3 UX follow-up | Restore selectively | Additional/custom categories managed from Talent profile; feed discovery category list |
 | Advanced discovery filters | PR #3 UX follow-up | Restore selectively | Stage format, maximum budget, experience level, reset behavior |
 | Event creation and booking inquiry | PR #3 UX follow-up | Restore selectively | Organizer-only create event/booking; custom date picker and Indonesian Rupiah formatting |
@@ -34,7 +34,7 @@ The old booking branch diverged from main (117 commits ahead, 1 behind at compar
 | Final agreement and implementation tracking | PR #3 | Reconcile with current agreement domain | Two-party acceptance, explicit start note, separate completion confirmations; do not reuse legacy SPK/BAP/deposit state |
 | Cancellation and closure governance | PR #3 | Reconcile with current lifecycle | Cancellation request is not cancellation; preserve reasons, dispute/closure review and immutable activity history |
 | Booking timeline and coordination notes | PR #3 | Restore selectively | Unified chronological history with actor/time/type; admin remains read-only where required |
-| Production readiness checklist | PR #3 feature baseline | Verify and restore | Keep checklist distinct from agreement/payment status |
+| Production readiness checklist | PR #3 feature baseline | Removed per product decision | Not required in Release 1 Booking Detail; do not restore |
 | Mobile Booking Detail and modal scrolling | PR #3 | Restore selectively | Viewport-constrained modal, touch scrolling, safe-area support, no horizontal overflow |
 | Browser acceptance tests | PR #1 and PR #3 | Test harness restored on this branch | Run current acceptance suite after feature reconciliation; tests are not evidence of passing until executed |
 
@@ -74,3 +74,22 @@ The old booking branch diverged from main (117 commits ahead, 1 behind at compar
 5. Reconcile visual styling with the current light theme and Manrope typography.
 6. Run all browser and domain tests in CI; fix implementation defects rather than removing meaningful coverage.
 7. Update the requirements-to-screen-to-API-to-database-to-test traceability matrix before review.
+
+
+## Latest public-profile and media work (23 December 2026)
+
+- Updated the public Talent profile gallery to show every photo/video attached to saved portfolio works. Visibility no longer depends on the legacy Featured/selected-work list.
+- Shared profile is read-only: Talent Studio heading, management tabs, add-work controls and Story management are hidden on the public route.
+- Added `docs/RELEASE1_TALENT_MEDIA_STORAGE_DESIGN.md` describing private draft uploads, public published media, metadata, RLS/Storage policies, publish workflow and acceptance tests.
+- Latest app code commit `d8d5ecf` passed Vercel deployment and GitHub quality gates: dependency install/audit, TypeScript typecheck, domain regression tests, production build, and Playwright browser smoke tests.
+- Documentation-only media storage design commit: `23942ec`.
+- Persistent upload is not implemented: portfolio media still uses browser object URLs and local React state. A separate device/session cannot reliably view those files.
+- No Supabase project, buckets, policies, schema migrations, paid services, or production changes were created.
+
+## Remaining media implementation gates
+
+1. Obtain explicit authorization to resume physical database migrations and storage policy implementation.
+2. Confirm/enable a Supabase project and environment configuration; no project currently available in the connected account.
+3. Implement authenticated upload, private draft storage, publish workflow and public read-only media listing.
+4. Add server-side file validation, upload quotas, moderation/processing, and RLS/Storage tests.
+5. Verify shared profile from an unauthenticated browser and a second device.
