@@ -14,7 +14,7 @@ export default function SimpleBookingPanel({bookingId,role,talentName,eventName,
  const [stage,setStage]=useState<Stage>("quotation_requested");
  const [available,setAvailable]=useState(true);
  const [originalTotal,setOriginalTotal]=useState(formatRupiahInput(String(quoteTotal||"")));
- const [originalInitial,setOriginalInitial]=useState(formatRupiahInput(String(Math.round((quoteTotal||0)*0.3)));
+ const [originalInitial,setOriginalInitial]=useState(formatRupiahInput(String(Math.round((quoteTotal||0)*0.3))));
  const [total,setTotal]=useState(formatRupiahInput(String(quoteTotal||"")));
  const [initial,setInitial]=useState(formatRupiahInput(String(Math.round((quoteTotal||0)*0.3))));
  const [instructions,setInstructions]=useState("Transfer langsung ke rekening Talent. Detail rekening disampaikan melalui percakapan booking.");
