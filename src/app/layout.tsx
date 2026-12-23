@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SeniPanggung.id — Social Discovery & Talent Marketplace",
-  description: "Temukan, ikuti, dan booking talenta panggung. Kelola portofolio, event, dan perjalanan booking dalam satu platform.",
+  title: "Panggung — SeniPanggung.id",
+  description: "Panggung by SeniPanggung.id — ruang untuk menemukan, menampilkan, dan memesan talenta seni pertunjukan Indonesia.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
