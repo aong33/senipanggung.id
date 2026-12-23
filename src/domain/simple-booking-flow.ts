@@ -127,6 +127,22 @@ export function submitInitialPaymentEvidence(input: {
   return { ...booking, stage: "awaiting_talent_confirmation", paymentStage: "initial_evidence_submitted" };
 }
 
+export function submitFinalPaymentEvidence(input: {
+  booking: SimpleBookingSnapshot;
+  organizerId: string;
+  amount: number;
+}): SimpleBookingSnapshot {
+  const { booking, organizerId, amount } = input;
+  if (booking.stage !== "event_completed" || booking.paymentStage !== "final_payment_due") {
+    throw new Error("Final payment evidence is accepted only after the Talent marks the event completed.");
+  }
+  if (organizerId !== booking.quotation.organizerId) throw new Error("Only the Organizer may submit payment evidence.");
+  if (!Number.isSafeInteger(amount) || amount <= 0 || amount !== booking.quotation.finalPaymentAmount) {
+    throw new Error("Final payment evidence must match the agreed outstanding balance.");
+  }
+  return { ...booking, paymentStage: "final_evidence_submitted" };
+}
+
 export function confirmSimplePaymentReceipt(input: {
   booking: SimpleBookingSnapshot;
   talentId: string;
@@ -152,7 +168,7 @@ export function confirmSimplePaymentReceipt(input: {
     };
   }
   const due = booking.quotation.finalPaymentAmount;
-  if (booking.stage !== "event_completed" || cumulativeConfirmedAmount !== due) {
+  if (booking.stage !== "event_completed" || booking.paymentStage !== "final_evidence_submitted" || cumulativeConfirmedAmount !== due) {
     throw new Error("Final payment can be confirmed only after event completion and for the full agreed balance.");
   }
   return {
