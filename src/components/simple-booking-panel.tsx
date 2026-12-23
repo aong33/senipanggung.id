@@ -39,8 +39,18 @@ export default function SimpleBookingPanel({bookingId,role,talentName,eventName,
     if(saved&&typeof saved==="object"){
      if(saved.stage)setStage(saved.stage);
      if(typeof saved.available==="boolean")setAvailable(saved.available);
-     for(const [key,setter] of [["originalTotal",setOriginalTotal],["originalInitial",setOriginalInitial],["total",setTotal],["initial",setInitial],["instructions",setInstructions],["validUntil",setValidUntil],["counter",setCounter],["counterNote",setCounterNote],["eventDoneAt",setEventDoneAt]] as const){if(typeof saved[key]==="string")setter(saved[key]);}
-     for(const [key,setter] of [["counterUsed",setCounterUsed],["organizerSigned",setOrganizerSigned],["talentSigned",setTalentSigned]] as const){if(typeof saved[key]==="boolean")setter(saved[key]);}
+     if(typeof saved.originalTotal==="string")setOriginalTotal(saved.originalTotal);
+     if(typeof saved.originalInitial==="string")setOriginalInitial(saved.originalInitial);
+     if(typeof saved.total==="string")setTotal(saved.total);
+     if(typeof saved.initial==="string")setInitial(saved.initial);
+     if(typeof saved.instructions==="string")setInstructions(saved.instructions);
+     if(typeof saved.validUntil==="string")setValidUntil(saved.validUntil);
+     if(typeof saved.counter==="string")setCounter(saved.counter);
+     if(typeof saved.counterNote==="string")setCounterNote(saved.counterNote);
+     if(typeof saved.eventDoneAt==="string")setEventDoneAt(saved.eventDoneAt);
+     if(typeof saved.counterUsed==="boolean")setCounterUsed(saved.counterUsed);
+     if(typeof saved.organizerSigned==="boolean")setOrganizerSigned(saved.organizerSigned);
+     if(typeof saved.talentSigned==="boolean")setTalentSigned(saved.talentSigned);
      if(saved.initialEvidence)setInitialEvidence({name:saved.initialEvidence.name,size:saved.initialEvidence.size} as File);
      if(saved.eventProof)setEventProof({name:saved.eventProof.name,size:saved.eventProof.size} as File);
      if(saved.finalEvidence)setFinalEvidence({name:saved.finalEvidence.name,size:saved.finalEvidence.size} as File);
