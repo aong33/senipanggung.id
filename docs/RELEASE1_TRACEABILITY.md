@@ -53,3 +53,12 @@ A requirement is not complete merely because a screen or pure function exists. P
 | Booking is fully complete only after event completion and Talent-confirmed final payment | Booking summary | Separate event and payment stages in `SimpleBookingSnapshot` | Completion state tests | Domain foundation added |
 
 The approved decision is recorded in `docs/RELEASE1_SIMPLIFIED_BOOKING_DECISION.md`. This new module is additive and not yet wired into the existing Booking Detail screen or persistent backend. Do not treat the old agreement-signature/dual-completion flow as removed from the UI until screen integration and regression tests are complete.
+
+
+### Portfolio media domain validation update — 23 December 2026
+
+- Added `src/domain/portfolio-media.ts` as a pure, testable rule module.
+- Added `tests/domain/portfolio-media.test.ts` covering default public visibility for all saved photo/video works regardless of Featured selection, legacy single-media records, the 1–3 media limit, and invalid/empty selections.
+- Talent Studio now uses the shared public-portfolio selector and validates media selection before saving.
+- Upload UI rejects unsupported MIME types and more than three media items; server-side validation remains mandatory and is not implemented until backend authorization/storage is approved.
+- These rules do not make browser-local object URLs persistent. Cross-device public media remains blocked on Supabase Storage, metadata, RLS, and upload APIs.
