@@ -1,7 +1,7 @@
 # Release 1 Requirements-to-Screen-to-API-to-Database-to-Test Traceability
 
 **Status:** Working traceability baseline for review; not an implementation sign-off  
-**Branch:** `feature/booking-direct-payment-tracking-ui`
+**Branch:** `feature/release1-feature-reconciliation`
 
 | Requirement ID | Business requirement | Screen / journey | Domain/API contract | Database records | Test coverage / status |
 |---|---|---|---|---|---|
@@ -62,3 +62,18 @@ The approved decision is recorded in `docs/RELEASE1_SIMPLIFIED_BOOKING_DECISION.
 - Talent Studio now uses the shared public-portfolio selector and validates media selection before saving.
 - Upload UI rejects unsupported MIME types and more than three media items; server-side validation remains mandatory and is not implemented until backend authorization/storage is approved.
 - These rules do not make browser-local object URLs persistent. Cross-device public media remains blocked on Supabase Storage, metadata, RLS, and upload APIs.
+
+## Shared booking records and evidence storage follow-up
+
+The design-only baseline is documented in `docs/RELEASE1_SHARED_BOOKING_DATA_DESIGN.md`.
+
+| Requirement ID | Shared-data requirement | Planned records / controls | Current status |
+|---|---|---|---|
+| BOOK-SHARED-01 | Organizer and Talent see the same booking aggregate across accounts/devices | bookings, booking_events, participant-scoped RLS, versioned server commands | Design documented; backend not provisioned |
+| QUO-NEG-01 | Exactly one Organizer counter-offer; Talent accepts counter or retains original | quotation_negotiations; server-side participant authorization and atomic one-time constraint | Domain rules and regression tests added; UI integration and server enforcement pending |
+| FILE-PAY-01 | Payment evidence is private and visible only to booking participants | private Storage bucket, payment_evidence metadata, signed download URLs | Design documented; actual bytes are not stored by current browser-local prototype |
+| FILE-EVENT-01 | Talent uploads private photo/video event proof | event_completions, event_evidence, private Storage | Design documented; upload backend pending |
+| PAY-RECEIPT-01 | Only assigned Talent can confirm actual receipt | payment_receipts, authenticated server command, append-only event | Domain/UI preview only; server enforcement pending |
+| NOTIFY-H7-01 | Event reminders start at H-7 and follow event timezone/date changes | booking_notifications outbox and retry-safe worker | Design documented; scheduler not implemented |
+
+**Important:** Browser localStorage is a prototype cache only. It is not a shared system of record, and the current prototype saves file names/sizes but not uploaded file bytes. No production database migration, Storage bucket, paid service or production deployment has been created.
