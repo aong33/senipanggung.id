@@ -1548,3 +1548,43 @@ a,.gold,.eyebrow,.overline,.section-kicker,.nav-count{color:#B2761B}
 hr,.divider,.section-divider{border-color:#E4D8C5!important}
 ::selection{background:#D8B46A66!important;color:#4B2E0F!important}
 :focus-visible{outline:2px solid #B2761B!important;outline-offset:2px}
+
+
+/* Screenshot-driven cleanup: neutralise legacy blue theme selectors that used !important. */
+.welcome-row h1 em,.page-heading h1 em,.action-modal h2 em{color:#B2761B!important}
+.sidebar{background:#F4EBDD!important;border-color:#E4D8C5!important}
+.side-nav button{color:#786B5D!important}
+.side-nav button>span{color:#A18A6A!important}
+.side-nav button.active,.chat-contact.chosen{background:#EAD9BB!important;color:#4B2E0F!important}
+.side-nav button.active>span{color:#B2761B!important}
+.help-card{background:linear-gradient(145deg,#4B2E0F,#6A4318)!important;border-color:#B2761B!important;color:#FAF6EE!important}
+.help-card b{color:#FAF6EE!important}.help-card small{color:#F0E3CB!important}
+.role-avatar,.avatar,.small-avatar{background:#4B2E0F!important;color:#D8B46A!important}
+.story>span{background:#F4EBDD!important;color:#4B2E0F!important;border-color:#B2761B!important;outline-color:#D8B46A!important}
+.add-story>span{background:#FFFCF6!important;color:#B2761B!important;border-color:#B2761B!important}
+.feed-media,.talent-art,.spot-art,.studio-cover{
+ background:linear-gradient(145deg,#6A4318,#4B2E0F)!important;color:#FAF6EE!important;border-color:#D8B46A!important
+}
+.feed-media>b,.spot-art b,.talent-art>b,.studio-cover b{color:#FAF6EE!important}
+.feed-media>b em{color:#D8B46A!important}
+.feed-media .play{background:#4B2E0FCC!important;border-color:#D8B46A!important}
+.spotlight,.mini-event{background:#F4EBDD!important;border:1px solid #E4D8C5!important;color:#4B2E0F!important}
+.spotlight .spot-art{background:radial-gradient(circle at 50% 38%,#B2761B 0,#6A4318 45%,#4B2E0F 100%)!important}
+.spotlight .spot-art b{color:#FAF6EE!important}
+.idea-item>span,.booking-icon{background:#F0E3CB!important;color:#B2761B!important}
+.tabs{background:#F1E7D7!important}
+.tabs button.selected{background:#4B2E0F!important;color:#FAF6EE!important}
+.gold-btn,.gold-btn:hover{background:#B2761B!important;border-color:#B2761B!important;color:#FAF6EE!important}
+.outline-btn{background:#FFFCF6!important;border-color:#D8C8B1!important;color:#4B2E0F!important}
+.check,.status-pill{background:#F0E3CB!important;border-color:#D8B46A!important;color:#4B2E0F!important}
+.text-action{background:#F4EBDD!important;border-color:#D8B46A!important;color:#4B2E0F!important}
+.progress{background:#E4D8C5!important}.progress i{background:#B2761B!important}
+.search-panel select,.advanced-filters select,.advanced-filters input,
+.simple-booking-form,.simple-booking-form input:not([type=checkbox]),.simple-booking-form textarea{
+ background:#FFFCF6!important;color:#4B2E0F!important;border-color:#E4D8C5!important
+}
+.simple-reminders span{background:#F0E3CB!important;color:#68430F!important}
+.simple-booking-steps .current i{background:#F0E3CB!important;border-color:#B2761B!important;color:#4B2E0F!important}
+.simple-booking-steps .done i{background:#E6F0E8!important;border-color:#47745B!important;color:#315B3C!important}
+.simple-flow-notice{background:#F4EBDD!important;border-color:#E4D8C5!important;color:#786B5D!important}
+.simple-booking-success{background:#E6F0E8!important;border-color:#47745B!important;color:#315B3C!important}
