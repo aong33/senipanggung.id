@@ -93,3 +93,21 @@ The old booking branch diverged from main (117 commits ahead, 1 behind at compar
 3. Implement authenticated upload, private draft storage, publish workflow and public read-only media listing.
 4. Add server-side file validation, upload quotas, moderation/processing, and RLS/Storage tests.
 5. Verify shared profile from an unauthenticated browser and a second device.
+
+
+## Panggung brand kit adoption — 23 December 2026
+
+The user supplied the definitive Panggung brand kit and primary Wayang logo reference. This supersedes the previous blue/slate UI direction.
+
+- Primary: `#4B2E0F`
+- Secondary: `#B2761B`
+- Accent: `#D8B46A`
+- Background: `#FAF6EE`
+- Highlight: `#7A1E1E`
+- Display type: Cinzel
+- Interface/body type: Lato
+- Brand treatment: PANGGUNG wordmark, Wayang visual identity, restrained Indonesian ornamental details.
+- Updated sidebar brand lockup, spotlight naming/art direction, navigation, cards, forms, public profile surfaces, and metadata to align with this system.
+- The supplied logo artwork itself still needs to be added as a repository asset. The visible chat image was not available as a raw file in the connected repository workflow, so no substitute or approximation is being presented as the official logo.
+- Latest UI commits: `4a50f8c` (wordmark and spotlight), `9977822` (theme harmonisation).
+- Vercel preview and CI checks are queued/building for the latest commits. No production deployment or merge has been performed.
