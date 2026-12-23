@@ -1478,3 +1478,34 @@ input:focus,select:focus,textarea:focus{border-color:#B2761B!important;box-shado
 .profile-checklist b{color:#786B5D}
 ::selection{background:#D8B46A55;color:#4B2E0F}
 :focus-visible{outline:2px solid #B2761B;outline-offset:2px}
+
+
+/* Final brand-kit harmonisation and ornamental treatment. */
+.brand.brand-lockup{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:4px 8px 25px;margin-bottom:18px;border-bottom:1px solid #D8B46A55}
+.brand-lockup .brand-wordmark{font-family:'Cinzel',Georgia,serif;font-size:21px;font-weight:600;letter-spacing:3px;line-height:1.2;color:#4B2E0F}
+.brand-lockup .brand-ornament{position:absolute;right:10px;top:3px;color:#B2761B;font-size:20px}
+.brand-lockup small{font-family:'Lato',Arial,sans-serif;font-size:8px;letter-spacing:1.45px;color:#8B7358;margin-top:4px}
+.spotlight .spot-art{background:radial-gradient(circle at 50% 38%,#9A641D 0,#6B4215 42%,#4B2E0F 100%);color:#F8E8C9;border:1px solid #D8B46A;position:relative;overflow:hidden}
+.spotlight .spot-art:before,.spotlight .spot-art:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #D8B46A55;border-radius:48% 52% 44% 56%;transform:rotate(35deg);pointer-events:none}
+.spotlight .spot-art:before{top:-95px;right:-35px}
+.spotlight .spot-art:after{bottom:-112px;left:-50px}
+.spotlight .spot-art>span{color:#D8B46A}
+.spotlight h3,.spotlight p{color:#4B2E0F}
+.spotlight button{color:#7A1E1E}
+.discovery-callout,.advanced-filters,.search-panel,.custom-category-row,.public-feedback-policy,.profile-preview-modal,.profile-preview-top,.profile-preview-status,.profile-preview-sections>section,.profile-preview-footer,.studio-info-panel,.artist-public-section,.artist-public-work{background:#FFFCF6;border-color:#E4D8C5;color:#4B2E0F}
+.discovery-callout p,.custom-category-row small,.results-line span,.feed-tab-description,.helper{color:#786B5D}
+.genre-row button.selected,.genre-row button:hover{background:#4B2E0F;color:#FAF6EE;border-color:#4B2E0F}
+.discovery-callout b,.results-line b,.artist-public-section h3,.public-feedback-policy h3{color:#4B2E0F}
+.artist-public-cover,.public-profile-preview-cover{background:radial-gradient(circle at 75% 20%,#D8B46A 0,#B2761B 22%,#4B2E0F 78%);color:#FAF6EE}
+.artist-public-kicker,.artist-public-cover-foot,.talent-cover-kicker,.talent-cover-caption{color:#F6E8CC}
+.artist-public-monogram,.talent-cover-monogram{color:#D8B46A;border-color:#D8B46A}
+.artist-public-intro,.artist-public-intro p,.artist-public-subtitle{color:#4B2E0F}
+.artist-public-tags span,.public-profile-chips span{background:#F0E3CB;color:#68430F;border:1px solid #E4D8C5}
+.public-profile-preview,.public-profile-preview-body{background:#FFFCF6;color:#4B2E0F}
+.public-profile-preview-price,.verified-label,.emerging-tag{color:#7A1E1E}
+.public-profile-preview-showreel{background:#F4EBDD;border-color:#E4D8C5;color:#4B2E0F}
+.profile-preview-status .preview-ready{background:#E6F0E8;color:#47745B}
+.profile-preview-status .preview-incomplete{background:#F7E8E3;color:#7A1E1E}
+.studio-demo-label{color:#8A5B18}
+.profile-qr-panel code{color:#68430F;background:#F4EBDD}
+button:disabled{opacity:.55}
