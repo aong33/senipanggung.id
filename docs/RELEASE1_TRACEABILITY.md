@@ -77,3 +77,18 @@ The design-only baseline is documented in `docs/RELEASE1_SHARED_BOOKING_DATA_DES
 | NOTIFY-H7-01 | Event reminders start at H-7 and follow event timezone/date changes | booking_notifications outbox and retry-safe worker | Design documented; scheduler not implemented |
 
 **Important:** Browser localStorage is a prototype cache only. It is not a shared system of record, and the current prototype saves file names/sizes but not uploaded file bytes. No production database migration, Storage bucket, paid service or production deployment has been created.
+
+## Booking command API and file protocol
+
+See `docs/RELEASE1_BOOKING_COMMAND_API_CONTRACT.md` for the request/response contract, authorization rules, idempotency, concurrency, private file upload protocol, H-7 reminder behavior and release gates.
+
+| Requirement ID | Command/API | Required enforcement | Current status |
+|---|---|---|---|
+| BOOK-CMD-01 | Create inquiry | Organizer identity from Auth; server resolves Talent account; append event + notification atomically | Contract documented; endpoint pending |
+| QUO-CMD-01 | Talent quotation and availability | Assigned Talent only; immutable quote versions; initial + final = total | Contract documented; endpoint pending |
+| QUO-NEG-CMD-01 | One counter-offer and Talent final decision | One-time transactional guard; role checks; fixed final price | Pure domain rules/tests added; server endpoint and DB constraint pending |
+| AGR-CMD-01 | Agreement and independent signatures | Immutable accepted quote reference; verified signature provider callback | Contract documented; provider/legal validation pending |
+| PAY-UPLOAD-01 | Initial/final transfer evidence | Private storage; content signature validation; upload does not imply receipt | Contract documented; storage/API pending |
+| PAY-RECEIPT-CMD-01 | Talent confirms actual receipt | Assigned Talent only; immutable receipt attestation | Domain preview only; server endpoint pending |
+| EVENT-PROOF-01 | Talent completion declaration and evidence | Assigned Talent only; private validated photo/video evidence | Contract documented; storage/API and video limits pending |
+| NOTIFY-H7-CMD-01 | H-7 Talent reminder | IANA timezone calendar logic; idempotent outbox; reschedule recalculation | Contract documented; scheduler/worker pending |
