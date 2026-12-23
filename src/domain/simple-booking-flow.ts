@@ -49,6 +49,8 @@ export interface SimpleBookingSnapshot {
   quotation: SimpleQuotation;
   initialPaymentReceived: number;
   finalPaymentReceived: number;
+  initialEvidenceSubmitted: boolean;
+  finalEvidenceSubmitted: boolean;
   eventCompletedAt?: string;
   eventCompletedByTalentId?: string;
 }
@@ -107,6 +109,8 @@ export function acceptSimpleQuotation(input: {
     quotation: accepted,
     initialPaymentReceived: 0,
     finalPaymentReceived: 0,
+    initialEvidenceSubmitted: false,
+    finalEvidenceSubmitted: false,
   };
 }
 
@@ -120,11 +124,10 @@ export function submitInitialPaymentEvidence(input: {
     throw new Error("Initial payment evidence is not expected at this booking stage.");
   }
   if (organizerId !== booking.quotation.organizerId) throw new Error("Only the Organizer may submit payment evidence.");
-  if (!Number.isSafeInteger(amount) || amount <= 0 ||
-      booking.initialPaymentReceived + amount > booking.quotation.initialPaymentAmount) {
-    throw new Error("Initial payment evidence amount is invalid or exceeds the agreed initial amount.");
+  if (!Number.isSafeInteger(amount) || amount !== booking.quotation.initialPaymentAmount || booking.initialEvidenceSubmitted) {
+    throw new Error("Initial payment evidence must match the full agreed initial amount and be submitted once.");
   }
-  return { ...booking, stage: "awaiting_talent_confirmation", paymentStage: "initial_evidence_submitted" };
+  return { ...booking, stage: "awaiting_talent_confirmation", paymentStage: "initial_evidence_submitted", initialEvidenceSubmitted: true };
 }
 
 export function submitFinalPaymentEvidence(input: {
@@ -140,7 +143,7 @@ export function submitFinalPaymentEvidence(input: {
   if (!Number.isSafeInteger(amount) || amount <= 0 || amount !== booking.quotation.finalPaymentAmount) {
     throw new Error("Final payment evidence must match the agreed outstanding balance.");
   }
-  return { ...booking, paymentStage: "final_evidence_submitted" };
+  return { ...booking, paymentStage: "final_evidence_submitted", finalEvidenceSubmitted: true };
 }
 
 export function confirmSimplePaymentReceipt(input: {
@@ -156,7 +159,7 @@ export function confirmSimplePaymentReceipt(input: {
   }
   if (paymentPart === "initial") {
     const due = booking.quotation.initialPaymentAmount;
-    if (due === 0 || cumulativeConfirmedAmount !== due) {
+    if (due === 0 || !booking.initialEvidenceSubmitted || cumulativeConfirmedAmount !== due) {
       throw new Error("Talent must confirm the full agreed initial payment amount.");
     }
     if (booking.stage !== "awaiting_talent_confirmation") throw new Error("Initial payment is not awaiting confirmation.");
@@ -168,7 +171,7 @@ export function confirmSimplePaymentReceipt(input: {
     };
   }
   const due = booking.quotation.finalPaymentAmount;
-  if (booking.stage !== "event_completed" || booking.paymentStage !== "final_evidence_submitted" || cumulativeConfirmedAmount !== due) {
+  if (booking.stage !== "event_completed" || booking.paymentStage !== "final_evidence_submitted" || !booking.finalEvidenceSubmitted || cumulativeConfirmedAmount !== due) {
     throw new Error("Final payment can be confirmed only after event completion and for the full agreed balance.");
   }
   return {
