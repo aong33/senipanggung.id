@@ -20,7 +20,7 @@ No billable infrastructure or services may be created. No production deployment,
 - Repository: `aong33/senipanggung.id`
 - Default branch: `main`
 - Working branch: `work/release1-production-readiness`
-- Framework: Next.js 15.5.9
+- Framework: Next.js 15.5.31 on the reconciliation branch (security patch validated by CI build; production branch not changed)
 - React: 19.1.2
 - TypeScript: 5.8.3
 - Existing scripts: dev, build, start
@@ -76,7 +76,7 @@ Approved Release 1 principles to implement:
 | R-09 | Completion and reviews | Not implemented | Dual confirmation and eligibility enforcement |
 | R-10 | Managed Coordination | Design only | Scoped authorization, activity log and commercial decisions |
 | R-11 | Security and privacy | Baseline headers added; not production ready | Browser response headers configured; RLS/access tests, secure uploads, audit, retention and threat review still pending |
-| R-12 | Test automation | Partially configured; execution blocked | Domain test command and test cases added; execution blocked by unavailable repository network; integration, browser E2E and security suites still outstanding |
+| R-12 | Test automation | CI configured and executed on review branch | Latest verified run passed TypeScript, 34 domain tests, production build and 17 Playwright tests; repeat after dependency override and add API/RLS/security tests once backend exists |
 | R-13 | Observability and operations | Not configured | Logs, monitoring, alerting, backups, recovery and incident runbooks |
 | R-14 | Legal and compliance | Pending | Indonesian legal, privacy, electronic-signature, tax and operational review |
 | R-15 | Production release | Prohibited pending approval | Explicit release consent and verified go-live checklist |
@@ -126,13 +126,14 @@ This readiness work does not authorize:
 
 A separate explicit approval is required before any of these actions.
 
-## 9. Latest non-production verification — 22 December 2026
+## 9. Latest non-production verification — 23 December 2026
 
-- Vercel preview commit `f0cf36c` reached `READY`; the build log reports successful TypeScript validity checking, optimized compilation, and static page generation.
-- A TypeScript build failure in an earlier preview was traced to the stricter Talent evidence-rejection helper requiring its booking milestone. The Booking Detail component now passes the matching milestone.
-- Additional payment, agreement and completion domain validation and regression tests have been committed after that successful preview. Their newest preview build is still pending; do not infer they are verified from the earlier build.
-- Domain regression tests are present but have not been executed. Browser-based visual regression is also pending; the light-theme changes have only received source-level selector review so far.
-- The PR remains draft. No production release, database migration, paid provider activation, or Supabase project creation has occurred.
+- Reconciliation branch `feature/release1-feature-reconciliation` is the active review candidate. Its latest completed quality run before the PostCSS override passed TypeScript, all 34 domain regression tests, the Next.js production build, and all 17 Playwright Chromium browser tests.
+- The corresponding Vercel feature-branch preview reached `READY`; this is not a production deployment.
+- Browser acceptance tests cover the organizer workspace, responsive overflow, availability date picker, Indonesian Rupiah formatting, booking inquiry, advanced discovery filters, curated feed tabs, Booking Baru, organizer profile draft, Talent category management, portfolio uploads/public visibility, Stories/archive, role restrictions, public profile/QR, and Talent Home media posting.
+- Dependency audit before the PostCSS override reported 2 findings: 1 moderate (`next` dependency path) and 1 high (`postcss` dependency path), with 0 critical. The audit showed npm only offered an automatic fix via a major Next.js upgrade to 16.5.3. The branch now adds a narrow npm override to `postcss: ^8.5.23`, the patched PostCSS release line for the reported advisory. This override is pending a fresh CI audit/build/test run; do not mark security findings resolved until that run completes.
+- `package-lock.json` is not committed; CI currently uses `npm install`, so dependency resolution is not yet fully reproducible. Lockfile generation and review should be included before a production release.
+- No production release, merge, database migration, paid provider activation, or Supabase project creation has occurred.
 
 ## 10. Current conclusion
 
