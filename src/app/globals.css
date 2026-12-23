@@ -1588,3 +1588,15 @@ hr,.divider,.section-divider{border-color:#E4D8C5!important}
 .simple-booking-steps .done i{background:#E6F0E8!important;border-color:#47745B!important;color:#315B3C!important}
 .simple-flow-notice{background:#F4EBDD!important;border-color:#E4D8C5!important;color:#786B5D!important}
 .simple-booking-success{background:#E6F0E8!important;border-color:#47745B!important;color:#315B3C!important}
+
+
+/* Clear, visible payment evidence controls for the simplified booking journey. */
+.evidence-upload-box{display:grid;gap:9px;padding:15px;border:1px dashed #B2761B;border-radius:12px;background:#F4EBDD;color:#4B2E0F}
+.evidence-upload-box>b{font-size:14px;color:#4B2E0F}
+.evidence-upload-box>p{font-size:12px;color:#786B5D}
+.evidence-file-picker{position:relative;display:flex!important;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #B2761B;border-radius:9px;background:#B2761B;color:#FFFCF6!important;font-weight:700!important;cursor:pointer;overflow:hidden}
+.evidence-file-picker input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.evidence-selected,.evidence-received{display:grid;gap:4px;padding:11px 12px;border:1px solid #D8B46A;border-radius:9px;background:#FFFCF6;color:#4B2E0F;overflow-wrap:anywhere}
+.evidence-selected>b,.evidence-received>b{font-size:13px;color:#4B2E0F}
+.evidence-selected>small,.evidence-received>small{font-size:11px;color:#786B5D}
+.evidence-received>span{font-size:13px;color:#68430F}
