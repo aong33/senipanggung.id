@@ -1330,3 +1330,35 @@ a{color:#285b82}
 @media(max-width:640px){.simple-booking-panel{padding:14px}.simple-booking-head{display:grid}.simple-booking-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.simple-amounts{grid-template-columns:1fr}.simple-booking-form{padding:13px}}
 
 .simple-flow-notice{margin:18px 0;padding:14px 16px;border:1px solid #dbe5ef;border-radius:12px;background:#f8fafc;color:#475569}.simple-flow-notice b{color:#263449}.simple-flow-notice p{margin:5px 0 0;font-size:13px;line-height:1.5}
+
+
+/* Booking detail modal: keep long content reachable from the top on every viewport. */
+.modal-backdrop{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  padding: max(16px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom))!important;
+}
+.modal-backdrop>.action-modal{
+  flex:0 0 auto;
+  width:min(100%, 760px);
+  max-height:none;
+  height:auto;
+  min-height:0;
+  margin:0 auto;
+  overflow:visible;
+}
+.modal-backdrop>.action-modal .booking-activity-panel,
+.modal-backdrop>.action-modal .booking-notes-panel,
+.modal-backdrop>.action-modal .booking-change-panel,
+.modal-backdrop>.action-modal .simple-booking-panel{
+  min-width:0;
+}
+@media(max-width:850px){
+  .modal-backdrop{padding:12px 10px max(84px,calc(env(safe-area-inset-bottom) + 72px))!important}
+  .modal-backdrop>.action-modal{width:100%;max-width:760px}
+}
