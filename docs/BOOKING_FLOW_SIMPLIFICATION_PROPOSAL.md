@@ -1,6 +1,6 @@
 # SeniPanggung.id Release 1 — Simplified Booking Flow Proposal
 
-**Status:** Proposed for product-owner approval  
+**Status:** Approved product decision — implementation in progress  
 **Date:** 23 December 2026  
 **Branch:** `feature/release1-feature-reconciliation`
 
@@ -31,7 +31,7 @@ Talent responds with:
 - Payment schedule: initial amount and final balance, with due dates or agreed triggers.
 - Quotation validity/expiry.
 
-No default deposit percentage is imposed. The quotation's total and payment schedule must reconcile; the final balance is calculated from the total less the agreed initial payment.
+No default deposit percentage is imposed. The Talent proposes the initial amount and final balance. **Initial payment is required by default before the date is confirmed. A zero initial payment is permitted only when the Talent explicitly offers it in the quotation.** The quotation's total and payment schedule must reconcile; the final balance is calculated from the total less the agreed initial payment.
 
 ### 3. Organizer accepts and pays the initial amount
 
@@ -47,7 +47,7 @@ Talent checks their own bank/payment account and chooses:
 - **Confirm payment received**, or
 - **Payment not received / evidence needs correction**, with a reason.
 
-When the agreed initial amount is confirmed received, the app marks the booking **Confirmed** and reserves the date. If the payment is partial or short, the booking remains awaiting the required amount unless the Talent explicitly accepts a revised amount/schedule.
+When the agreed initial amount is confirmed received, the app marks the booking **Confirmed** and reserves the date. If the payment is partial or short, the booking remains awaiting the required amount unless the Talent explicitly accepts a revised amount/schedule. If the Talent quoted zero initial payment, the Talent can confirm the booking after Organizer acceptance without payment evidence; the full fee remains due after the event.
 
 ### 5. Event reminders and coordination
 
@@ -113,4 +113,4 @@ Retain the accepted quotation version and all later revisions; record who accept
 
 ## Approval and implementation boundary
 
-This document is a proposal only. Do not change production, database schema, APIs or live booking behavior until the product owner approves the flow. Implementation must remain consistent with direct Organizer-to-Talent payments and the existing non-billable/no-production-change guardrails.
+This approved product decision authorizes non-production branch implementation and test updates only. Production, database schema migrations, live APIs, paid providers and production booking behavior remain outside this approval. Implementation must remain consistent with direct Organizer-to-Talent payments and the existing non-billable/no-production-change guardrails.
