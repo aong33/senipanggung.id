@@ -21,7 +21,8 @@ export default function SimpleBookingPanel({bookingId,role,talentName,eventName,
  const [validUntil,setValidUntil]=useState("");
  const [counter,setCounter]=useState("");
  const [counterNote,setCounterNote]=useState("");
- const [counterUsed,setCounterUsed]=useState(false);\n const [negotiationOpen,setNegotiationOpen]=useState(false);
+ const [counterUsed,setCounterUsed]=useState(false);
+ const [negotiationOpen,setNegotiationOpen]=useState(false);
  const [organizerSigned,setOrganizerSigned]=useState(false);
  const [talentSigned,setTalentSigned]=useState(false);
  const [initialEvidence,setInitialEvidence]=useState<File|null>(null);
