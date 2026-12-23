@@ -92,3 +92,19 @@ See `docs/RELEASE1_BOOKING_COMMAND_API_CONTRACT.md` for the request/response con
 | PAY-RECEIPT-CMD-01 | Talent confirms actual receipt | Assigned Talent only; immutable receipt attestation | Domain preview only; server endpoint pending |
 | EVENT-PROOF-01 | Talent completion declaration and evidence | Assigned Talent only; private validated photo/video evidence | Contract documented; storage/API and video limits pending |
 | NOTIFY-H7-CMD-01 | H-7 Talent reminder | IANA timezone calendar logic; idempotent outbox; reschedule recalculation | Contract documented; scheduler/worker pending |
+
+## Shared booking data dictionary
+
+The logical field catalogue and database constraints are documented in `docs/RELEASE1_SHARED_BOOKING_DATA_DICTIONARY.md`. It remains a review artefact pending reconciliation against the approved Schema v1.1 source; it is not an executable migration.
+
+| Requirement | Data model coverage | Validation gate |
+|---|---|---|
+| Participant ownership | Booking Organizer/Talent IDs; child rows linked by booking ID | RLS tests with Organizer, Talent and unrelated account |
+| Versioned quotation | Immutable quotation versions; one negotiation row per quotation version | Unique constraint and transactional concurrency test |
+| Contract execution | Agreement version hash; distinct signer identities | Provider callback verification and legal review |
+| Direct payments | Milestones, transfers, evidence metadata, immutable Talent receipt | Upload never marks receipt; only assigned Talent can confirm |
+| Event completion | Talent completion claim and private evidence metadata | Assigned Talent only; validated proof required |
+| H-7 notification | Timezone-aware notification outbox and dedupe key | Date/timezone/reschedule and retry tests |
+| Auditability | Append-only booking event stream and aggregate version | Replay, idempotency and stale-version conflict tests |
+
+**Open design decisions:** negotiation reset per new quotation version; support for 100% initial payment; event media limits; evidence retention; signature provider; Admin access. These must be resolved before physical schema approval.
