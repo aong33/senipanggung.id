@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   acceptSimpleQuotation, confirmSimplePaymentReceipt, confirmZeroInitialPaymentBooking,
-  markSimpleEventCompleted, submitInitialPaymentEvidence, validateSimpleQuotation,
+  markSimpleEventCompleted, submitFinalPaymentEvidence, submitInitialPaymentEvidence, validateSimpleQuotation,
   type SimpleQuotation,
 } from "../../src/domain/simple-booking-flow";
 
@@ -44,11 +44,13 @@ test("Talent marks event completed and final payment closes booking only after r
   const eventDone = markSimpleEventCompleted({ booking: confirmed, talentId: "T-1", completedAt: "2027-01-05T12:00:00Z" });
   assert.equal(eventDone.stage, "event_completed");
   assert.equal(eventDone.paymentStage, "final_payment_due");
-  const finalEvidence = submitInitialPaymentEvidence({ booking: eventDone, organizerId: "O-1", amount: 7000000 });
-  assert.throws(() => confirmSimplePaymentReceipt({ booking: finalEvidence, talentId: "T-1", paymentPart: "final", cumulativeConfirmedAmount: 7000000 }));
+  const finalEvidence = submitFinalPaymentEvidence({ booking: eventDone, organizerId: "O-1", amount: 7000000 });
+  const closed = confirmSimplePaymentReceipt({ booking: finalEvidence, talentId: "T-1", paymentPart: "final", cumulativeConfirmedAmount: 7000000 });
+  assert.equal(closed.stage, "fully_completed");
+  assert.equal(closed.paymentStage, "fully_received");
 });
 
-test("event with zero balance becomes fully completed when Talent marks it done", () => {
+test("zero initial payment leaves the full amount due after the event", () => {
   const zeroInitial = { ...base, initialPaymentAmount: 0, finalPaymentAmount: base.totalAmount };
   const accepted = acceptSimpleQuotation({ quotation: zeroInitial, organizerId: "O-1", acceptedAt: "2026-12-23T10:00:00Z", today: "2026-12-23" });
   const confirmed = confirmZeroInitialPaymentBooking({ booking: accepted, talentId: "T-1" });
