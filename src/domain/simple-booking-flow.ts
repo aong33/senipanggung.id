@@ -186,6 +186,7 @@ export function confirmZeroInitialPaymentBooking(input: {
   booking: SimpleBookingSnapshot;
   talentId: string;
 }): SimpleBookingSnapshot {
+  const { booking } = input;
   if (booking.quotation.initialPaymentAmount !== 0 || booking.stage !== "awaiting_talent_confirmation") {
     throw new Error("This booking is not eligible for zero-initial-payment confirmation.");
   }
@@ -198,6 +199,7 @@ export function markSimpleEventCompleted(input: {
   talentId: string;
   completedAt: string;
 }): SimpleBookingSnapshot {
+  const { booking } = input;
   if (booking.stage !== "confirmed" && booking.stage !== "event_in_progress") {
     throw new Error("Only a confirmed booking can be marked event completed.");
   }
