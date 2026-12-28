@@ -116,3 +116,12 @@ The logical field catalogue and database constraints are documented in `docs/REL
 | PAY-EVIDENCE-VIEW-01 | Talent must view Organizer's screenshot/photo/PDF before confirming receipt | Talent sees a preview action beside initial and final payment evidence before the receipt-confirmation button | Browser-local preview opens original File in a new tab. After refresh or on another device, localStorage only contains filename/size; original bytes are unavailable. Shared private Storage and authenticated download remain required for cross-account production use. |
 | AGR-PDF-01 | After both parties sign, a contract PDF is available | Booking contract section shows PDF action only after both signature flags are set | Printable contract opens in browser; user selects Save as PDF. This is a preview document, not legally verified e-signature output. A signature provider and server-generated immutable PDF remain release requirements. |
 | BOOK-MENU-01 | All booking steps must be accessible from Booking menu, not only Messages | Booking list detail action explicitly says “Buka proses booking”; opens the same booking workflow panel | Implemented in Booking menu for local preview. Booking records remain local browser state, not shared server records. |
+
+## Booking UX refinements — Organizer and Talent access
+
+- Talent navigation includes a first-class **Pesan** destination; both roles use the same conversation workspace.
+- Organizer can initiate contact from Talent feed cards and public Talent profile. The contact action starts the inquiry flow and then routes to the conversation/booking context.
+- Booking menu remains the canonical entry point for the entire booking workflow; each row opens the full booking detail panel, not only a message thread.
+- Talent event-completion submission now enters an Organizer review stage. Organizer can preview the uploaded photo/video evidence and explicitly approve the event completion before the final-payment upload step becomes available.
+- Booking date labels use Indonesian `DD-MM-YYYY` presentation. Date values remain ISO `YYYY-MM-DD` internally to avoid timezone/date parsing ambiguity.
+- Current interactions remain frontend/local preview. Cross-account inbox, shared media preview and durable booking state require authenticated backend, private storage and database implementation.
