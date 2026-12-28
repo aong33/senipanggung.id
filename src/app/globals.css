@@ -1600,3 +1600,22 @@ hr,.divider,.section-divider{border-color:#E4D8C5!important}
 .evidence-selected>b,.evidence-received>b{font-size:13px;color:#4B2E0F}
 .evidence-selected>small,.evidence-received>small{font-size:11px;color:#786B5D}
 .evidence-received>span{font-size:13px;color:#68430F}
+
+/* Clickable booking progress and historical stage details */
+.simple-booking-steps{grid-template-columns:repeat(7,minmax(0,1fr))}
+.simple-booking-steps>button{appearance:none;border:0;background:transparent;display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;color:#8b8176;padding:2px 3px;min-width:0;cursor:pointer;font:inherit}
+.simple-booking-steps>button:disabled{cursor:not-allowed;opacity:.55}
+.simple-booking-steps>button:not(:disabled):hover i,.simple-booking-steps>button:focus-visible i{outline:2px solid #B2761B;outline-offset:3px}
+.simple-booking-steps>button i{display:grid;place-items:center;width:28px;height:28px;border:1px solid #d8c9b5;border-radius:50%;font-style:normal;font-size:12px;background:#fff}
+.simple-booking-steps>button small{font-size:10px;line-height:1.35}
+.simple-booking-steps>button.done i{background:#f1eadf;border-color:#B2761B;color:#4B2E0F}
+.simple-booking-steps>button.current i{background:#B2761B;border-color:#B2761B;color:#fff}
+.simple-booking-steps>button.current,.simple-booking-steps>button.done{color:#4B2E0F}
+.simple-booking-history{display:grid;gap:12px;padding:16px;border:1px solid #D8B46A;border-radius:12px;background:#FAF6EE}
+.simple-booking-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.simple-booking-history-head h4{margin:4px 0 0;color:#4B2E0F}
+.simple-booking-history-entry{padding:12px;border:1px solid #e5d9c7;border-radius:9px;background:#fff}
+.simple-booking-history-entry b{display:block;color:#4B2E0F}
+.simple-booking-history-entry small{display:block;margin:4px 0 8px;color:#786B5D}
+.simple-booking-history-entry p{margin:4px 0;font-size:12px;color:#51483f}
+@media(max-width:640px){.simple-booking-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
