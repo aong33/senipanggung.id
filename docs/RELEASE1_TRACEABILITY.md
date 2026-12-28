@@ -108,3 +108,11 @@ The logical field catalogue and database constraints are documented in `docs/REL
 | Auditability | Append-only booking event stream and aggregate version | Replay, idempotency and stale-version conflict tests |
 
 **Open design decisions:** negotiation reset per new quotation version; support for 100% initial payment; event media limits; evidence retention; signature provider; Admin access. These must be resolved before physical schema approval.
+
+## Booking UX refinements — 28 December 2026
+
+| Requirement ID | User requirement | Screen behavior | Current implementation / limitation |
+|---|---|---|---|
+| PAY-EVIDENCE-VIEW-01 | Talent must view Organizer's screenshot/photo/PDF before confirming receipt | Talent sees a preview action beside initial and final payment evidence before the receipt-confirmation button | Browser-local preview opens original File in a new tab. After refresh or on another device, localStorage only contains filename/size; original bytes are unavailable. Shared private Storage and authenticated download remain required for cross-account production use. |
+| AGR-PDF-01 | After both parties sign, a contract PDF is available | Booking contract section shows PDF action only after both signature flags are set | Printable contract opens in browser; user selects Save as PDF. This is a preview document, not legally verified e-signature output. A signature provider and server-generated immutable PDF remain release requirements. |
+| BOOK-MENU-01 | All booking steps must be accessible from Booking menu, not only Messages | Booking list detail action explicitly says “Buka proses booking”; opens the same booking workflow panel | Implemented in Booking menu for local preview. Booking records remain local browser state, not shared server records. |
