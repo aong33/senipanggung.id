@@ -16,8 +16,6 @@ alter table public.bookings enable row level security;
 alter table public.booking_events enable row level security;
 alter table public.booking_documents enable row level security;
 create policy profiles_read_self on public.profiles for select to authenticated using(id=(select auth.uid()));
-create policy profiles_insert_self on public.profiles for insert to authenticated with check(id=(select auth.uid()));
-create policy profiles_update_self on public.profiles for update to authenticated using(id=(select auth.uid())) with check(id=(select auth.uid()));
 create policy bookings_read_participants on public.bookings for select to authenticated using(organizer_id=(select auth.uid()) or talent_id=(select auth.uid()));
 create policy bookings_create_organizer on public.bookings for insert to authenticated with check(organizer_id=(select auth.uid()));
 create policy booking_events_read_participants on public.booking_events for select to authenticated using(public.is_booking_participant(booking_id));
