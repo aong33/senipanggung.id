@@ -1619,3 +1619,9 @@ hr,.divider,.section-divider{border-color:#E4D8C5!important}
 .simple-booking-history-entry small{display:block;margin:4px 0 8px;color:#786B5D}
 .simple-booking-history-entry p{margin:4px 0;font-size:12px;color:#51483f}
 @media(max-width:640px){.simple-booking-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.history-attachment{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin:8px 0;border:1px solid #e5d9c7;border-radius:9px;background:#fff}
+.history-attachment span{display:grid;gap:3px;min-width:0}
+.history-attachment b{font-size:12px;color:#4B2E0F}
+.history-attachment small{font-size:11px;color:#786B5D;overflow-wrap:anywhere}
+@media(max-width:480px){.history-attachment{align-items:flex-start;flex-direction:column}}
