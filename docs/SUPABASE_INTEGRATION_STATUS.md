@@ -4,6 +4,8 @@
 - Project `senipanggung-id` (`juxopfroackgmvbvhcor`) is active in Singapore.
 - Database was confirmed empty before implementation.
 - Next.js SSR browser/server clients and session-refresh middleware have been added to the development branch.
+- Email magic-link login and email/password signup UI are available on the development branch.
+- Signup permits only Organizer or Talent; a database trigger in the review-only SQL draft maps metadata to a constrained profile role and never grants Admin.
 - Pinned dependencies: `@supabase/ssr` 0.10.0 and `@supabase/supabase-js` 2.100.1.
 - `database/booking-history-foundation.sql` is a review-only schema draft; it has NOT been applied.
 - No storage bucket or RLS policies have been created in the live project yet.
@@ -16,7 +18,7 @@
 Never expose a service-role or secret key through a `NEXT_PUBLIC_` variable.
 
 ## Security review blockers before migration
-1. Role assignment must be server-controlled. A user must never self-promote to admin or change their own organizer/talent role through an unrestricted profile update.
+1. Role assignment is created by a database trigger from a constrained signup value (Organizer/Talent only); Admin must be provisioned separately by trusted operators. Users cannot update their own role.
 2. Add strict booking transition validation; event history must be append-only and created by trusted server-side operations.
 3. Validate storage path structure and file metadata; downloads must be participant-authorized and use private bucket access or short-lived signed URLs.
 4. Test RLS with Organizer, Talent, and unrelated user identities.
