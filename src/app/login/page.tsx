@@ -45,7 +45,7 @@ export default function LoginPage() {
           </button>
         </form>
         {status && <p role="status" style={{marginTop:16,fontSize:14,color:"#555",lineHeight:1.5}}>{status}</p>}
-        <p style={{marginTop:24,fontSize:12,color:"#777"}}><Link href="/" style={{color:"inherit"}}>Kembali ke halaman utama</Link></p>
+        <p style={{marginTop:24,fontSize:13,color:"#777"}}>Belum punya akun? <Link href="/signup" style={{textDecoration:"underline"}}>Daftar sebagai Organizer atau Talent</Link></p><p style={{marginTop:12,fontSize:12,color:"#777"}}><Link href="/" style={{color:"inherit"}}>Kembali ke halaman utama</Link></p>
       </section>
     </main>
   );
