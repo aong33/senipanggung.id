@@ -3,6 +3,37 @@
 create extension if not exists pgcrypto;
 create type public.app_role as enum ('organizer','talent','admin');
 create table public.profiles (id uuid primary key references auth.users(id) on delete cascade, role public.app_role not null, display_name text not null default '', created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+
+-- Assign only public-facing roles at account creation; never accept admin from signup metadata.
+create function public.handle_new_user_profile()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  requested_role text;
+begin
+  requested_role := coalesce(new.raw_user_meta_data ->> 'role', 'organizer');
+  if requested_role not in ('organizer', 'talent') then
+    requested_role := 'organizer';
+  end if;
+
+  insert into public.profiles (id, role, display_name)
+  values (
+    new.id,
+    requested_role::public.app_role,
+    left(coalesce(new.raw_user_meta_data ->> 'display_name', ''), 100)
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$;
+
+create trigger on_auth_user_created_profile
+after insert on auth.users
+for each row execute function public.handle_new_user_profile();
+
 create table public.bookings (id uuid primary key default gen_random_uuid(), organizer_id uuid not null references public.profiles(id), talent_id uuid not null references public.profiles(id), event_title text not null, event_date date not null, event_location text, status text not null default 'quotation_requested', currency text not null default 'IDR' check(currency='IDR'), created_at timestamptz not null default now(), updated_at timestamptz not null default now(), check(organizer_id<>talent_id));
 create table public.booking_events (id uuid primary key default gen_random_uuid(), booking_id uuid not null references public.bookings(id) on delete cascade, actor_id uuid not null references public.profiles(id), event_type text not null, stage text not null, summary text not null, payload jsonb not null default '{}'::jsonb, created_at timestamptz not null default now());
 create table public.booking_documents (id uuid primary key default gen_random_uuid(), booking_id uuid not null references public.bookings(id) on delete cascade, uploaded_by uuid not null references public.profiles(id), document_type text not null check(document_type in ('initial_payment_evidence','event_proof','final_payment_evidence','signed_contract','other')), bucket_id text not null default 'booking-private', object_path text not null unique, file_name text not null, mime_type text not null, size_bytes bigint not null check(size_bytes>0 and size_bytes<=52428800), created_at timestamptz not null default now());
