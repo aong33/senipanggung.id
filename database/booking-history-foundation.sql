@@ -87,6 +87,36 @@ create table public.booking_documents (
   created_at timestamptz not null default now()
 );
 
+create function public.record_booking_created_event()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  insert into public.booking_events (
+    booking_id, actor_id, event_type, stage, summary, payload
+  ) values (
+    new.id,
+    new.organizer_id,
+    'booking_created',
+    new.status,
+    'Organizer mengirim permintaan booking.',
+    jsonb_build_object(
+      'event_title', new.event_title,
+      'event_date', new.event_date,
+      'event_location', new.event_location,
+      'currency', new.currency
+    )
+  );
+  return new;
+end;
+$;
+
+create trigger booking_created_history_event
+after insert on public.bookings
+for each row execute function public.record_booking_created_event();
+
 create function public.reject_historical_mutation()
 returns trigger
 language plpgsql
@@ -114,6 +144,7 @@ grant select on public.booking_documents to authenticated;
 -- Trigger functions are invoked by their triggers, not as client-callable RPCs.
 revoke all on function public.handle_new_user_profile() from public, anon, authenticated;
 revoke all on function public.reject_historical_mutation() from public, anon, authenticated;
+revoke all on function public.record_booking_created_event() from public, anon, authenticated;
 
 create index bookings_organizer_idx on public.bookings (organizer_id, created_at desc);
 create index bookings_talent_idx on public.bookings (talent_id, created_at desc);
