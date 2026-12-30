@@ -398,7 +398,7 @@ begin
     jsonb_build_object('quotation_id', result_row.id, 'version', next_version, 'amount_idr', amount_idr));
   return result_row;
 end;
-$;
+$$;
 
 create function public.submit_booking_counter_offer(
   target_booking uuid,
@@ -447,7 +447,7 @@ begin
 exception when unique_violation then
   raise exception 'Only one Organizer counter-offer is allowed for this booking';
 end;
-$;
+$$;
 
 create function public.decide_booking_counter_offer(
   target_booking uuid,
@@ -500,7 +500,7 @@ begin
     jsonb_build_object('counter_offer_id', result_row.id, 'accepted_counter', accept_counter));
   return result_row;
 end;
-$;
+$$;
 
 revoke all on function public.issue_booking_quotation(uuid, bigint, text) from public, anon;
 revoke all on function public.submit_booking_counter_offer(uuid, bigint, text) from public, anon;
@@ -515,7 +515,7 @@ returns public.quotation_versions
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   actor uuid := auth.uid();
   booking_row public.bookings%rowtype;
@@ -538,7 +538,7 @@ begin
       jsonb_build_object('quotation_id', quote_row.id, 'version', quote_row.version, 'amount_idr', quote_row.amount_idr));
   return quote_row;
 end;
-$;
+$$;
 
 revoke all on function public.accept_booking_quotation(uuid) from public, anon;
 grant execute on function public.accept_booking_quotation(uuid) to authenticated;
