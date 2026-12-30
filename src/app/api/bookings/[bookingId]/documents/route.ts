@@ -97,29 +97,14 @@ export async function POST(
       return NextResponse.json({ error: "Unable to prepare private upload." }, { status: 503 });
     }
 
-    const { data: document, error: insertError } = await supabase
-      .from("booking_documents")
-      .insert({
-        booking_id: bookingId,
-        uploaded_by: user.id,
-        document_type: documentType,
-        bucket_id: "booking-private",
-        object_path: objectPath,
-        file_name: fileName,
-        mime_type: mimeType,
-        size_bytes: sizeBytes,
-      })
-      .select("id, file_name, document_type, created_at")
-      .single();
-
-    if (insertError) {
-      return NextResponse.json({ error: "Unable to register document metadata." }, { status: 500 });
-    }
-
     return NextResponse.json({
-      document,
       upload: { path: objectPath, token: signed.token },
       bucket: "booking-private",
+      expiresInSeconds: 7200,
+      documentType,
+      fileName,
+      mimeType,
+      sizeBytes,
     }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Booking upload service is not configured." }, { status: 503 });
