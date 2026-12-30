@@ -118,7 +118,7 @@ export default function SimpleBookingPanel({bookingId,role,talentName,eventName,
  const statusLabel:Record<Stage,string>={
  quotation_requested:"Menunggu quotation Talent",quotation_sent:"Quotation menunggu Organizer",counter_offer_sent:"Penawaran balik menunggu Talent",final_quote_sent:"Harga final menunggu Organizer",agreement_signing:"Menunggu tanda tangan kontrak",awaiting_initial_payment:"Menunggu transfer awal",initial_payment_review:"Menunggu konfirmasi Talent",confirmed:"Booking confirmed",event_proof_review:"Menunggu verifikasi bukti acara",awaiting_final_payment:"Menunggu pelunasan Organizer",final_payment_review:"Menunggu konfirmasi pelunasan",fully_completed:"Booking selesai",declined:"Talent tidak tersedia"
  };
- const setFile=(file:File|null,setter:(v:File|null)=>void)=>{if(file&&!validFile(file)){notify("Gunakan PDF, JPG atau PNG dengan ukuran maksimal 10 MB.");return;}setter(file);};
+ const setFile=(file:File|null,setter:(v:File|null)=>void)=>{if(file&&!validFile(file)){notify("Gunakan PDF, JPG, PNG, WebP, MP4 atau WebM dengan ukuran maksimal 50 MB.");return;}setter(file);};
  const uploadBookingEvidence=async(file:File,documentType:"initial_payment_evidence"|"event_proof"|"final_payment_evidence")=>{
   setUploading(true);
   try{
