@@ -166,8 +166,19 @@ create trigger booking_documents_no_update
 before update or delete on public.booking_documents
 for each row execute function public.reject_historical_mutation();
 
+-- Public visitors must not receive direct table access to profiles.
+-- Expose only the explicitly public Talent directory fields through a security-invoker view.
+revoke all on public.profiles from anon;
+grant select on public.profiles to authenticated;
+create view public.public_talent_profiles
+with (security_invoker = true)
+as
+select id, display_name
+from public.profiles
+where role = 'talent';
+grant select on public.public_talent_profiles to anon, authenticated;
+
 -- Explicit Data API privileges: RLS remains the row-level boundary.
-grant select on public.profiles to anon, authenticated;
 grant select, insert on public.bookings to authenticated;
 grant select on public.booking_events to authenticated;
 grant select, insert on public.booking_documents to authenticated;
@@ -206,9 +217,10 @@ alter table public.bookings enable row level security;
 alter table public.booking_events enable row level security;
 alter table public.booking_documents enable row level security;
 
--- This exposes only columns that exist in profiles (no phone, address, or private contact fields).
-create policy profiles_read_public_talent
-on public.profiles for select to anon, authenticated
+-- Authenticated participants can resolve roles and read their own profile.
+-- Anonymous public access is provided only through public_talent_profiles.
+create policy profiles_read_authenticated
+on public.profiles for select to authenticated
 using (role = 'talent' or id = (select auth.uid()));
 
 create policy bookings_read_participants
