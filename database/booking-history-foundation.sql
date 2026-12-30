@@ -262,6 +262,21 @@ values (
 )
 on conflict (id) do nothing;
 
+-- Participant helper is defined before any RLS policy that references it.
+create function public.is_booking_participant(target_booking uuid)
+returns boolean
+language sql
+stable
+security invoker
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.bookings b
+    where b.id = target_booking
+      and (b.organizer_id = (select auth.uid()) or b.talent_id = (select auth.uid()))
+  );
+$;
+
 create policy booking_storage_read_participants
 on storage.objects for select to authenticated
 using (
