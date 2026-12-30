@@ -10,7 +10,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   requested_role text;
 begin
@@ -28,7 +28,7 @@ begin
   on conflict (id) do nothing;
   return new;
 end;
-$;
+$$;
 
 create trigger on_auth_user_created_profile
 after insert on auth.users
