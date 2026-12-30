@@ -206,7 +206,24 @@ create policy booking_documents_read_participants
 on public.booking_documents for select to authenticated
 using (public.is_booking_participant(booking_id));
 
--- Intentionally no client INSERT/UPDATE/DELETE policies on historical tables.
+create policy booking_documents_upload_participants
+on public.booking_documents for insert to authenticated
+with check (
+  uploaded_by = (select auth.uid())
+  and bucket_id = 'booking-private'
+  and public.is_booking_participant(booking_id)
+  and exists (
+    select 1 from public.bookings b
+    where b.id = booking_id
+      and (
+        (document_type in ('initial_payment_evidence', 'final_payment_evidence') and b.organizer_id = (select auth.uid()))
+        or (document_type = 'event_proof' and b.talent_id = (select auth.uid()))
+        or document_type = 'signed_contract'
+      )
+  )
+);
+
+-- No client UPDATE/DELETE policies are provided for historical tables. Document metadata INSERT is restricted to booking participants, uploader identity, and permitted document type.
 -- Trusted server-side operations must validate transitions and append records.
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
