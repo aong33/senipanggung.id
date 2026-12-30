@@ -105,6 +105,20 @@ create trigger booking_documents_no_update
 before update or delete on public.booking_documents
 for each row execute function public.reject_historical_mutation();
 
+-- Explicit Data API privileges: RLS remains the row-level boundary.
+grant select on public.profiles to anon, authenticated;
+grant select, insert on public.bookings to authenticated;
+grant select on public.booking_events to authenticated;
+grant select on public.booking_documents to authenticated;
+
+-- Trigger functions are invoked by their triggers, not as client-callable RPCs.
+revoke all on function public.handle_new_user_profile() from public, anon, authenticated;
+revoke all on function public.reject_historical_mutation() from public, anon, authenticated;
+
+-- The storage RLS policy calls this helper as the authenticated participant.
+revoke all on function public.is_booking_participant(uuid) from public, anon;
+grant execute on function public.is_booking_participant(uuid) to authenticated;
+
 create index bookings_organizer_idx on public.bookings (organizer_id, created_at desc);
 create index bookings_talent_idx on public.bookings (talent_id, created_at desc);
 create index booking_events_booking_created_idx on public.booking_events (booking_id, created_at);
