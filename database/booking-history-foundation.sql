@@ -191,21 +191,7 @@ create index bookings_talent_idx on public.bookings (talent_id, created_at desc)
 create index booking_events_booking_created_idx on public.booking_events (booking_id, created_at);
 create index booking_documents_booking_created_idx on public.booking_documents (booking_id, created_at);
 
-create function public.is_booking_participant(target_booking uuid)
-returns boolean
-language sql
-stable
-security invoker
-set search_path = ''
-as $$
-  select exists (
-    select 1 from public.bookings b
-    where b.id = target_booking
-      and (b.organizer_id = (select auth.uid()) or b.talent_id = (select auth.uid()))
-  );
-$$;
-
--- The storage RLS policy calls this helper as the authenticated participant.
+-- The storage RLS policy calls the participant helper defined above.
 revoke all on function public.is_booking_participant(uuid) from public, anon;
 grant execute on function public.is_booking_participant(uuid) to authenticated;
 
@@ -331,6 +317,21 @@ alter table public.quotation_versions enable row level security;
 alter table public.booking_counter_offers enable row level security;
 
 grant select on public.quotation_versions, public.booking_counter_offers to authenticated;
+
+-- Participant helper is defined before any RLS policy that references it.
+create function public.is_booking_participant(target_booking uuid)
+returns boolean
+language sql
+stable
+security invoker
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.bookings b
+    where b.id = target_booking
+      and (b.organizer_id = (select auth.uid()) or b.talent_id = (select auth.uid()))
+  );
+$;
 
 create policy quotation_versions_read_participants
 on public.quotation_versions for select to authenticated
