@@ -92,7 +92,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   insert into public.booking_events (
     booking_id, actor_id, event_type, stage, summary, payload
@@ -111,7 +111,7 @@ begin
   );
   return new;
 end;
-$;
+$$;
 
 create trigger booking_created_history_event
 after insert on public.bookings
