@@ -348,4 +348,165 @@ on public.quotation_versions (booking_id, version desc);
 -- Client roles cannot directly create or mutate quotation records.
 -- Mutations will be exposed only through validated server-side command functions.
 
+
+create function public.issue_booking_quotation(
+  target_booking uuid,
+  amount_idr bigint,
+  quotation_terms text default ''
+)
+returns public.quotation_versions
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  actor uuid := auth.uid();
+  booking_row public.bookings%rowtype;
+  next_version integer;
+  result_row public.quotation_versions%rowtype;
+begin
+  if actor is null then raise exception 'Authentication required'; end if;
+  if amount_idr is null or amount_idr <= 0 or amount_idr > 9000000000000000 then
+    raise exception 'Invalid quotation amount';
+  end if;
+  if length(coalesce(quotation_terms, '')) > 10000 then raise exception 'Quotation terms too long'; end if;
+
+  select * into booking_row from public.bookings where id = target_booking for update;
+  if not found then raise exception 'Booking not found'; end if;
+  if booking_row.talent_id <> actor then raise exception 'Only assigned Talent may issue a quotation'; end if;
+  if booking_row.status not in ('quotation_requested', 'under_review', 'negotiating', 'quotation_revision') then
+    raise exception 'Booking is not accepting a quotation';
+  end if;
+  if exists (
+    select 1 from public.booking_counter_offers
+    where booking_id = target_booking and talent_decision = 'pending'
+  ) then raise exception 'Counter-offer decision is pending'; end if;
+
+  select coalesce(max(version), 0) + 1 into next_version
+  from public.quotation_versions where booking_id = target_booking;
+
+  insert into public.quotation_versions (booking_id, version, amount_idr, terms, issued_by)
+  values (target_booking, next_version, amount_idr, coalesce(quotation_terms, ''), actor)
+  returning * into result_row;
+
+  update public.bookings set status = 'quotation_sent', updated_at = now()
+  where id = target_booking;
+
+  insert into public.booking_events (booking_id, actor_id, event_type, stage, summary, payload)
+  values (target_booking, actor, 'quotation_issued', 'quotation_sent',
+    'Talent mengirim quotation.',
+    jsonb_build_object('quotation_id', result_row.id, 'version', next_version, 'amount_idr', amount_idr));
+  return result_row;
+end;
+$;
+
+create function public.submit_booking_counter_offer(
+  target_booking uuid,
+  proposed_amount_idr bigint,
+  counter_terms text default ''
+)
+returns public.booking_counter_offers
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  actor uuid := auth.uid();
+  booking_row public.bookings%rowtype;
+  original_quote public.quotation_versions%rowtype;
+  result_row public.booking_counter_offers%rowtype;
+begin
+  if actor is null then raise exception 'Authentication required'; end if;
+  if proposed_amount_idr is null or proposed_amount_idr <= 0 or proposed_amount_idr > 9000000000000000 then
+    raise exception 'Invalid counter-offer amount';
+  end if;
+  if length(coalesce(counter_terms, '')) > 10000 then raise exception 'Counter-offer terms too long'; end if;
+
+  select * into booking_row from public.bookings where id = target_booking for update;
+  if not found then raise exception 'Booking not found'; end if;
+  if booking_row.organizer_id <> actor then raise exception 'Only Organizer may submit a counter-offer'; end if;
+  if booking_row.status <> 'quotation_sent' then raise exception 'A counter-offer is only allowed after a quotation'; end if;
+
+  select * into original_quote from public.quotation_versions
+  where booking_id = target_booking order by version desc limit 1;
+  if not found then raise exception 'Original quotation not found'; end if;
+
+  insert into public.booking_counter_offers
+    (booking_id, quotation_version_id, organizer_id, amount_idr, terms)
+  values (target_booking, original_quote.id, actor, proposed_amount_idr, coalesce(counter_terms, ''))
+  returning * into result_row;
+
+  update public.bookings set status = 'negotiating', updated_at = now()
+  where id = target_booking;
+
+  insert into public.booking_events (booking_id, actor_id, event_type, stage, summary, payload)
+  values (target_booking, actor, 'counter_offer_submitted', 'negotiating',
+    'Organizer mengirim satu kali penawaran balik.',
+    jsonb_build_object('counter_offer_id', result_row.id, 'amount_idr', proposed_amount_idr));
+  return result_row;
+exception when unique_violation then
+  raise exception 'Only one Organizer counter-offer is allowed for this booking';
+end;
+$;
+
+create function public.decide_booking_counter_offer(
+  target_booking uuid,
+  accept_counter boolean
+)
+returns public.booking_counter_offers
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  actor uuid := auth.uid();
+  booking_row public.bookings%rowtype;
+  counter_row public.booking_counter_offers%rowtype;
+  result_row public.booking_counter_offers%rowtype;
+  next_version integer;
+begin
+  if actor is null then raise exception 'Authentication required'; end if;
+  select * into booking_row from public.bookings where id = target_booking for update;
+  if not found then raise exception 'Booking not found'; end if;
+  if booking_row.talent_id <> actor then raise exception 'Only assigned Talent may decide the counter-offer'; end if;
+
+  select * into counter_row from public.booking_counter_offers
+  where booking_id = target_booking for update;
+  if not found or counter_row.talent_decision <> 'pending' then
+    raise exception 'No pending counter-offer is available';
+  end if;
+
+  update public.booking_counter_offers
+  set talent_decision = case when accept_counter then 'accepted_counter' else 'retained_original' end,
+      decided_at = now()
+  where id = counter_row.id
+  returning * into result_row;
+
+  if accept_counter then
+    select coalesce(max(version), 0) + 1 into next_version
+    from public.quotation_versions where booking_id = target_booking;
+    insert into public.quotation_versions (booking_id, version, amount_idr, terms, issued_by)
+    values (target_booking, next_version, counter_row.amount_idr, counter_row.terms, actor);
+  end if;
+
+  update public.bookings set status = 'quotation_sent', updated_at = now()
+  where id = target_booking;
+
+  insert into public.booking_events (booking_id, actor_id, event_type, stage, summary, payload)
+  values (target_booking, actor,
+    case when accept_counter then 'counter_offer_accepted' else 'original_quotation_retained' end,
+    'quotation_sent',
+    case when accept_counter then 'Talent menyetujui penawaran balik Organizer.' else 'Talent mempertahankan quotation awal.' end,
+    jsonb_build_object('counter_offer_id', result_row.id, 'accepted_counter', accept_counter));
+  return result_row;
+end;
+$;
+
+revoke all on function public.issue_booking_quotation(uuid, bigint, text) from public, anon;
+revoke all on function public.submit_booking_counter_offer(uuid, bigint, text) from public, anon;
+revoke all on function public.decide_booking_counter_offer(uuid, boolean) from public, anon;
+grant execute on function public.issue_booking_quotation(uuid, bigint, text) to authenticated;
+grant execute on function public.submit_booking_counter_offer(uuid, bigint, text) to authenticated;
+grant execute on function public.decide_booking_counter_offer(uuid, boolean) to authenticated;
+
 commit;
