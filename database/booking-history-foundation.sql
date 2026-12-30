@@ -117,6 +117,37 @@ create trigger booking_created_history_event
 after insert on public.bookings
 for each row execute function public.record_booking_created_event();
 
+create function public.record_booking_document_event()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  insert into public.booking_events (
+    booking_id, actor_id, event_type, stage, summary, payload
+  ) values (
+    new.booking_id,
+    new.uploaded_by,
+    'document_uploaded',
+    'document_added',
+    'Dokumen pendukung booking diunggah.',
+    jsonb_build_object(
+      'document_id', new.id,
+      'document_type', new.document_type,
+      'file_name', new.file_name,
+      'mime_type', new.mime_type,
+      'size_bytes', new.size_bytes
+    )
+  );
+  return new;
+end;
+$;
+
+create trigger booking_document_history_event
+after insert on public.booking_documents
+for each row execute function public.record_booking_document_event();
+
 create function public.reject_historical_mutation()
 returns trigger
 language plpgsql
@@ -145,6 +176,7 @@ grant select on public.booking_documents to authenticated;
 revoke all on function public.handle_new_user_profile() from public, anon, authenticated;
 revoke all on function public.reject_historical_mutation() from public, anon, authenticated;
 revoke all on function public.record_booking_created_event() from public, anon, authenticated;
+revoke all on function public.record_booking_document_event() from public, anon, authenticated;
 
 create index bookings_organizer_idx on public.bookings (organizer_id, created_at desc);
 create index bookings_talent_idx on public.bookings (talent_id, created_at desc);
