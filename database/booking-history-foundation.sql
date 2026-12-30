@@ -269,13 +269,13 @@ language sql
 stable
 security invoker
 set search_path = ''
-as $
+as $$
   select exists (
     select 1 from public.bookings b
     where b.id = target_booking
       and (b.organizer_id = (select auth.uid()) or b.talent_id = (select auth.uid()))
   );
-$;
+$$;
 
 create policy booking_storage_read_participants
 on storage.objects for select to authenticated
@@ -340,13 +340,13 @@ language sql
 stable
 security invoker
 set search_path = ''
-as $
+as $$
   select exists (
     select 1 from public.bookings b
     where b.id = target_booking
       and (b.organizer_id = (select auth.uid()) or b.talent_id = (select auth.uid()))
   );
-$;
+$$;
 
 create policy quotation_versions_read_participants
 on public.quotation_versions for select to authenticated
