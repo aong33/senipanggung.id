@@ -19,10 +19,10 @@ Never expose a service-role or secret key through a `NEXT_PUBLIC_` variable.
 
 ## Security review blockers before migration
 1. Role assignment is created by a database trigger from a constrained signup value (Organizer/Talent only); Admin must be provisioned separately by trusted operators. Users cannot update their own role.
-2. Add strict booking transition validation; event history must be append-only and created by trusted server-side operations.
-3. Validate storage path structure and file metadata; downloads must be participant-authorized and use private bucket access or short-lived signed URLs.
+2. Booking event inserts are intentionally not granted to client sessions; add trusted server-side transition functions that validate each state change and append immutable events.
+3. Storage paths are scoped to booking ID and uploader ID. Validate path structure and file metadata; downloads must be participant-authorized and use private bucket access or short-lived signed URLs.
 4. Test RLS with Organizer, Talent, and unrelated user identities.
-5. Add update/delete denial policies for immutable audit and document rows.
+5. Add explicit update/delete denial policies for immutable audit and document rows and verify public Talent profile visibility does not expose private fields.
 
 ## Acceptance tests
 - Organizer creates booking; Talent can read the same record.
