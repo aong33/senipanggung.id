@@ -216,9 +216,11 @@ alter table public.booking_documents enable row level security;
 
 -- Authenticated participants can resolve roles and read their own profile.
 -- Anonymous public access is provided only through public_talent_profiles.
-create policy profiles_read_authenticated
+-- Authenticated users may read only their own private profile row.
+-- Talent discovery uses public_talent_profiles, which exposes only id and display_name.
+create policy profiles_read_own
 on public.profiles for select to authenticated
-using (role = 'talent' or id = (select auth.uid()));
+using (id = (select auth.uid()));
 
 create policy bookings_read_participants
 on public.bookings for select to authenticated
