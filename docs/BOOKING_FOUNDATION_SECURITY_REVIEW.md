@@ -1,0 +1,34 @@
+# Booking Foundation Security Review — 30 December 2026
+
+## Scope
+
+Review of `database/booking-history-foundation.sql` and the authenticated booking-history/document routes. This is a source review only. The migration has not been executed against Supabase.
+
+## Finding fixed
+
+### Private profile row visibility was broader than necessary
+
+The initial authenticated profile SELECT policy allowed every authenticated user to read every Talent profile row. The current `profiles` table presently contains only a small set of fields, but this is an unsafe default: future private columns could become visible to all authenticated users.
+
+**Change:** replace the broad policy with `profiles_read_own`, which allows authenticated users to select only their own profile row. Talent discovery must use the narrowly projected `public_talent_profiles` view (`id`, `display_name`) instead.
+
+Commit: `a29d2ca7bcb2c43565a1c5ae059e1457aed798f5`.
+
+## Remaining review gates
+
+1. Review the public Talent view's owner-privilege semantics and confirm that only its explicit projection is exposed through the Data API.
+2. Confirm the Talent role assignment workflow is privileged and cannot be self-assigned through user metadata or direct profile updates.
+3. Review all Storage policies against the actual upload object-path format; verify participants can read only their booking's objects and cannot overwrite or delete evidence.
+4. Confirm server-only signed upload URL issuance and finalization verify the same booking participant, role, document type, MIME type, size, and object path.
+5. Review all SECURITY DEFINER functions for fixed search paths, explicit actor checks, and least-privilege EXECUTE grants.
+6. Add SQL integration tests for Organizer/Talent/other-user/anonymous access, counter-offer uniqueness, quotation role checks, history immutability, and document access.
+7. Test signed URL expiry and ensure URLs are not stored in historical records or logs.
+8. Confirm retention, backup, restore, and deletion obligations with legal and operational owners.
+
+## Known implementation gap
+
+The database project currently reports no application tables. The quotation command API routes exist, but UI actions still use local preview state and the SQL RPCs are not deployed. End-to-end behavior cannot be tested until the migration is reviewed and explicitly approved for a non-production database.
+
+## Approval boundary
+
+No migration, bucket creation, policy activation, paid service, production change, or PR merge was performed as part of this review.
