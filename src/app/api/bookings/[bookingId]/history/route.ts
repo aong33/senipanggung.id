@@ -57,7 +57,7 @@ export async function GET(
     const withLinks = await Promise.all((documents ?? []).map(async (document) => {
       const { data, error } = await supabase.storage
         .from(document.bucket_id)
-        .createSignedUrl(document.object_path, 60);
+        .createSignedUrl(document.object_path, 300);
       return {
         id: document.id,
         uploadedBy: document.uploaded_by,
