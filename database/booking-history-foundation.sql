@@ -43,11 +43,11 @@ create function public.reject_historical_mutation()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $$
 begin
   raise exception 'Historical booking records are immutable';
 end;
-$;
+$$;
 
 create trigger booking_events_no_update
 before update or delete on public.booking_events
