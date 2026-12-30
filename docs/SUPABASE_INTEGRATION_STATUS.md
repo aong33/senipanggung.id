@@ -19,11 +19,11 @@ Never expose a service-role or secret key through a `NEXT_PUBLIC_` variable.
 
 ## Security review blockers before migration
 1. Role assignment is created by a database trigger from a constrained signup value (Organizer/Talent only); Admin must be provisioned separately by trusted operators. Users cannot update their own role.
-2. Booking event and document metadata inserts are intentionally not granted to client sessions; add trusted server-side transition/upload-finalization functions that validate each operation and append immutable records.
-3. Storage paths are scoped to UUID booking ID and uploader ID. Storage read policies validate UUID path format before casting. Document metadata has a MIME allowlist and 50 MB size ceiling; only trusted server-side upload finalization may insert metadata. Downloads must use private bucket access or short-lived signed URLs.
+2. Booking event inserts remain unavailable to client sessions; document metadata INSERT is granted to authenticated users but constrained by participant/type/uploader RLS, and the upload finalization API verifies the stored object before inserting metadata. Review the policy and API together before migration.
+3. Storage paths are scoped to UUID booking ID and uploader ID. Storage read policies validate UUID path format before casting. Document metadata has a MIME allowlist and 50 MB size ceiling; the authenticated finalization API inserts metadata only after checking the stored object and participant role. Downloads must use private bucket access or short-lived signed URLs.
 4. Test RLS with Organizer, Talent, and unrelated user identities.
 5. Immutable triggers reject UPDATE/DELETE on booking event and document metadata rows. Trigger functions are not client-callable; the participant helper is executable only by authenticated users. Verify public Talent profile visibility does not expose private fields and test trigger behavior before migration.
-6. Explicit grants are included for the Data API; confirm actual project default privileges and test anon/authenticated access before enabling the schema. The participant helper grant is placed after function creation, and initial booking history is recorded atomically by a trigger.
+6. Explicit SELECT/INSERT grants for document metadata are paired with restrictive RLS. Confirm actual project default privileges and test anon/authenticated access before enabling the schema. The participant helper grant is placed after function creation, and initial booking history is recorded atomically by a trigger.
 
 ## Acceptance tests
 - Organizer creates booking; Talent can read the same record.
