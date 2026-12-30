@@ -7,7 +7,7 @@
 - Email magic-link login and email/password signup UI are available on the development branch.
 - Signup permits only Organizer or Talent; a database trigger in the review-only SQL draft maps metadata to a constrained profile role and never grants Admin.
 - Pinned dependencies: `@supabase/ssr` 0.10.0 and `@supabase/supabase-js` 2.100.1.
-- `database/booking-history-foundation.sql` is a review-only schema draft; its profile trigger quoting was corrected after source review. It has NOT been applied.
+- `database/booking-history-foundation.sql` is a review-only schema draft with constrained signup roles, participant-scoped booking reads, private evidence storage, and immutable event/document metadata triggers. It has NOT been applied.
 - No storage bucket or RLS policies have been created in the live project yet.
 - Existing booking UI is not yet migrated to shared database records.
 
@@ -22,7 +22,7 @@ Never expose a service-role or secret key through a `NEXT_PUBLIC_` variable.
 2. Booking event inserts are intentionally not granted to client sessions; add trusted server-side transition functions that validate each state change and append immutable events.
 3. Storage paths are scoped to booking ID and uploader ID. Validate path structure and file metadata; downloads must be participant-authorized and use private bucket access or short-lived signed URLs.
 4. Test RLS with Organizer, Talent, and unrelated user identities.
-5. Add explicit update/delete denial policies for immutable audit and document rows and verify public Talent profile visibility does not expose private fields.
+5. Immutable triggers now reject UPDATE/DELETE on booking event and document metadata rows in the SQL draft. Verify public Talent profile visibility does not expose private fields and test the trigger behavior before migration.
 
 ## Acceptance tests
 - Organizer creates booking; Talent can read the same record.
