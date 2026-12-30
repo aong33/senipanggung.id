@@ -170,8 +170,9 @@ for each row execute function public.reject_historical_mutation();
 -- Expose only the explicitly public Talent directory fields through a security-invoker view.
 revoke all on public.profiles from anon;
 grant select on public.profiles to authenticated;
+-- The view intentionally uses its owner privileges so anon does not need base-table access.
+-- Its projection is limited to public directory fields and its predicate exposes Talent rows only.
 create view public.public_talent_profiles
-with (security_invoker = true)
 as
 select id, display_name
 from public.profiles
