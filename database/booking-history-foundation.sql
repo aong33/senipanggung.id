@@ -48,9 +48,24 @@ alter table public.booking_events enable row level security;
 alter table public.booking_documents enable row level security;
 create policy profiles_read_public_talent on public.profiles for select to anon, authenticated using(role='talent' or id=(select auth.uid()));
 create policy bookings_read_participants on public.bookings for select to authenticated using(organizer_id=(select auth.uid()) or talent_id=(select auth.uid()));
-create policy bookings_create_organizer on public.bookings for insert to authenticated with check(organizer_id=(select auth.uid()));
+create policy bookings_create_organizer on public.bookings for insert to authenticated with check(
+  organizer_id=(select auth.uid())
+  and exists (
+    select 1 from public.profiles organizer_profile
+    where organizer_profile.id=(select auth.uid())
+      and organizer_profile.role='organizer'
+  )
+  and exists (
+    select 1 from public.profiles talent_profile
+    where talent_profile.id=talent_id
+      and talent_profile.role='talent'
+  )
+  and status='quotation_requested'
+);
 create policy booking_events_read_participants on public.booking_events for select to authenticated using(public.is_booking_participant(booking_id));
 create policy booking_documents_read_participants on public.booking_documents for select to authenticated using(public.is_booking_participant(booking_id));
+-- No client UPDATE or DELETE policies are granted for booking history or document metadata.
+-- Lifecycle mutations and document removal/retention must be handled by audited server-side operations.
 create policy booking_documents_insert_own_path on public.booking_documents for insert to authenticated with check(
   uploaded_by=(select auth.uid())
   and public.is_booking_participant(booking_id)
