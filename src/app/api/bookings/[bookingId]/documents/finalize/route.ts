@@ -85,8 +85,9 @@ export async function POST(
       return NextResponse.json({ error: "Uploaded file was not found. Upload it before finalizing." }, { status: 409 });
     }
 
-    const actualSize = Number(stored.size);
-    const actualMime = stored.contentType;
+    const metadata = stored.metadata as { size?: unknown; mimetype?: unknown; contentType?: unknown } | null;
+    const actualSize = Number(metadata?.size);
+    const actualMime = String(metadata?.mimetype ?? metadata?.contentType ?? "");
     if (!Number.isSafeInteger(actualSize) || actualSize <= 0 || actualSize > MAX_FILE_SIZE || actualMime !== mimeType) {
       return NextResponse.json({ error: "Stored file type or size does not match the permitted upload." }, { status: 400 });
     }
