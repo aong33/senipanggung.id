@@ -32,3 +32,14 @@ The database project currently reports no application tables. The quotation comm
 ## Approval boundary
 
 No migration, bucket creation, policy activation, paid service, production change, or PR merge was performed as part of this review.
+
+
+## Additional migration-order defect fixed
+
+A source-level dependency review found that the quotation RLS policies referenced `public.is_booking_participant(uuid)` before that helper was created later in the migration. PostgreSQL would reject the migration at policy creation.
+
+**Change:** moved the helper definition to immediately before the first quotation RLS policy that uses it, after the bookings table exists, and removed the later duplicate definition. The helper remains `SECURITY INVOKER`, uses an empty search path, and is granted only to authenticated users for policy/storage evaluation.
+
+Commit: `9e4b1ddfc4ca32466cebbdd124df1164169ec6ab`.
+
+This is still a source review; no migration has been applied.
