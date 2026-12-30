@@ -43,3 +43,16 @@ A source-level dependency review found that the quotation RLS policies reference
 Commit: `9e4b1ddfc4ca32466cebbdd124df1164169ec6ab`.
 
 This is still a source review; no migration has been applied.
+
+
+## Additional SQL syntax and duplicate-definition defects fixed
+
+A subsequent full-file source scan found two malformed dollar-quote delimiters in the participant helper and Storage policy section. Those delimiters are now balanced across all ten SQL function bodies.
+
+The same scan found a second duplicate definition of `public.is_booking_participant(uuid)`. The extra definition has been removed. The migration now contains one definition, before every policy that references it.
+
+Commits:
+- `e4bc6c4fa7813dad9996b2e956e54e27c97b9728` — repair malformed dollar-quote delimiters.
+- `921b54e36b34d4b9ec32141bc4569f14e4d1a068` — remove duplicate helper definition.
+
+These fixes improve source consistency but do not replace execution against a disposable PostgreSQL/Supabase database. The migration remains unapplied.
