@@ -14,7 +14,7 @@ Mobile-first social discovery and booking facilitation platform for independent 
 
 ## Design baseline
 
-Golden Spotlight visual system: Midnight Obsidian `#131317`, Amber Gold `#f59e0b`, and Syne typography is the approved direction. The current frontend may still contain older typography or visual implementation details that require design-system reconciliation.
+Current approved UI direction: light and neutral backgrounds, restrained slate-blue accents, green reserved for status, and Manrope typography. Avoid blue-tinted decorative surfaces, gold/yellow accents, and dark backgrounds. Keep the supplied brand logo and brand-kit palette as the source of truth.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ Available scripts currently listed in `package.json`:
 - `npm run typecheck`
 - `npm test` (domain tests; not yet executed in this environment)
 
-There are currently no declared test, lint, typecheck, or end-to-end test scripts in `package.json`.
+The repository contains domain and end-to-end test sources, but successful execution of the complete suite must be confirmed in CI before release.
 
 ## Current technical status
 
