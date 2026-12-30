@@ -46,13 +46,21 @@ alter table public.profiles enable row level security;
 alter table public.bookings enable row level security;
 alter table public.booking_events enable row level security;
 alter table public.booking_documents enable row level security;
-create policy profiles_read_self on public.profiles for select to authenticated using(id=(select auth.uid()));
+create policy profiles_read_public_talent on public.profiles for select to anon, authenticated using(role='talent' or id=(select auth.uid()));
 create policy bookings_read_participants on public.bookings for select to authenticated using(organizer_id=(select auth.uid()) or talent_id=(select auth.uid()));
 create policy bookings_create_organizer on public.bookings for insert to authenticated with check(organizer_id=(select auth.uid()));
 create policy booking_events_read_participants on public.booking_events for select to authenticated using(public.is_booking_participant(booking_id));
-create policy booking_events_insert_actor on public.booking_events for insert to authenticated with check(actor_id=(select auth.uid()) and public.is_booking_participant(booking_id));
 create policy booking_documents_read_participants on public.booking_documents for select to authenticated using(public.is_booking_participant(booking_id));
-create policy booking_documents_insert_participants on public.booking_documents for insert to authenticated with check(uploaded_by=(select auth.uid()) and public.is_booking_participant(booking_id));
+create policy booking_documents_insert_own_path on public.booking_documents for insert to authenticated with check(
+  uploaded_by=(select auth.uid())
+  and public.is_booking_participant(booking_id)
+  and object_path like booking_id::text || '/' || (select auth.uid())::text || '/%'
+);
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('booking-private','booking-private',false,52428800,array['application/pdf','image/jpeg','image/png','image/webp','video/mp4','video/webm']) on conflict(id) do nothing;
 create policy booking_storage_read_participants on storage.objects for select to authenticated using(bucket_id='booking-private' and public.is_booking_participant(((storage.foldername(name))[1])::uuid));
-create policy booking_storage_upload_participants on storage.objects for insert to authenticated with check(bucket_id='booking-private' and public.is_booking_participant(((storage.foldername(name))[1])::uuid) and (storage.foldername(name))[2]=(select auth.uid())::text);
+create policy booking_storage_upload_participants on storage.objects for insert to authenticated with check(
+  bucket_id='booking-private'
+  and (storage.foldername(name))[1] is not null
+  and (storage.foldername(name))[2]=(select auth.uid())::text
+  and public.is_booking_participant(((storage.foldername(name))[1])::uuid)
+);
