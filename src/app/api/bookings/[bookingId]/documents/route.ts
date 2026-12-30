@@ -11,7 +11,7 @@ const MIME_TYPES = new Set([
 ]);
 const DOCUMENT_TYPES = new Set([
   "initial_payment_evidence", "event_proof", "final_payment_evidence",
-  "signed_contract", "other",
+  "signed_contract",
 ]);
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
@@ -81,8 +81,7 @@ export async function POST(
     const allowed =
       (["initial_payment_evidence", "final_payment_evidence"].includes(documentType) && booking.organizer_id === user.id) ||
       (documentType === "event_proof" && booking.talent_id === user.id) ||
-      (documentType === "signed_contract" && (booking.organizer_id === user.id || booking.talent_id === user.id)) ||
-      (documentType === "other" && (booking.organizer_id === user.id || booking.talent_id === user.id));
+      (documentType === "signed_contract" && (booking.organizer_id === user.id || booking.talent_id === user.id));
 
     if (!allowed) {
       return NextResponse.json({ error: "Your account cannot upload this document type." }, { status: 403 });
