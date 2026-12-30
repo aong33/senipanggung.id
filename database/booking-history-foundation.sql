@@ -20,18 +20,14 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
-declare
-  requested_role text;
 begin
-  requested_role := coalesce(new.raw_user_meta_data ->> 'role', 'organizer');
-  if requested_role not in ('organizer', 'talent') then
-    requested_role := 'organizer';
-  end if;
-
+  -- Never trust client-editable auth metadata for authorization roles.
+  -- New accounts start as Organizer; Talent role assignment must be performed
+  -- by a separately authorized onboarding/verification workflow.
   insert into public.profiles (id, role, display_name)
   values (
     new.id,
-    requested_role::public.app_role,
+    'organizer'::public.app_role,
     left(coalesce(new.raw_user_meta_data ->> 'display_name', ''), 100)
   )
   on conflict (id) do nothing;
