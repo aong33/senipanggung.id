@@ -170,7 +170,7 @@ for each row execute function public.reject_historical_mutation();
 grant select on public.profiles to anon, authenticated;
 grant select, insert on public.bookings to authenticated;
 grant select on public.booking_events to authenticated;
-grant select on public.booking_documents to authenticated;
+grant select, insert on public.booking_documents to authenticated;
 
 -- Trigger functions are invoked by their triggers, not as client-callable RPCs.
 revoke all on function public.handle_new_user_profile() from public, anon, authenticated;
