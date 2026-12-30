@@ -509,4 +509,38 @@ grant execute on function public.issue_booking_quotation(uuid, bigint, text) to 
 grant execute on function public.submit_booking_counter_offer(uuid, bigint, text) to authenticated;
 grant execute on function public.decide_booking_counter_offer(uuid, boolean) to authenticated;
 
+
+create function public.accept_booking_quotation(target_booking uuid)
+returns public.quotation_versions
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  actor uuid := auth.uid();
+  booking_row public.bookings%rowtype;
+  quote_row public.quotation_versions%rowtype;
+begin
+  if actor is null then raise exception 'Authentication required'; end if;
+  select * into booking_row from public.bookings where id = target_booking for update;
+  if not found then raise exception 'Booking not found'; end if;
+  if booking_row.organizer_id <> actor then raise exception 'Only Organizer may accept the quotation'; end if;
+  if booking_row.status <> 'quotation_sent' then raise exception 'Booking is not awaiting quotation acceptance'; end if;
+  select * into quote_row from public.quotation_versions
+    where booking_id = target_booking order by version desc limit 1;
+  if not found then raise exception 'Quotation not found'; end if;
+
+  update public.bookings set status = 'agreement_pending', updated_at = now()
+    where id = target_booking;
+  insert into public.booking_events (booking_id, actor_id, event_type, stage, summary, payload)
+    values (target_booking, actor, 'quotation_accepted', 'agreement_pending',
+      'Organizer menyetujui quotation final dan proses kontrak dapat dimulai.',
+      jsonb_build_object('quotation_id', quote_row.id, 'version', quote_row.version, 'amount_idr', quote_row.amount_idr));
+  return quote_row;
+end;
+$;
+
+revoke all on function public.accept_booking_quotation(uuid) from public, anon;
+grant execute on function public.accept_booking_quotation(uuid) to authenticated;
+
 commit;
