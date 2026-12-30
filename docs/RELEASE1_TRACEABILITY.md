@@ -131,8 +131,10 @@ The logical field catalogue and database constraints are documented in `docs/REL
 ## Document upload finalization — implementation note
 
 - `POST /api/bookings/[bookingId]/documents` prepares a private signed upload URL after checking the authenticated booking participant and permitted document type.
-- `POST /api/bookings/[bookingId]/documents/complete` verifies the uploaded object exists in the private bucket, checks its actual MIME type and size, verifies the booking participant and document-type permission again, and registers the document metadata for the shared historical timeline.
+- `POST /api/bookings/[bookingId]/documents/finalize` verifies the uploaded object exists in the private bucket, checks its actual MIME type and size, verifies the booking participant and document-type permission again, and registers the document metadata for the shared historical timeline.
 - `GET /api/bookings/[bookingId]/history` returns participant-scoped events and short-lived signed download links for registered documents.
-- The UI still needs to call the prepare → Storage upload → complete sequence. Existing Booking Detail localStorage state is not shared and must not be represented as persistent evidence.
+- Booking Detail now calls prepare → Supabase Storage signed upload → `POST /documents/finalize` for initial payment evidence, event proof, and final payment evidence. The frontend accepts the same MIME types and 50 MB maximum configured by the private bucket policy. This is source-level integration only; actual uploads remain blocked until the schema and bucket exist.
 - Supabase project `senipanggung-id` was inspected on 2026-12-30: project is ACTIVE_HEALTHY, but the public schema has no tables and migration history is empty. Therefore these APIs cannot yet operate end-to-end. No migration or Storage bucket was created/applied in this work.
 - Before applying the review-only SQL, review SECURITY DEFINER RPC functions in the exposed `public` schema and the public Talent profile view. Do not deploy this SQL until authorization and RLS have been independently validated.
+
+- Latest frontend review found and fixed a mismatch: event proof accepts image/video, while the shared file validator previously accepted only PDF/JPG/PNG and 10 MB. It now matches the server allowlist (PDF, JPEG, PNG, WebP, MP4, WebM; maximum 50 MB).
