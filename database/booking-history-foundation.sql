@@ -295,4 +295,57 @@ with check (
   and public.is_booking_participant(((storage.foldername(name))[1])::uuid)
 );
 
+
+-- Quotation history: each Talent-issued quotation is immutable and versioned.
+create table public.quotation_versions (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null references public.bookings(id),
+  version integer not null check (version > 0),
+  amount_idr bigint not null check (amount_idr > 0 and amount_idr <= 9000000000000000),
+  terms text not null default '',
+  issued_by uuid not null references public.profiles(id),
+  created_at timestamptz not null default now(),
+  unique (booking_id, version),
+  unique (booking_id, id)
+);
+
+-- Exactly one Organizer counter-offer can exist for a booking.
+create table public.booking_counter_offers (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null unique references public.bookings(id),
+  quotation_version_id uuid not null,
+  organizer_id uuid not null references public.profiles(id),
+  amount_idr bigint not null check (amount_idr > 0 and amount_idr <= 9000000000000000),
+  terms text not null default '',
+  talent_decision text not null default 'pending'
+    check (talent_decision in ('pending', 'accepted_counter', 'retained_original')),
+  decided_at timestamptz,
+  created_at timestamptz not null default now(),
+  foreign key (booking_id, quotation_version_id)
+    references public.quotation_versions(booking_id, id),
+  check (
+    (talent_decision = 'pending' and decided_at is null)
+    or (talent_decision <> 'pending' and decided_at is not null)
+  )
+);
+
+alter table public.quotation_versions enable row level security;
+alter table public.booking_counter_offers enable row level security;
+
+grant select on public.quotation_versions, public.booking_counter_offers to authenticated;
+
+create policy quotation_versions_read_participants
+on public.quotation_versions for select to authenticated
+using (public.is_booking_participant(booking_id));
+
+create policy counter_offers_read_participants
+on public.booking_counter_offers for select to authenticated
+using (public.is_booking_participant(booking_id));
+
+create index quotation_versions_booking_idx
+on public.quotation_versions (booking_id, version desc);
+
+-- Client roles cannot directly create or mutate quotation records.
+-- Mutations will be exposed only through validated server-side command functions.
+
 commit;
