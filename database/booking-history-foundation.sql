@@ -37,6 +37,26 @@ for each row execute function public.handle_new_user_profile();
 create table public.bookings (id uuid primary key default gen_random_uuid(), organizer_id uuid not null references public.profiles(id), talent_id uuid not null references public.profiles(id), event_title text not null, event_date date not null, event_location text, status text not null default 'quotation_requested', currency text not null default 'IDR' check(currency='IDR'), created_at timestamptz not null default now(), updated_at timestamptz not null default now(), check(organizer_id<>talent_id));
 create table public.booking_events (id uuid primary key default gen_random_uuid(), booking_id uuid not null references public.bookings(id) on delete cascade, actor_id uuid not null references public.profiles(id), event_type text not null, stage text not null, summary text not null, payload jsonb not null default '{}'::jsonb, created_at timestamptz not null default now());
 create table public.booking_documents (id uuid primary key default gen_random_uuid(), booking_id uuid not null references public.bookings(id) on delete cascade, uploaded_by uuid not null references public.profiles(id), document_type text not null check(document_type in ('initial_payment_evidence','event_proof','final_payment_evidence','signed_contract','other')), bucket_id text not null default 'booking-private', object_path text not null unique, file_name text not null, mime_type text not null, size_bytes bigint not null check(size_bytes>0 and size_bytes<=52428800), created_at timestamptz not null default now());
+-- Immutable historical rows: corrections are represented by new events/documents,
+-- never by editing or deleting previously recorded evidence.
+create function public.reject_historical_mutation()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  raise exception 'Historical booking records are immutable';
+end;
+$;
+
+create trigger booking_events_no_update
+before update or delete on public.booking_events
+for each row execute function public.reject_historical_mutation();
+
+create trigger booking_documents_no_update
+before update or delete on public.booking_documents
+for each row execute function public.reject_historical_mutation();
+
 create index bookings_organizer_idx on public.bookings(organizer_id,created_at desc);
 create index bookings_talent_idx on public.bookings(talent_id,created_at desc);
 create index booking_events_booking_created_idx on public.booking_events(booking_id,created_at);
