@@ -115,10 +115,6 @@ grant select on public.booking_documents to authenticated;
 revoke all on function public.handle_new_user_profile() from public, anon, authenticated;
 revoke all on function public.reject_historical_mutation() from public, anon, authenticated;
 
--- The storage RLS policy calls this helper as the authenticated participant.
-revoke all on function public.is_booking_participant(uuid) from public, anon;
-grant execute on function public.is_booking_participant(uuid) to authenticated;
-
 create index bookings_organizer_idx on public.bookings (organizer_id, created_at desc);
 create index bookings_talent_idx on public.bookings (talent_id, created_at desc);
 create index booking_events_booking_created_idx on public.booking_events (booking_id, created_at);
@@ -137,6 +133,10 @@ as $$
       and (b.organizer_id = (select auth.uid()) or b.talent_id = (select auth.uid()))
   );
 $$;
+
+-- The storage RLS policy calls this helper as the authenticated participant.
+revoke all on function public.is_booking_participant(uuid) from public, anon;
+grant execute on function public.is_booking_participant(uuid) to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.bookings enable row level security;
