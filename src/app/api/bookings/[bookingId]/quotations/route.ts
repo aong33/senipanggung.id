@@ -81,6 +81,14 @@ export async function POST(
       return NextResponse.json({ counterOffer: data });
     }
 
+    if (action === "accept") {
+      const { data, error } = await supabase.rpc("accept_booking_quotation", {
+        target_booking: bookingId,
+      });
+      if (error) return errorResponse(error.message);
+      return NextResponse.json({ quotation: data, nextStage: "agreement_pending" });
+    }
+
     return NextResponse.json({ error: "Unsupported quotation action." }, { status: 400 });
   } catch {
     return NextResponse.json({ error: "Quotation service is not configured." }, { status: 503 });
