@@ -138,3 +138,16 @@ The logical field catalogue and database constraints are documented in `docs/REL
 - Before applying the review-only SQL, review SECURITY DEFINER RPC functions in the exposed `public` schema and the public Talent profile view. Do not deploy this SQL until authorization and RLS have been independently validated.
 
 - Latest frontend review found and fixed a mismatch: event proof accepts image/video, while the shared file validator previously accepted only PDF/JPG/PNG and 10 MB. It now matches the server allowlist (PDF, JPEG, PNG, WebP, MP4, WebM; maximum 50 MB).
+
+## Quotation and one-time negotiation command APIs — 30 December 2026
+
+Added authenticated server routes for the approved quotation sequence:
+
+- `POST /api/bookings/[bookingId]/quotation`: Talent issues a versioned IDR quotation through the `issue_booking_quotation` database command.
+- `POST /api/bookings/[bookingId]/counter-offer`: Organizer submits the single allowed counter-offer through `submit_booking_counter_offer`.
+- `POST /api/bookings/[bookingId]/counter-offer/decision`: Talent accepts the counter-offer or retains the original quotation through `decide_booking_counter_offer`.
+- `POST /api/bookings/[bookingId]/accept-quotation`: Organizer accepts the final quotation through `accept_booking_quotation`.
+
+All routes require an authenticated Supabase session, validate booking UUID and request values, and delegate participant/role/state checks to the corresponding SQL command functions. The database functions lock the booking row and append immutable booking history events.
+
+These routes are code-only at this stage. They cannot operate until the review-only SQL migration has been independently reviewed and explicitly applied, and the UI has been connected to these endpoints. The current UI still uses local preview state for quotation and negotiation. No migration was applied and no paid resource was created.
