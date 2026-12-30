@@ -397,7 +397,8 @@ begin
     'Talent mengirim quotation.',
     jsonb_build_object('quotation_id', result_row.id, 'version', next_version, 'amount_idr', amount_idr));
   return result_row;
-end;\n$$;
+end;
+$;
 
 create function public.submit_booking_counter_offer(
   target_booking uuid,
@@ -445,7 +446,8 @@ begin
   return result_row;
 exception when unique_violation then
   raise exception 'Only one Organizer counter-offer is allowed for this booking';
-end;\n$$;
+end;
+$;
 
 create function public.decide_booking_counter_offer(
   target_booking uuid,
@@ -497,7 +499,8 @@ begin
     case when accept_counter then 'Talent menyetujui penawaran balik Organizer.' else 'Talent mempertahankan quotation awal.' end,
     jsonb_build_object('counter_offer_id', result_row.id, 'accepted_counter', accept_counter));
   return result_row;
-end;\n$$;
+end;
+$;
 
 revoke all on function public.issue_booking_quotation(uuid, bigint, text) from public, anon;
 revoke all on function public.submit_booking_counter_offer(uuid, bigint, text) from public, anon;
