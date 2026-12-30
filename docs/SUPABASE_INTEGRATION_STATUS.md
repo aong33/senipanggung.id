@@ -7,7 +7,7 @@
 - Email magic-link login and email/password signup UI are available on the development branch.
 - Signup permits only Organizer or Talent; a database trigger in the review-only SQL draft maps metadata to a constrained profile role and never grants Admin.
 - Pinned dependencies: `@supabase/ssr` 0.10.0 and `@supabase/supabase-js` 2.100.1.
-- `database/booking-history-foundation.sql` is a review-only schema draft with constrained signup roles, participant-scoped booking reads, private evidence storage, and immutable event/document metadata triggers. It has NOT been applied.
+- `database/booking-history-foundation.sql` is a review-only schema draft with constrained signup roles, participant-scoped booking reads, private evidence storage, immutable event/document metadata triggers, and explicit least-privilege Data API grants. It has NOT been applied.
 - No storage bucket or RLS policies have been created in the live project yet.
 - Existing booking UI is not yet migrated to shared database records.
 
@@ -22,7 +22,8 @@ Never expose a service-role or secret key through a `NEXT_PUBLIC_` variable.
 2. Booking event and document metadata inserts are intentionally not granted to client sessions; add trusted server-side transition/upload-finalization functions that validate each operation and append immutable records.
 3. Storage paths are scoped to UUID booking ID and uploader ID. Storage read policies validate UUID path format before casting. Document metadata has a MIME allowlist and 50 MB size ceiling; only trusted server-side upload finalization may insert metadata. Downloads must use private bucket access or short-lived signed URLs.
 4. Test RLS with Organizer, Talent, and unrelated user identities.
-5. Immutable triggers now reject UPDATE/DELETE on booking event and document metadata rows in the SQL draft. Verify public Talent profile visibility does not expose private fields and test the trigger behavior before migration.
+5. Immutable triggers reject UPDATE/DELETE on booking event and document metadata rows. Trigger functions are not client-callable; the participant helper is executable only by authenticated users. Verify public Talent profile visibility does not expose private fields and test trigger behavior before migration.
+6. Explicit grants are included for the Data API; confirm actual project default privileges and test anon/authenticated access before enabling the schema.
 
 ## Acceptance tests
 - Organizer creates booking; Talent can read the same record.
