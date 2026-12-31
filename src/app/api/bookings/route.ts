@@ -63,10 +63,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Only Organizer accounts can create booking inquiries." }, { status: 403 });
     }
 
+    // Resolve Talent eligibility through the narrow public projection.
+    // The private profiles table is intentionally owner-readable only under RLS.
     const { data: talent, error: talentError } = await supabase
-      .from("profiles").select("id, role").eq("id", talentId).maybeSingle();
+      .from("public_talent_profiles").select("id").eq("id", talentId).maybeSingle();
     if (talentError) return NextResponse.json({ error: "Unable to verify Talent account." }, { status: 500 });
-    if (!talent || talent.role !== "talent") {
+    if (!talent) {
       return NextResponse.json({ error: "Talent account not found." }, { status: 404 });
     }
 
