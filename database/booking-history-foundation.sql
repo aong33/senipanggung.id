@@ -212,6 +212,21 @@ create policy bookings_read_participants
 on public.bookings for select to authenticated
 using (organizer_id = (select auth.uid()) or talent_id = (select auth.uid()));
 
+-- Organizer may create an inquiry only for an existing Talent account.
+-- The Organizer identity comes from the authenticated session, never request input.
+create policy bookings_insert_organizer
+on public.bookings for insert to authenticated
+with check (
+  organizer_id = (select auth.uid())
+  and exists (
+    select 1 from public.profiles talent_profile
+    where talent_profile.id = talent_id
+      and talent_profile.role = 'talent'::public.app_role
+  )
+  and status = 'quotation_requested'
+  and currency = 'IDR'
+);
+
 create policy bookings_create_organizer
 on public.bookings for insert to authenticated
 with check (
