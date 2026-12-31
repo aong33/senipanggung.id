@@ -119,3 +119,23 @@ Commits:
 - `7721ffc99428bf6efae4177dfdc267194fc33e0d` — restrict helper execution grants.
 
 The helper is `SECURITY INVOKER`, so its booking lookup remains subject to the caller's RLS visibility. SQL execution and role-based integration tests are still outstanding.
+
+
+## Booking evidence upload limits aligned with PAY-DM-09
+
+The earlier booking upload API and Storage bucket allowed files up to 50 MB and included WebP/video MIME types. This did not match the approved payment-evidence rule (PDF/JPG/JPEG/PNG, maximum 10 MB per file).
+
+**Changes:**
+- Upload URL and both finalization endpoints now enforce a 10 MB maximum.
+- API MIME allowlists are limited to PDF, JPEG and PNG.
+- Database document metadata constraints and private Storage bucket configuration now use the same 10 MB limit and MIME allowlist.
+- This applies to booking evidence and signed contract attachments; portfolio media remains a separate product feature and must not use this booking evidence bucket.
+
+Commits:
+- `93a968a9608a75ab02f8da9feee3f072834e9ac3`
+- `9b04f8e6e8568bef488c9470407491f2e4d5a01f`
+- `2f001b237f880ad17ab20ee3e1c460b8e50ee4af`
+- `661ef540b3bc1e6d767f6090f432674c9be35036`
+- `b042c1fc3758d92634283d4bef64de9a320b36d6`
+
+The migration is still unapplied. Existing objects, bucket configuration and actual Supabase upload behavior have not been tested.
