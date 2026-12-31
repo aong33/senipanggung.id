@@ -5,15 +5,12 @@ import { createClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const MIME_TYPES = new Set([
-  "application/pdf", "image/jpeg", "image/png", "image/webp",
-  "video/mp4", "video/webm",
-]);
+const MIME_TYPES = new Set(["application/pdf", "image/jpeg", "image/png"]);
 const DOCUMENT_TYPES = new Set([
   "initial_payment_evidence", "event_proof", "final_payment_evidence",
   "signed_contract",
 ]);
-const MAX_FILE_SIZE = 50 * 1024 * 1024;
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 type UploadBody = {
   documentType?: unknown;
@@ -62,7 +59,7 @@ export async function POST(
       return NextResponse.json({ error: "Valid file name and supported MIME type are required." }, { status: 400 });
     }
     if (!Number.isSafeInteger(sizeBytes) || sizeBytes <= 0 || sizeBytes > MAX_FILE_SIZE) {
-      return NextResponse.json({ error: "File must be between 1 byte and 50 MB." }, { status: 400 });
+      return NextResponse.json({ error: "File must be between 1 byte and 10 MB." }, { status: 400 });
     }
 
     const { data: booking, error: bookingError } = await supabase
