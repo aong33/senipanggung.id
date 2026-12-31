@@ -76,3 +76,18 @@ Before applying the migration to even a non-production project:
 ## Approval boundary
 
 This document does not authorize migration execution, bucket creation, provider activation, paid services, production deployment, or PR merge.
+
+
+## E. Evidence upload validation (PAY-DM-09)
+
+| ID | Actor | Action | Expected result |
+|---|---|---|---|
+| U-01 | Organizer | Upload PDF/JPEG/PNG payment evidence at or below 10 MB | Allowed for own booking only |
+| U-02 | Talent | Upload PDF/JPEG/PNG event proof at or below 10 MB | Allowed for assigned booking only |
+| U-03 | Either participant | Upload signed agreement PDF at or below 10 MB | Allowed for own booking only |
+| U-04 | Any user | Upload 10 MB + 1 byte | Rejected by API and Storage bucket |
+| U-05 | Any user | Upload WebP/video or unsupported MIME | Rejected by API, Storage and metadata constraint |
+| U-06 | Unrelated user | Request signed upload URL for another booking | Rejected |
+| U-07 | Participant | Finalize metadata before object exists | Rejected |
+| U-08 | Participant | Finalize object with mismatched MIME or size | Rejected |
+| U-09 | Participant | Finalize same object twice | Second insert rejected by unique object_path |
