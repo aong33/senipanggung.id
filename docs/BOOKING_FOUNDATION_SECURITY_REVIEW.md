@@ -56,3 +56,14 @@ Commits:
 - `921b54e36b34d4b9ec32141bc4569f14e4d1a068` — remove duplicate helper definition.
 
 These fixes improve source consistency but do not replace execution against a disposable PostgreSQL/Supabase database. The migration remains unapplied.
+
+
+## Booking creation API aligned with private-profile RLS
+
+The booking creation route previously looked up the target Talent through the private `profiles` table and selected both `id` and `role`. That conflicts with the deliberately restrictive `profiles_read_own` policy for an Organizer creating a booking for another account.
+
+**Change:** the route now checks the target through `public_talent_profiles` and selects only `id`. The Organizer's own role is still checked against their own private profile row. This keeps booking creation aligned with the public directory projection and avoids widening private profile access.
+
+Commit: `4359ab532f9bdfb55bf6cba8cbb30306744a45d1`.
+
+This is a source-level correction. It still requires integration testing with an authenticated Organizer and a verified Talent account after the migration is explicitly approved and applied to a non-production database.
