@@ -245,8 +245,10 @@ as $$
     where b.id = target_booking
       and (b.organizer_id = (select auth.uid()) or b.talent_id = (select auth.uid()))
   );
-$$;
+$;
 
+revoke all on function public.is_booking_participant(uuid) from public, anon;
+grant execute on function public.is_booking_participant(uuid) to authenticated;
 
 create policy booking_events_read_participants
 on public.booking_events for select to authenticated
