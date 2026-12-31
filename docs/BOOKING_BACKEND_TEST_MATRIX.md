@@ -91,3 +91,15 @@ This document does not authorize migration execution, bucket creation, provider 
 | U-07 | Participant | Finalize metadata before object exists | Rejected |
 | U-08 | Participant | Finalize object with mismatched MIME or size | Rejected |
 | U-09 | Participant | Finalize same object twice | Second insert rejected by unique object_path |
+
+
+## F. Canonical document finalization endpoint
+
+| ID | Actor | Action | Expected result |
+|---|---|---|---|
+| D-10 | Authenticated participant | POST to `documents/complete` legacy route | HTTP 410; no metadata row inserted |
+| D-11 | Authorized uploader | Upload object then POST to `documents/finalize` | One metadata row created |
+| D-12 | Unauthorized user | Attempt to finalize another user's object path | HTTP 403; no metadata row |
+| D-13 | Participant | Finalize same object path twice | Second attempt rejected by unique object path; no duplicate history item |
+| D-14 | Participant | Finalize object with mismatched MIME or oversized object | Rejected; no metadata row |
+| D-15 | Organizer/Talent | Open booking history | Both participant roles receive the same document metadata and valid short-lived signed links |
