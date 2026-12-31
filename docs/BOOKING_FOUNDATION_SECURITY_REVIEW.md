@@ -139,3 +139,18 @@ Commits:
 - `b042c1fc3758d92634283d4bef64de9a320b36d6`
 
 The migration is still unapplied. Existing objects, bucket configuration and actual Supabase upload behavior have not been tested.
+
+
+## Duplicate document finalization endpoint retired
+
+Audit found two endpoints that independently inserted rows into `booking_documents`:
+- `POST /api/bookings/:bookingId/documents/finalize`
+- `POST /api/bookings/:bookingId/documents/complete`
+
+They used different request shapes and different Storage metadata validation. This creates drift and increases the chance that one path bypasses a check added to the other.
+
+**Change:** the legacy `documents/complete` route is now non-mutating and returns HTTP 410 with the canonical replacement. `documents/finalize` is the single supported metadata-registration endpoint; it checks participant/role ownership, object path, actual Storage metadata, MIME and size before inserting the document record.
+
+Commit: `44a602f5a2e7fa2cb46b0c8fd3467de4eae10e1c`.
+
+The current UI page and BookingPaymentTracking component do not call either document endpoint; BookingPaymentTracking remains local component state. Therefore this backend foundation is not yet end-to-end wired to the booking UI. A separate integration task is required before users can rely on uploads appearing in historical flow.
