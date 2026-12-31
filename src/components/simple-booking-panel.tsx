@@ -9,7 +9,7 @@ type Stage = "quotation_requested"|"quotation_sent"|"counter_offer_sent"|"final_
 const money=(value:number)=>"Rp "+new Intl.NumberFormat("id-ID").format(value);
 const rupiah=(value:string)=>Number(value.replace(/\D/g,""))||0;
 const formatRupiahInput=(value:string)=>{const digits=value.replace(/\D/g,"");return digits?new Intl.NumberFormat("id-ID").format(Number(digits)):"";};
-const validFile=(file:File)=>file.size>0&&file.size<=50*1024*1024&&new Set(["application/pdf","image/jpeg","image/png","image/webp","video/mp4","video/webm"]).has(file.type);
+const validFile=(file:File)=>file.size>0&&file.size<=10*1024*1024&&new Set(["application/pdf","image/jpeg","image/png"]).has(file.type);
 const escapeHtml=(value:string)=>value.replace(/[&<>"\']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "\'":"&#39;"}[char]??char));
 
 
@@ -118,7 +118,7 @@ export default function SimpleBookingPanel({bookingId,role,talentName,eventName,
  const statusLabel:Record<Stage,string>={
  quotation_requested:"Menunggu quotation Talent",quotation_sent:"Quotation menunggu Organizer",counter_offer_sent:"Penawaran balik menunggu Talent",final_quote_sent:"Harga final menunggu Organizer",agreement_signing:"Menunggu tanda tangan kontrak",awaiting_initial_payment:"Menunggu transfer awal",initial_payment_review:"Menunggu konfirmasi Talent",confirmed:"Booking confirmed",event_proof_review:"Menunggu verifikasi bukti acara",awaiting_final_payment:"Menunggu pelunasan Organizer",final_payment_review:"Menunggu konfirmasi pelunasan",fully_completed:"Booking selesai",declined:"Talent tidak tersedia"
  };
- const setFile=(file:File|null,setter:(v:File|null)=>void)=>{if(file&&!validFile(file)){notify("Gunakan PDF, JPG, PNG, WebP, MP4 atau WebM dengan ukuran maksimal 50 MB.");return;}setter(file);};
+ const setFile=(file:File|null,setter:(v:File|null)=>void)=>{if(file&&!validFile(file)){notify("Gunakan PDF, JPG atau PNG dengan ukuran maksimal 10 MB per file.");return;}setter(file);};
  const uploadBookingEvidence=async(file:File,documentType:"initial_payment_evidence"|"event_proof"|"final_payment_evidence")=>{
   setUploading(true);
   try{
