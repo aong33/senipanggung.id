@@ -79,7 +79,7 @@ create table public.booking_documents (
     'application/pdf', 'image/jpeg', 'image/png', 'image/webp',
     'video/mp4', 'video/webm'
   )),
-  size_bytes bigint not null check (size_bytes > 0 and size_bytes <= 52428800),
+  size_bytes bigint not null check (size_bytes > 0 and size_bytes <= 10485760),
   created_at timestamptz not null default now()
 );
 
@@ -280,8 +280,8 @@ with check (
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
-  'booking-private', 'booking-private', false, 52428800,
-  array['application/pdf','image/jpeg','image/png','image/webp','video/mp4','video/webm']
+  'booking-private', 'booking-private', false, 10485760,
+  array['application/pdf','image/jpeg','image/png']
 )
 on conflict (id) do nothing;
 
