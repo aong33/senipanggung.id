@@ -4,15 +4,12 @@ import { createClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const MIME_TYPES = new Set([
-  "application/pdf", "image/jpeg", "image/png", "image/webp",
-  "video/mp4", "video/webm",
-]);
+const MIME_TYPES = new Set(["application/pdf", "image/jpeg", "image/png"]);
 const DOCUMENT_TYPES = new Set([
   "initial_payment_evidence", "event_proof", "final_payment_evidence",
   "signed_contract",
 ]);
-const MAX_FILE_SIZE = 50 * 1024 * 1024;
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 export async function POST(
   request: Request,
