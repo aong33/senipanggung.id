@@ -86,3 +86,20 @@ Commits:
 - `17d5620f4c7a3b663e39bef20ae8cc6ab0b889bc` — align eligibility lookup with public projection.
 
 This fixes the missing-policy source defect. Actual authenticated INSERT and cross-account RLS tests remain required after migration approval.
+
+
+## Duplicate and role-enforcement defects in booking INSERT policies fixed
+
+The migration briefly contained both the new `bookings_insert_organizer` policy and an older `bookings_create_organizer` policy. PostgreSQL permits multiple permissive INSERT policies, which are OR-combined; retaining the old policy would have weakened the new checks and kept a direct lookup against another user's private profile.
+
+**Changes:**
+- Removed the legacy `bookings_create_organizer` policy. There is now one booking INSERT policy.
+- Added an explicit check that the authenticated user's own profile role is `organizer`.
+- Kept target Talent validation through `public_talent_profiles`.
+- Retained the Organizer identity, initial status and IDR checks.
+
+Commits:
+- `56aa3f26afb974ac9790f354930f1de4fe334119` — remove legacy policy.
+- `3145929c6e10a9d0f9cc80e2bc7e76b790476fa5` — enforce Organizer role.
+
+This is source-level validation only; the migration is not applied.
