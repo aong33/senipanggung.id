@@ -219,6 +219,11 @@ on public.bookings for insert to authenticated
 with check (
   organizer_id = (select auth.uid())
   and exists (
+    select 1 from public.profiles own_profile
+    where own_profile.id = (select auth.uid())
+      and own_profile.role = 'organizer'::public.app_role
+  )
+  and exists (
     select 1 from public.public_talent_profiles talent_profile
     where talent_profile.id = talent_id
   )
