@@ -76,8 +76,7 @@ create table public.booking_documents (
   object_path text not null unique,
   file_name text not null,
   mime_type text not null check (mime_type in (
-    'application/pdf', 'image/jpeg', 'image/png', 'image/webp',
-    'video/mp4', 'video/webm'
+    'application/pdf', 'image/jpeg', 'image/png'
   )),
   size_bytes bigint not null check (size_bytes > 0 and size_bytes <= 10485760),
   created_at timestamptz not null default now()
