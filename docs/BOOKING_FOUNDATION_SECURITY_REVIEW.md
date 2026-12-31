@@ -103,3 +103,19 @@ Commits:
 - `3145929c6e10a9d0f9cc80e2bc7e76b790476fa5` — enforce Organizer role.
 
 This is source-level validation only; the migration is not applied.
+
+
+## Participant helper definition order and EXECUTE grants corrected
+
+A source-order audit found that `public.is_booking_participant(uuid)` was defined after the first booking event/document policies that referenced it. PostgreSQL resolves policy expressions when each policy is created, so this order could make the migration fail.
+
+**Changes:**
+- Moved the helper definition before every dependent booking-event, booking-document, quotation, counter-offer, and Storage policy.
+- Revoked default execution from `PUBLIC` and `anon`.
+- Granted execution only to `authenticated`.
+
+Commits:
+- `8fba1634c6d5f197400a24c709bf0511c7f93ade` — move helper before dependent policies.
+- `7721ffc99428bf6efae4177dfdc267194fc33e0d` — restrict helper execution grants.
+
+The helper is `SECURITY INVOKER`, so its booking lookup remains subject to the caller's RLS visibility. SQL execution and role-based integration tests are still outstanding.
