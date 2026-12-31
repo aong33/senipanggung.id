@@ -67,3 +67,22 @@ The booking creation route previously looked up the target Talent through the pr
 Commit: `4359ab532f9bdfb55bf6cba8cbb30306744a45d1`.
 
 This is a source-level correction. It still requires integration testing with an authenticated Organizer and a verified Talent account after the migration is explicitly approved and applied to a non-production database.
+
+
+## Critical booking-insert RLS gap fixed
+
+The API grants direct authenticated INSERT to `public.bookings`, but the migration had no INSERT policy. With RLS enabled, every Organizer booking inquiry would therefore be rejected even though the API route validated the user.
+
+**Change:** added `bookings_insert_organizer` with checks that:
+- `organizer_id` equals the authenticated user;
+- the target exists in the narrow `public_talent_profiles` projection;
+- the initial status is `quotation_requested`;
+- currency is IDR.
+
+The policy checks Talent eligibility through the public projection rather than querying `profiles` directly, because private profile RLS intentionally hides other users' rows.
+
+Commits:
+- `bdf6a8690bdb13382b2c9eee3a558345d17bfb83` — initial insert policy.
+- `17d5620f4c7a3b663e39bef20ae8cc6ab0b889bc` — align eligibility lookup with public projection.
+
+This fixes the missing-policy source defect. Actual authenticated INSERT and cross-account RLS tests remain required after migration approval.
