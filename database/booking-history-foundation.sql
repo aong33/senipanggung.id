@@ -226,20 +226,7 @@ with check (
   and currency = 'IDR'
 );
 
-create policy bookings_create_organizer
-on public.bookings for insert to authenticated
-with check (
-  organizer_id = (select auth.uid())
-  and status = 'quotation_requested'
-  and exists (
-    select 1 from public.profiles p
-    where p.id = (select auth.uid()) and p.role = 'organizer'
-  )
-  and exists (
-    select 1 from public.profiles p
-    where p.id = talent_id and p.role = 'talent'
-  )
-);
+-- Replaced by bookings_insert_organizer above; keep one INSERT policy only.
 
 create policy booking_events_read_participants
 on public.booking_events for select to authenticated
